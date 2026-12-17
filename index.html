@@ -4,66 +4,114 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CríticaBrasil: descubra e compare avaliações da crítica profissional sobre o cinema brasileiro.">
-  <title>CríticaBrasil | Cinema brasileiro em perspectiva</title>
+  <meta name="theme-color" content="#176B43">
+  <meta name="description" content="CríticaBrasil — O cinema brasileiro sob o olhar da crítica.">
+  <title>CríticaBrasil | Cinema brasileiro sob análise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
 <body>
+
   <header class="header">
-    <a class="logo" href="index.html">Crítica<span>Brasil</span></a>
-    <nav>
-      <a href="#inicio">Início</a>
-      <a href="#filmes">Filmes</a>
-      <a href="#sobre">Sobre</a>
-    </nav>
+    <div class="container nav-container">
+
+      <a href="#" class="brand" aria-label="CríticaBrasil - Início">
+        <span class="brand-symbol">
+          <span class="brand-c">C</span><span class="brand-b">B</span>
+          <span class="brand-play"></span>
+        </span>
+        <span class="brand-name">Crítica<span>Brasil</span></span>
+      </a>
+
+      <nav class="navigation">
+        <a href="#inicio">Início</a>
+        <a href="#filmes">Filmes</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+
+    </div>
   </header>
 
   <main>
     <section class="hero" id="inicio">
-      <span class="eyebrow">CINEMA BRASILEIRO · CRÍTICA · CULTURA</span>
-      <h1>O cinema brasileiro<br>sob o olhar da crítica.</h1>
-      <p>Descubra filmes, explore avaliações profissionais
-        e acompanhe a produção cinematográfica nacional.</p>
-      <a class="hero-button" href="#filmes">Explorar filmes</a>
-    </section>
+      <div class="container hero-content">
 
-    <section class="catalog" id="filmes">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">NOSSO CATÁLOGO</span>
-          <h2>Filmes em destaque</h2>
-        </div>
-        <span id="movie-count" class="count"></span>
+        <span class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          CINEMA BRASILEIRO EM PERSPECTIVA
+        </span>
+
+        <h1>
+          O cinema brasileiro<br>
+          sob o olhar da <span>crítica.</span>
+        </h1>
+
+        <p>
+          Conheça, compare e acompanhe as avaliações da crítica
+          especializada sobre os filmes brasileiros.
+        </p>
+
+        <a href="#filmes" class="hero-button">
+          Explorar filmes <span>→</span>
+        </a>
+
+        <div class="hero-decoration">CB<span>.</span></div>
       </div>
-
-      <input
-        type="search"
-        id="search"
-        placeholder="Buscar filme..."
-        aria-label="Buscar filme por título"
-      >
-
-      <div id="movie-grid" class="movie-grid"></div>
-      <p id="empty-message" hidden>Nenhum filme encontrado.</p>
     </section>
 
-    <section class="about" id="sobre">
-      <span class="eyebrow">NOSSA PROPOSTA</span>
-      <h2>Uma plataforma para valorizar o cinema nacional.</h2>
-      <p>
-        O CríticaBrasil é um projeto independente dedicado
-        à organização e divulgação de avaliações profissionais
-        sobre filmes brasileiros.
-      </p>
+    <section class="catalog-section" id="filmes">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">NOSSO CATÁLOGO</span>
+            <h2>Filmes em destaque<span>.</span></h2>
+            <p>Uma seleção do cinema brasileiro contemporâneo.</p>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Buscar filmes..."
+            aria-label="Buscar filmes"
+          >
+          <span class="catalog-label">CINEMA NACIONAL</span>
+        </div>
+
+        <div class="movie-grid" id="movieGrid"></div>
+
+      </div>
+    </section>
+
+    <section class="about-section" id="sobre">
+      <div class="container about-content">
+        <span class="section-kicker">SOBRE O PROJETO</span>
+        <h2>Uma nova perspectiva<br>sobre o cinema brasileiro.</h2>
+        <p>
+          O CríticaBrasil é uma plataforma independente dedicada
+          à reunião e organização das avaliações das críticas
+          profissionais sobre produções nacional.
+        </p>
+        <div class="about-signature">
+          <span class="signature-symbol">CB</span>
+          <span>O cinema brasileiro sob o olhar da crítica.</span>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <a class="logo" href="#inicio">Crítica<span>Brasil</span></a>
-    <p>Um olhar independente sobre o cinema brasileiro.</p>
-    <small>© 2026 CríticaBrasil · Projeto independente.</small>
+  <footer class="footer">
+    <div class="container footer-content">
+      <a href="#" class="footer-brand">CB<span>.</span> CríticaBrasil</a>
+      <p>O cinema brasileiro sob o olhar da crítica.</p>
+      <span>© 2026 CríticaBrasil. Projeto independente e sem fins lucrativos.</span>
+    </div>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
-

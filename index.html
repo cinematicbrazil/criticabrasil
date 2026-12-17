@@ -1,1 +1,69 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CríticaBrasil: descubra e compare avaliações da crítica profissional sobre o cinema brasileiro.">
+  <title>CríticaBrasil | Cinema brasileiro em perspectiva</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="index.html">Crítica<span>Brasil</span></a>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#filmes">Filmes</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <span class="eyebrow">CINEMA BRASILEIRO · CRÍTICA · CULTURA</span>
+      <h1>O cinema brasileiro<br>sob o olhar da crítica.</h1>
+      <p>Descubra filmes, explore avaliações profissionais
+        e acompanhe a produção cinematográfica nacional.</p>
+      <a class="hero-button" href="#filmes">Explorar filmes</a>
+    </section>
+
+    <section class="catalog" id="filmes">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">NOSSO CATÁLOGO</span>
+          <h2>Filmes em destaque</h2>
+        </div>
+        <span id="movie-count" class="count"></span>
+      </div>
+
+      <input
+        type="search"
+        id="search"
+        placeholder="Buscar filme..."
+        aria-label="Buscar filme por título"
+      >
+
+      <div id="movie-grid" class="movie-grid"></div>
+      <p id="empty-message" hidden>Nenhum filme encontrado.</p>
+    </section>
+
+    <section class="about" id="sobre">
+      <span class="eyebrow">NOSSA PROPOSTA</span>
+      <h2>Uma plataforma para valorizar o cinema nacional.</h2>
+      <p>
+        O CríticaBrasil é um projeto independente dedicado
+        à organização e divulgação de avaliações profissionais
+        sobre filmes brasileiros.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <a class="logo" href="#inicio">Crítica<span>Brasil</span></a>
+    <p>Um olhar independente sobre o cinema brasileiro.</p>
+    <small>© 2026 CríticaBrasil · Projeto independente.</small>
+  </footer>
+</body>
+</html>
+

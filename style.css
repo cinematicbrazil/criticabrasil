@@ -1,11 +1,13 @@
 
 :root {
-  --blue: #173b66;
-  --blue-light: #eaf1f8;
-  --ink: #17212e;
-  --muted: #687586;
-  --background: #ffffff;
-  --border: #e4e9ef;
+  --green: #176B43;
+  --green-dark: #104A30;
+  --green-light: #EAF3ED;
+  --yellow: #E8C94A;
+  --ink: #17251C;
+  --muted: #68756C;
+  --background: #FFFFFF;
+  --border: #E3EAE4;
 }
 
 * {
@@ -43,7 +45,7 @@ body {
 }
 
 .logo span {
-  color: var(--blue);
+  color: var(--green);
 }
 
 nav {
@@ -58,16 +60,17 @@ nav a {
 }
 
 nav a:hover {
-  color: var(--blue);
+  color: var(--green);
 }
 
 .hero {
   padding: 100px 8% 110px;
-  background: var(--blue-light);
+  background: var(--green-light);
+  border-bottom: 4px solid var(--yellow);
 }
 
 .eyebrow {
-  color: var(--blue);
+  color: var(--green);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -91,7 +94,7 @@ nav a:hover {
   display: inline-block;
   margin-top: 28px;
   padding: 13px 25px;
-  background: var(--blue);
+  background: var(--green);
   color: white;
   border-radius: 5px;
   text-decoration: none;
@@ -99,7 +102,7 @@ nav a:hover {
 }
 
 .hero-button:hover {
-  background: #102d4e;
+  background: var(--green-dark);
 }
 
 .catalog {
@@ -133,6 +136,11 @@ h2 {
   font-size: 15px;
 }
 
+#search:focus {
+  outline: 2px solid var(--green);
+  border-color: var(--green);
+}
+
 .movie-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -144,6 +152,12 @@ h2 {
   border-radius: 7px;
   overflow: hidden;
   background: white;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.movie-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(23, 107, 67, 0.10);
 }
 
 .poster-placeholder {
@@ -151,8 +165,9 @@ h2 {
   display: grid;
   place-items: center;
   padding: 25px;
-  background: var(--blue-light);
-  color: var(--blue);
+  background: var(--green-light);
+  border-bottom: 3px solid var(--yellow);
+  color: var(--green-dark);
   font-size: 18px;
   font-weight: 800;
   text-align: center;
@@ -176,8 +191,8 @@ h2 {
   display: inline-block;
   margin-top: 12px;
   padding: 4px 9px;
-  background: var(--blue-light);
-  color: var(--blue);
+  background: #FFF6CF;
+  color: #65500A;
   font-size: 11px;
   font-weight: 700;
   border-radius: 3px;
@@ -185,7 +200,8 @@ h2 {
 
 .about {
   padding: 75px 8%;
-  background: #f7f9fb;
+  background: #F7F9F7;
+  border-top: 1px solid var(--border);
 }
 
 .about h2 {
@@ -203,7 +219,8 @@ footer {
   border-top: 1px solid var(--border);
 }
 
-footer p, footer small {
+footer p,
+footer small {
   color: var(--muted);
   font-size: 13px;
 }
@@ -243,4 +260,3 @@ footer small {
     grid-template-columns: 1fr;
   }
 }
-

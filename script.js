@@ -38,24 +38,20 @@ const movies = [
   }
 ];
 
-const grid = document.getElementById("movie-grid");
-const search = document.getElementById("search");
-const count = document.getElementById("movie-count");
-const empty = document.getElementById("empty-message");
+const grid = document.getElementById("movieGrid");
+const search = document.getElementById("searchInput");
 
 function renderMovies(items) {
+  if (!grid) return;
+
   grid.innerHTML = "";
-
-  count.textContent = `${items.length} filmes`;
-
-  empty.hidden = items.length > 0;
 
   items.forEach(movie => {
     const card = document.createElement("article");
     card.className = "movie-card";
 
     const poster = document.createElement("div");
-    poster.className = "poster-placeholder";
+    poster.className = "movie-poster";
     poster.textContent = movie.title;
 
     const info = document.createElement("div");
@@ -70,27 +66,30 @@ function renderMovies(items) {
     const director = document.createElement("p");
     director.textContent = `Direção: ${movie.director}`;
 
-    const tag = document.createElement("span");
-    tag.className = "movie-tag";
-    tag.textContent = "Aguardando avaliações";
+    const status = document.createElement("span");
+    status.className = "movie-status";
+    status.textContent = "Aguardando avaliações";
 
-    info.append(title, year, director, tag);
+    info.append(title, year, director, status);
     card.append(poster, info);
     grid.appendChild(card);
   });
 }
 
-search.addEventListener("input", event => {
-  const query = event.target.value
-    .trim()
-    .toLocaleLowerCase("pt-BR");
+if (search) {
+  search.addEventListener("input", event => {
+    const query = event.target.value
+      .trim()
+      .toLocaleLowerCase("pt-BR");
 
-  const filtered = movies.filter(movie =>
-    movie.title.toLocaleLowerCase("pt-BR").includes(query)
-  );
+    const filtered = movies.filter(movie =>
+      movie.title.toLocaleLowerCase("pt-BR").includes(query)
+    );
 
-  renderMovies(filtered);
-});
+    renderMovies(filtered);
+  });
+}
 
 renderMovies(movies);
+
 

@@ -490,3 +490,9 @@ a {
     min-height: 220px;
   }
 }
+.brand-logo {
+  width: 220px;
+  height: 65px;
+  object-fit: contain;
+  display: block;
+}

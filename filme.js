@@ -76,11 +76,10 @@ function normalizeEditorialScore(review) {
   );
 }
 
+// EXIBIR SOMENTE NÚMEROS INTEIROS
+
 function formatScore(score) {
-  return score.toLocaleString("pt-BR", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 1
-  });
+  return String(Math.round(score));
 }
 
 function getScoreClass(score) {
@@ -238,18 +237,12 @@ function getMovieReviews(movie) {
 function getReviewEvaluation(review) {
   const originalScore = normalizeScore(review);
 
-  // Se o veículo publicou uma nota válida,
-  // ela tem prioridade sobre a nota editorial.
-
   if (originalScore !== null) {
     return {
       normalizedScore: originalScore,
       type: "original"
     };
   }
-
-  // Na ausência de nota publicada, utiliza
-  // a nota editorial aprovada pelo CríticaBrasil.
 
   const editorialScore = normalizeEditorialScore(review);
 
@@ -306,10 +299,6 @@ function renderProfessionalReviews(movie) {
     reviewsContainer.appendChild(message);
     return;
   }
-
-  // Selecionar uma única nota por crítica:
-  // original, quando publicada, ou editorial,
-  // quando não existe nota original.
 
   const scoredReviews = reviews
     .map(review => {

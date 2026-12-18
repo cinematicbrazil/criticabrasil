@@ -1077,3 +1077,75 @@ a {
     padding: 20px;
   }
 }
+/* ========================================
+   SISTEMA DE NOTAS — CRÍTICABRASIL
+======================================== */
+
+.score-red {
+  background: #E85D5D !important;
+  color: #FFFFFF !important;
+}
+
+.score-yellow {
+  background: #E6BD42 !important;
+  color: #17251C !important;
+}
+
+.score-green {
+  background: #35A66A !important;
+  color: #FFFFFF !important;
+}
+
+/* NOTA INDIVIDUAL */
+
+.review-score {
+  display: inline-block;
+  width: fit-content;
+  padding: 10px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+.review-original-score {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 10px;
+}
+
+/* MÉDIA GERAL */
+
+.review-average {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 28px 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.review-average strong {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.review-average-score {
+  font-size: 54px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.review-average-scale {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.review-average-count {
+  font-size: 11px;
+  margin: 5px 0 0;
+  opacity: 0.9;
+}

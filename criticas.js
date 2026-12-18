@@ -291,48 +291,15 @@ const professionalReviews = [
     reviewUrl: "https://www.adorocinema.com/filmes/filme-234934/criticas-adorocinema/"
   },
   {
-    movieTitle: "Tô Ryca!",
-    movieYear: 2016,
-    outlet: "Papo de Cinema",
-    critic: "Robledo Milani",
-    score: 60,
-    scoreMax: 100,
-    originalScore: "6/10",
-    weight: 2,
-    reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca/"
-  },
-  {
-    movieTitle: "Tô Ryca!",
-    movieYear: 2016,
-    outlet: "Papo de Cinema",
-    critic: "Alysson Oliveira",
-    score: 10,
-    scoreMax: 100,
-    originalScore: "1/10",
-    weight: 2,
-    reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca/"
-  },
-  {
-    movieTitle: "Tô Ryca!",
-    movieYear: 2016,
-    outlet: "Papo de Cinema",
-    critic: "Adriana Androvandi",
-    score: 20,
-    scoreMax: 100,
-    originalScore: "2/10",
-    weight: 2,
-    reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca/"
-  },
-  {
-    movieTitle: "Tô Ryca!",
-    movieYear: 2016,
-    outlet: "Papo de Cinema",
-    critic: "Francisco Carbone",
-    score: 50,
-    scoreMax: 100,
-    originalScore: "5/10",
-    weight: 2,
-    reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca/"
+  movieTitle: "Tô Ryca!",
+  movieYear: 2016,
+  outlet: "Papo de Cinema",
+  critic: "Média dos críticos do veículo",
+  score: 38,
+  scoreMax: 100,
+  originalScore: "Média: 3,8/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca/"
   },
   {
     movieTitle: "Tô Ryca!",

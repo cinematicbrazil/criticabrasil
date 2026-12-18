@@ -1,6 +1,4 @@
 
-const API_URL = "https://criticabrasil-api.criticabrasilcb.workers.dev";
-
 function normalizeHighlightTitle(title) {
   return String(title || "")
     .normalize("NFD")

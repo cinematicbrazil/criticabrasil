@@ -583,4 +583,102 @@ const professionalReviews = [
   weight: 1,
   reviewUrl: "https://oca.observatorio.uff.br/?p=8226"
 },
+  // ========================================
+// HOMEM COM H (2025)
+// ========================================
+
+// NOTAS PUBLICADAS
+
+{
+  movieTitle: "Homem com H",
+  movieYear: 2025,
+  outlet: "Papo de Cinema",
+  critic: "Média dos críticos do veículo",
+  score: 75,
+  scoreMax: 100,
+  originalScore: "Média: 7,5/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/homem-com-h/"
+},
+{
+  movieTitle: "Homem com H",
+  movieYear: 2025,
+  outlet: "AdoroCinema",
+  critic: "Aline Pereira",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-271511/criticas-adorocinema/"
+},
+{
+  movieTitle: "Homem com H",
+  movieYear: 2025,
+  outlet: "Escutai",
+  critic: "Carolina Palermo",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "100/100",
+  weight: 1,
+  reviewUrl: "https://escutai.com/entre-fardas-e-plumas-o-retrato-de-ney-matogrosso-por-esmir-filho-em-homem-com-h/"
+},
+{
+  movieTitle: "Homem com H",
+  movieYear: 2025,
+  outlet: "Omelete",
+  critic: "Caio Coletti",
+  score: 85,
+  scoreMax: 100,
+  originalScore: "Ótimo",
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/homem-com-h-ney-matogrosso-jesuita-barbosa"
+},
+
+// NOTAS EDITORIAIS CRÍTICABRASIL
+
+{
+  movieTitle: "Homem com H",
+  movieYear: 2025,
+  outlet: "Folha de S.Paulo",
+  critic: "Bruno Ghetti",
+  editorialScore: 85,
+  weight: 3,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2025/04/em-homem-com-h-jesuita-barbosa-mostra-a-amplitude-de-seu-talento.shtml"
+},
+{
+  movieTitle: "Homem com H",
+  movieYear: 2025,
+  outlet: "VEJA São Paulo",
+  critic: "Mattheus Goto",
+  editorialScore: 90,
+  weight: 3,
+  reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/homem-com-h-ney-matogrosso-critica/"
+},
+{
+  movieTitle: "Homem com H",
+  movieYear: 2025,
+  outlet: "Omelete",
+  critic: "Caio Coletti",
+  editorialScore: 85,
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/homem-com-h-ney-matogrosso-jesuita-barbosa"
+},
+{
+  movieTitle: "Homem com H",
+  movieYear: 2025,
+  outlet: "Diario de Pernambuco",
+  critic: "André Guerra",
+  editorialScore: 80,
+  weight: 2,
+  reviewUrl: "https://www.diariodepernambuco.com.br/noticia/viver/2025/04/em-homem-com-h-jesuita-barbosa-incorpora-a-coragem-e-desobediencia.html"
+},
+{
+  movieTitle: "Homem com H",
+  movieYear: 2025,
+  outlet: "Plano Crítico",
+  critic: "Luiz Santiago",
+  editorialScore: 65,
+  weight: 1,
+  reviewUrl: "https://www.planocritico.com/critica-homem-com-h/"
+},
 ];

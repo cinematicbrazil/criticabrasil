@@ -1,6 +1,10 @@
 
 const API_URL = "https://criticabrasil-api.criticabrasilcb.workers.dev";
 
+// ========================================
+// CATÁLOGO DE FILMES
+// ========================================
+
 const movies = [
   {
     title: "Ainda Estou Aqui",
@@ -40,10 +44,18 @@ const movies = [
   }
 ];
 
+// ========================================
+// ELEMENTOS DA PÁGINA
+// ========================================
+
 const grid = document.getElementById("movieGrid");
 const search = document.getElementById("searchInput");
 
 let catalog = movies.map(movie => ({ ...movie }));
+
+// ========================================
+// BUSCAR DADOS NO TMDB
+// ========================================
 
 async function loadMovieData() {
   await Promise.all(
@@ -53,7 +65,10 @@ async function loadMovieData() {
           `${API_URL}/search?query=${encodeURIComponent(movie.title)}`
         );
 
-        if (!response.ok) return;
+        if (!response.ok) {
+          console.error(`Erro ao consultar ${movie.title}`);
+          return;
+        }
 
         const data = await response.json();
 
@@ -78,6 +93,10 @@ async function loadMovieData() {
   renderMovies(getFilteredMovies());
 }
 
+// ========================================
+// FILTRO DE BUSCA
+// ========================================
+
 function getFilteredMovies() {
   const query = search
     ? search.value.trim().toLocaleLowerCase("pt-BR")
@@ -88,57 +107,50 @@ function getFilteredMovies() {
   );
 }
 
+// ========================================
+// CRIAR CARTÕES DOS FILMES
+// ========================================
+
 function renderMovies(items) {
   if (!grid) return;
 
   grid.innerHTML = "";
 
   items.forEach(movie => {
-    const card = document.createElement("article");
+
+    // Cartão clicável quando o ID TMDB estiver disponível
+    const card = document.createElement(
+      movie.tmdbId ? "a" : "article"
+    );
+
     card.className = "movie-card";
 
     if (movie.tmdbId) {
+      card.href = `filme.html?id=${movie.tmdbId}`;
       card.classList.add("movie-card-clickable");
-      card.setAttribute(
-        "role",
-        "link"
-      );
-      card.setAttribute(
-        "tabindex",
-        "0"
-      );
       card.setAttribute(
         "aria-label",
         `Ver informações de ${movie.title}`
       );
-
-      const openMovie = () => {
-        window.location.href = `filme.html?id=${movie.tmdbId}`;
-      };
-
-      card.addEventListener("click", openMovie);
-
-      card.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          openMovie();
-        }
-      });
     }
 
+    // Cartaz
     const poster = document.createElement("div");
     poster.className = "movie-poster";
 
     if (movie.poster) {
       const image = document.createElement("img");
+
       image.src = movie.poster;
       image.alt = `Cartaz de ${movie.title}`;
       image.loading = "lazy";
+
       poster.appendChild(image);
     } else {
       poster.textContent = movie.title;
     }
 
+    // Informações
     const info = document.createElement("div");
     info.className = "movie-info";
 
@@ -155,17 +167,27 @@ function renderMovies(items) {
     status.className = "movie-status";
     status.textContent = "Aguardando avaliações";
 
+    // Montagem do cartão
     info.append(title, year, director, status);
     card.append(poster, info);
+
     grid.appendChild(card);
   });
 }
+
+// ========================================
+// EVENTO DE BUSCA
+// ========================================
 
 if (search) {
   search.addEventListener("input", () => {
     renderMovies(getFilteredMovies());
   });
 }
+
+// ========================================
+// INICIALIZAÇÃO
+// ========================================
 
 renderMovies(catalog);
 loadMovieData();

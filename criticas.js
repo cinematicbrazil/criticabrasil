@@ -57,8 +57,8 @@ const professionalReviews = [
     movieYear: 2026,
     outlet: "Folha de S.Paulo",
     critic: "Lúcia Monteiro",
-    score: null,
-    scoreMax: null,
+    score: 78,
+    scoreMax: 100,
     weight: 3,
     reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2026/09/minha-melhor-amiga-e-agradavel-e-tenta-ser-um-sex-and-the-city-brasileiro.shtml"
   },
@@ -69,8 +69,8 @@ const professionalReviews = [
     movieYear: 2026,
     outlet: "Quadro por Quadro",
     critic: "Pedro Fonseca",
-    score: null,
-    scoreMax: null,
+    score: 59,
+    scoreMax: 100,
     weight: 1,
     reviewUrl: "https://www.quadroporquadro.com.br/minha-melhor-amiga/"
   },
@@ -81,8 +81,8 @@ const professionalReviews = [
     movieYear: 2026,
     outlet: "Cine Mundo",
     critic: "Andreza Nunes",
-    score: null,
-    scoreMax: null,
+    score: 87,
+    scoreMax: 100,
     weight: 1,
     reviewUrl: "https://www.cinemundo.com.br/criticaminha-melhor-amiga/"
   },
@@ -93,8 +93,8 @@ const professionalReviews = [
     movieYear: 2026,
     outlet: "Folha Vitória",
     critic: "Gabriel Miranda",
-    score: null,
-    scoreMax: null,
+    score: 40,
+    scoreMax: 100,
     weight: 2,
     reviewUrl: "https://www.folhavitoria.com.br/cultura/filmes/critica-minha-melhor-amiga-e-tao-ruim-que-so-rende-risadas-involuntarias/"
   },
@@ -105,8 +105,8 @@ const professionalReviews = [
     movieYear: 2026,
     outlet: "Correio da Manhã",
     critic: "Rodrigo Fonseca",
-    score: null,
-    scoreMax: null,
+    score: 84,
+    scoreMax: 100,
     weight: 2,
     reviewUrl: "https://www.correiodamanha.com.br/cultura/cinema/2026/09/315731-minha-melhor-amiga-a-vez-das-manas.html"
   },
@@ -117,8 +117,8 @@ const professionalReviews = [
     movieYear: 2026,
     outlet: "Cine Set",
     critic: "Pâmela Eurídice",
-    score: null,
-    scoreMax: null,
+    score: 72,
+    scoreMax: 100,
     weight: 1,
     reviewUrl: "https://cineset.com.br/critica-minha-melhor-amiga-2026/"
   }

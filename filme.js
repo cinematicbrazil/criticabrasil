@@ -1,3 +1,4 @@
+
 const API_URL = "https://criticabrasil-api.criticabrasilcb.workers.dev";
 
 const params = new URLSearchParams(window.location.search);
@@ -39,6 +40,43 @@ function normalizeTitle(title) {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]/g, "");
+}
+
+// ========================================
+// SISTEMA DE NOTAS — ESCALA 0 A 100
+// ========================================
+
+function normalizeScore(review) {
+  const score = Number(review.score);
+  const max = Number(review.scoreMax);
+
+  if (
+    review.score === null ||
+    review.score === undefined ||
+    review.score === "" ||
+    !Number.isFinite(score) ||
+    !Number.isFinite(max) ||
+    max <= 0 ||
+    score < 0 ||
+    score > max
+  ) {
+    return null;
+  }
+
+  return (score / max) * 100;
+}
+
+function formatScore(score) {
+  return score.toLocaleString("pt-BR", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 1
+  });
+}
+
+function getScoreClass(score) {
+  if (score < 50) return "score-red";
+  if (score < 75) return "score-yellow";
+  return "score-green";
 }
 
 // ========================================
@@ -204,57 +242,50 @@ function renderProfessionalReviews(movie) {
     return;
   }
 
-  // Calcular média somente quando todas as notas
-  // publicadas utilizarem a mesma escala.
+  // Calcular média na escala de 0 a 100.
 
-  const scoredReviews = reviews.filter(review =>
-    review.score !== null &&
-    review.score !== undefined &&
-    review.score !== "" &&
-    Number.isFinite(Number(review.score))
-  );
+  const scoredReviews = reviews
+    .map(review => ({
+      review,
+      normalizedScore: normalizeScore(review)
+    }))
+    .filter(item => item.normalizedScore !== null);
 
   if (scoredReviews.length > 0) {
+    const average =
+      scoredReviews.reduce(
+        (sum, item) => sum + item.normalizedScore,
+        0
+      ) / scoredReviews.length;
+
     const averageBox = document.createElement("div");
     averageBox.className = "review-average";
+    averageBox.classList.add(getScoreClass(average));
 
-    const scales = scoredReviews.map(review =>
-      Number(review.scoreMax)
+    const averageTitle = document.createElement("strong");
+    averageTitle.textContent = "MÉDIA DA CRÍTICA PROFISSIONAL";
+
+    const averageScore = document.createElement("div");
+    averageScore.className = "review-average-score";
+    averageScore.textContent = formatScore(average);
+
+    const averageScale = document.createElement("span");
+    averageScale.className = "review-average-scale";
+    averageScale.textContent = "/100";
+
+    const averageCount = document.createElement("p");
+    averageCount.className = "review-average-count";
+    averageCount.textContent =
+      `${scoredReviews.length} avaliação(ões) profissional(is)`;
+
+    averageBox.append(
+      averageTitle,
+      averageScore,
+      averageScale,
+      averageCount
     );
 
-    const validScales = scales.every(scale =>
-      Number.isFinite(scale) && scale > 0
-    );
-
-    const sameScale =
-      validScales &&
-      scales.every(scale => scale === scales[0]);
-
-    if (sameScale) {
-      const average =
-        scoredReviews.reduce(
-          (sum, review) => sum + Number(review.score),
-          0
-        ) / scoredReviews.length;
-
-      averageBox.textContent =
-        `Média da crítica profissional: ${average.toLocaleString("pt-BR", {
-          minimumFractionDigits: 1,
-          maximumFractionDigits: 2
-        })} / ${scales[0]} (${scoredReviews.length} avaliações)`;
-
-      reviewsContainer.appendChild(averageBox);
-
-    } else {
-      const message = document.createElement("p");
-
-      message.className = "review-average-note";
-
-      message.textContent =
-        "As notas publicadas utilizam escalas diferentes ou não informadas. Média não calculada.";
-
-      reviewsContainer.appendChild(message);
-    }
+    reviewsContainer.appendChild(averageBox);
   }
 
   // Criar os cartões de críticas.
@@ -278,24 +309,33 @@ function renderProfessionalReviews(movie) {
     const score = document.createElement("p");
     score.className = "review-score";
 
-    if (
+    const normalizedScore = normalizeScore(review);
+
+    if (normalizedScore !== null) {
+      score.classList.add(getScoreClass(normalizedScore));
+      score.textContent =
+        `Nota CríticaBrasil: ${formatScore(normalizedScore)}/100`;
+
+      const originalScore = document.createElement("p");
+      originalScore.className = "review-original-score";
+
+      originalScore.textContent =
+        `Nota original: ${review.originalScore || `${review.score}/${review.scoreMax}`}`;
+
+      card.append(outlet, critic, score, originalScore);
+
+    } else if (
       review.score !== null &&
       review.score !== undefined &&
-      review.score !== "" &&
-      Number.isFinite(Number(review.score))
+      review.score !== ""
     ) {
-      const scoreValue = Number(review.score);
-      const scoreMax = Number(review.scoreMax);
+      score.textContent = "Nota sem escala válida";
+      card.append(outlet, critic, score);
 
-      score.textContent =
-        Number.isFinite(scoreMax) && scoreMax > 0
-          ? `Nota: ${scoreValue} / ${scoreMax}`
-          : `Nota publicada: ${scoreValue}`;
     } else {
       score.textContent = "Nota não publicada";
+      card.append(outlet, critic, score);
     }
-
-    card.append(outlet, critic, score);
 
     const reviewUrl = review.reviewUrl || review.url;
 

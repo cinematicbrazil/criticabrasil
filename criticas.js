@@ -1,4 +1,3 @@
-
 const professionalReviews = [
   // 1. ADOROCINEMA
   {

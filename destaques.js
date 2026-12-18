@@ -139,7 +139,7 @@ async function renderHighlights() {
     }
   }));
 
-  highlights.forEach(movie => {
+highlights.forEach((movie, index) => {
     const card = document.createElement("a");
     card.className = "movie-card movie-card-clickable";
 

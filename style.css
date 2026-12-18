@@ -1149,3 +1149,27 @@ a {
   margin: 5px 0 0;
   opacity: 0.9;
 }
+/* RANKING DOS DESTAQUES */
+.movie-poster {
+  position: relative;
+}
+
+.highlight-rank {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: #176B43;
+  border: 2px solid #E8C94A;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}

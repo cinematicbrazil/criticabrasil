@@ -19,6 +19,7 @@ const movies = [
   { title: "Nise - O Coração da Loucura", year: 2016, genre: "Drama", director: "Roberto Berliner" },
   { title: "Como Nossos Pais", year: 2017, genre: "Drama", director: "Laís Bodanzky" },
   { title: "O Roubo da Taça", year: 2016, genre: "Comédia", director: "Caito Ortiz" },
+  { title: "Minha Melhor Amiga", year: 2026, genre: "Comédia", director: "Susana Garcia" },
   { title: "Minha Mãe é uma Peça 2", year: 2016, genre: "Comédia", director: "César Rodrigues" },
   { title: "Os Dez Mandamentos - O Filme", year: 2016, genre: "Drama", director: "Alexandre Avancini" },
   { title: "Tô Ryca!", year: 2016, genre: "Comédia", director: "Pedro Antônio" },

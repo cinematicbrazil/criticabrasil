@@ -6,306 +6,56 @@ const API_URL = "https://criticabrasil-api.criticabrasilcb.workers.dev";
 // ========================================
 
 const movies = [
-  {
-    title: "Ainda Estou Aqui",
-    year: 2024,
-    genre: "Drama",
-    director: "Walter Salles"
-  },
-  {
-    title: "O Agente Secreto",
-    year: 2025,
-    genre: "Drama / Suspense",
-    director: "Kleber Mendonça Filho"
-  },
-  {
-    title: "Marte Um",
-    year: 2022,
-    genre: "Drama",
-    director: "Gabriel Martins"
-  },
-  {
-    title: "Pedágio",
-    year: 2023,
-    genre: "Drama",
-    director: "Carolina Markowicz"
-  },
-  {
-    title: "Retrato de um Certo Oriente",
-    year: 2024,
-    genre: "Drama",
-    director: "Marcelo Gomes"
-  },
-  {
-    title: "Motel Destino",
-    year: 2024,
-    genre: "Suspense",
-    director: "Karim Aïnouz"
-  },
-  {
-    title: "Que Horas Ela Volta?",
-    year: 2015,
-    genre: "Drama",
-    director: "Anna Muylaert"
-  },
-  {
-    title: "Aquarius",
-    year: 2016,
-    genre: "Drama",
-    director: "Kleber Mendonça Filho"
-  },
-  {
-    title: "Boi Neon",
-    year: 2016,
-    genre: "Drama",
-    director: "Gabriel Mascaro"
-  },
-  {
-    title: "Elis",
-    year: 2016,
-    genre: "Drama / Musical",
-    director: "Hugo Prata"
-  },
-  {
-    title: "Nise - O Coração da Loucura",
-    year: 2016,
-    genre: "Drama",
-    director: "Roberto Berliner"
-  },
-  {
-    title: "Como Nossos Pais",
-    year: 2017,
-    genre: "Drama",
-    director: "Laís Bodanzky"
-  },
-  {
-    title: "O Roubo da Taça",
-    year: 2016,
-    genre: "Comédia",
-    director: "Caito Ortiz"
-  },
-  {
-    title: "Minha Mãe é uma Peça 2",
-    year: 2016,
-    genre: "Comédia",
-    director: "César Rodrigues"
-  },
-  {
-    title: "Os Dez Mandamentos - O Filme",
-    year: 2016,
-    genre: "Drama",
-    director: "Alexandre Avancini"
-  },
-  {
-    title: "Tô Ryca!",
-    year: 2016,
-    genre: "Comédia",
-    director: "Pedro Antônio"
-  },
-  {
-    title: "Fala Sério, Mãe!",
-    year: 2017,
-    genre: "Comédia",
-    director: "Pedro Vasconcelos"
-  },
-  {
-    title: "Minha Vida em Marte",
-    year: 2018,
-    genre: "Comédia",
-    director: "Susana Garcia"
-  },
-  {
-    title: "Nada a Perder",
-    year: 2018,
-    genre: "Drama",
-    director: "Alexandre Avancini"
-  },
-  {
-    title: "As Boas Maneiras",
-    year: 2018,
-    genre: "Fantasia / Terror",
-    director: "Juliana Rojas e Marco Dutra"
-  },
-  {
-    title: "Arábia",
-    year: 2018,
-    genre: "Drama",
-    director: "Affonso Uchôa e João Dumans"
-  },
-  {
-    title: "O Animal Cordial",
-    year: 2018,
-    genre: "Terror / Suspense",
-    director: "Gabriela Amaral Almeida"
-  },
-  {
-    title: "Tungstênio",
-    year: 2018,
-    genre: "Drama",
-    director: "Heitor Dhalia"
-  },
-  {
-    title: "Temporada",
-    year: 2019,
-    genre: "Drama",
-    director: "André Novais Oliveira"
-  },
-  {
-    title: "Divino Amor",
-    year: 2019,
-    genre: "Drama / Ficção científica",
-    director: "Gabriel Mascaro"
-  },
-  {
-    title: "A Vida Invisível",
-    year: 2019,
-    genre: "Drama",
-    director: "Karim Aïnouz"
-  },
-  {
-    title: "Bacurau",
-    year: 2019,
-    genre: "Faroeste / Suspense",
-    director: "Kleber Mendonça Filho e Juliano Dornelles"
-  },
-  {
-    title: "Minha Mãe é uma Peça 3",
-    year: 2019,
-    genre: "Comédia",
-    director: "Susana Garcia"
-  },
-  {
-    title: "Nada a Perder 2",
-    year: 2019,
-    genre: "Drama",
-    director: "Alexandre Avancini"
-  },
-  {
-    title: "Divaldo - O Mensageiro da Paz",
-    year: 2019,
-    genre: "Drama",
-    director: "Clovis Mello"
-  },
-  {
-    title: "Pacarrete",
-    year: 2020,
-    genre: "Drama",
-    director: "Allan Deberton"
-  },
-  {
-    title: "A Febre",
-    year: 2020,
-    genre: "Drama",
-    director: "Maya Da-Rin"
-  },
-  {
-    title: "A Sombra do Pai",
-    year: 2019,
-    genre: "Drama / Terror",
-    director: "Gabriela Amaral Almeida"
-  },
-  {
-    title: "Marighella",
-    year: 2021,
-    genre: "Drama / Ação",
-    director: "Wagner Moura"
-  },
-  {
-    title: "Turma da Mônica: Lições",
-    year: 2021,
-    genre: "Aventura / Família",
-    director: "Daniel Rezende"
-  },
-  {
-    title: "Medida Provisória",
-    year: 2022,
-    genre: "Drama / Ficção científica",
-    director: "Lázaro Ramos"
-  },
-  {
-    title: "Eduardo e Mônica",
-    year: 2022,
-    genre: "Romance",
-    director: "René Sampaio"
-  },
-  {
-    title: "Alemão 2",
-    year: 2022,
-    genre: "Ação / Suspense",
-    director: "José Eduardo Belmonte"
-  },
-  {
-    title: "Mato Seco em Chamas",
-    year: 2023,
-    genre: "Drama",
-    director: "Adirley Queirós e Joana Pimenta"
-  },
-  {
-    title: "Tô Ryca! 2",
-    year: 2022,
-    genre: "Comédia",
-    director: "Pedro Antônio"
-  },
-  {
-    title: "Carvão",
-    year: 2022,
-    genre: "Drama",
-    director: "Carolina Markowicz"
-  },
-  {
-    title: "Minha Irmã e Eu",
-    year: 2023,
-    genre: "Comédia",
-    director: "Susana Garcia"
-  },
-  {
-    title: "O Auto da Compadecida 2",
-    year: 2024,
-    genre: "Comédia / Aventura",
-    director: "Guel Arraes e Flávia Lacerda"
-  },
-  {
-    title: "Nosso Lar 2 - Os Mensageiros",
-    year: 2024,
-    genre: "Drama / Fantasia",
-    director: "Wagner de Assis"
-  },
-  {
-    title: "Os Farofeiros 2",
-    year: 2024,
-    genre: "Comédia",
-    director: "Roberto Santucci"
-  },
-  {
-    title: "Manas",
-    year: 2025,
-    genre: "Drama",
-    director: "Mariana Brennand"
-  },
-  {
-    title: "Homem com H",
-    year: 2025,
-    genre: "Drama / Musical",
-    director: "Esmir Filho"
-  },
-  {
-    title: "Vitória",
-    year: 2025,
-    genre: "Drama",
-    director: "Andrucha Waddington"
-  },
-  {
-    title: "Elis & Tom, Só Tinha de Ser com Você",
-    year: 2023,
-    genre: "Documentário",
-    director: "Roberto de Oliveira e Jom Tob Azulay"
-  },
-  {
-    title: "Luiz Gonzaga - Légua Tirana",
-    year: 2025,
-    genre: "Drama",
-    director: "Diogo Fontes e Marcos Carvalho"
-  }
+  { title: "Ainda Estou Aqui", year: 2024, genre: "Drama", director: "Walter Salles" },
+  { title: "O Agente Secreto", year: 2025, genre: "Drama / Suspense", director: "Kleber Mendonça Filho" },
+  { title: "Marte Um", year: 2022, genre: "Drama", director: "Gabriel Martins" },
+  { title: "Pedágio", year: 2023, genre: "Drama", director: "Carolina Markowicz" },
+  { title: "Retrato de um Certo Oriente", year: 2024, genre: "Drama", director: "Marcelo Gomes" },
+  { title: "Motel Destino", year: 2024, genre: "Suspense", director: "Karim Aïnouz" },
+  { title: "Que Horas Ela Volta?", year: 2015, genre: "Drama", director: "Anna Muylaert" },
+  { title: "Aquarius", year: 2016, genre: "Drama", director: "Kleber Mendonça Filho" },
+  { title: "Boi Neon", year: 2016, genre: "Drama", director: "Gabriel Mascaro" },
+  { title: "Elis", year: 2016, genre: "Drama / Musical", director: "Hugo Prata" },
+  { title: "Nise - O Coração da Loucura", year: 2016, genre: "Drama", director: "Roberto Berliner" },
+  { title: "Como Nossos Pais", year: 2017, genre: "Drama", director: "Laís Bodanzky" },
+  { title: "O Roubo da Taça", year: 2016, genre: "Comédia", director: "Caito Ortiz" },
+  { title: "Minha Mãe é uma Peça 2", year: 2016, genre: "Comédia", director: "César Rodrigues" },
+  { title: "Os Dez Mandamentos - O Filme", year: 2016, genre: "Drama", director: "Alexandre Avancini" },
+  { title: "Tô Ryca!", year: 2016, genre: "Comédia", director: "Pedro Antônio" },
+  { title: "Fala Sério, Mãe!", year: 2017, genre: "Comédia", director: "Pedro Vasconcelos" },
+  { title: "Minha Vida em Marte", year: 2018, genre: "Comédia", director: "Susana Garcia" },
+  { title: "Nada a Perder", year: 2018, genre: "Drama", director: "Alexandre Avancini" },
+  { title: "As Boas Maneiras", year: 2018, genre: "Fantasia / Terror", director: "Juliana Rojas e Marco Dutra" },
+  { title: "Arábia", year: 2018, genre: "Drama", director: "Affonso Uchôa e João Dumans" },
+  { title: "O Animal Cordial", year: 2018, genre: "Terror / Suspense", director: "Gabriela Amaral Almeida" },
+  { title: "Tungstênio", year: 2018, genre: "Drama", director: "Heitor Dhalia" },
+  { title: "Temporada", year: 2019, genre: "Drama", director: "André Novais Oliveira" },
+  { title: "Divino Amor", year: 2019, genre: "Drama / Ficção científica", director: "Gabriel Mascaro" },
+  { title: "A Vida Invisível", year: 2019, genre: "Drama", director: "Karim Aïnouz" },
+  { title: "Bacurau", year: 2019, genre: "Faroeste / Suspense", director: "Kleber Mendonça Filho e Juliano Dornelles" },
+  { title: "Minha Mãe é uma Peça 3", year: 2019, genre: "Comédia", director: "Susana Garcia" },
+  { title: "Nada a Perder 2", year: 2019, genre: "Drama", director: "Alexandre Avancini" },
+  { title: "Divaldo - O Mensageiro da Paz", year: 2019, genre: "Drama", director: "Clovis Mello" },
+  { title: "Pacarrete", year: 2020, genre: "Drama", director: "Allan Deberton" },
+  { title: "A Febre", year: 2020, genre: "Drama", director: "Maya Da-Rin" },
+  { title: "A Sombra do Pai", year: 2019, genre: "Drama / Terror", director: "Gabriela Amaral Almeida" },
+  { title: "Marighella", year: 2021, genre: "Drama / Ação", director: "Wagner Moura" },
+  { title: "Turma da Mônica: Lições", year: 2021, genre: "Aventura / Família", director: "Daniel Rezende" },
+  { title: "Medida Provisória", year: 2022, genre: "Drama / Ficção científica", director: "Lázaro Ramos" },
+  { title: "Eduardo e Mônica", year: 2022, genre: "Romance", director: "René Sampaio" },
+  { title: "Alemão 2", year: 2022, genre: "Ação / Suspense", director: "José Eduardo Belmonte" },
+  { title: "Mato Seco em Chamas", year: 2023, genre: "Drama", director: "Adirley Queirós e Joana Pimenta" },
+  { title: "Tô Ryca! 2", year: 2022, genre: "Comédia", director: "Pedro Antônio" },
+  { title: "Carvão", year: 2022, genre: "Drama", director: "Carolina Markowicz" },
+  { title: "Minha Irmã e Eu", year: 2023, genre: "Comédia", director: "Susana Garcia" },
+  { title: "O Auto da Compadecida 2", year: 2024, genre: "Comédia / Aventura", director: "Guel Arraes e Flávia Lacerda" },
+  { title: "Nosso Lar 2 - Os Mensageiros", year: 2024, genre: "Drama / Fantasia", director: "Wagner de Assis" },
+  { title: "Os Farofeiros 2", year: 2024, genre: "Comédia", director: "Roberto Santucci" },
+  { title: "Manas", year: 2025, genre: "Drama", director: "Mariana Brennand" },
+  { title: "Homem com H", year: 2025, genre: "Drama / Musical", director: "Esmir Filho" },
+  { title: "Vitória", year: 2025, genre: "Drama", director: "Andrucha Waddington" },
+  { title: "Elis & Tom, Só Tinha de Ser com Você", year: 2023, genre: "Documentário", director: "Roberto de Oliveira e Jom Tob Azulay" },
+  { title: "Luiz Gonzaga - Légua Tirana", year: 2025, genre: "Drama", director: "Diogo Fontes e Marcos Carvalho" }
 ];
 
 // ========================================
@@ -367,7 +117,9 @@ function getFilteredMovies() {
     : "";
 
   return catalog.filter(movie =>
-    movie.title.toLocaleLowerCase("pt-BR").includes(query)
+    movie.title.toLocaleLowerCase("pt-BR").includes(query) ||
+    movie.director.toLocaleLowerCase("pt-BR").includes(query) ||
+    String(movie.year).includes(query)
   );
 }
 
@@ -380,9 +132,12 @@ function renderMovies(items) {
 
   grid.innerHTML = "";
 
-  items.forEach(movie => {
+  if (items.length === 0) {
+    grid.textContent = "Nenhum filme encontrado.";
+    return;
+  }
 
-    // Cartão clicável quando o ID TMDB estiver disponível
+  items.forEach(movie => {
     const card = document.createElement(
       movie.tmdbId ? "a" : "article"
     );
@@ -404,11 +159,9 @@ function renderMovies(items) {
 
     if (movie.poster) {
       const image = document.createElement("img");
-
       image.src = movie.poster;
       image.alt = `Cartaz de ${movie.title}`;
       image.loading = "lazy";
-
       poster.appendChild(image);
     } else {
       poster.textContent = movie.title;
@@ -431,7 +184,6 @@ function renderMovies(items) {
     status.className = "movie-status";
     status.textContent = "Aguardando avaliações";
 
-    // Montagem do cartão
     info.append(title, year, director, status);
     card.append(poster, info);
 
@@ -453,5 +205,8 @@ if (search) {
 // INICIALIZAÇÃO
 // ========================================
 
-renderMovies(catalog);
-loadMovieData();
+// Só executa quando a página possui o catálogo.
+if (grid) {
+  renderMovies(catalog);
+  loadMovieData();
+}

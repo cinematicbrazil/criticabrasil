@@ -6,8 +6,17 @@ const manualMovies = [
     year: 2019,
     genre: "Drama",
     director: "Clovis Mello",
-    overview: "",
-    cast: [],
+overview: "Cinebiografia de Divaldo Franco, que acompanha sua trajetória desde a infância em Feira de Santana, na Bahia. Desde criança, ele convive com experiências mediúnicas que provocam rejeição e incompreensão. Na adolescência, muda-se para Salvador, onde desenvolve sua mediunidade e encontra sua vocação de auxílio ao próximo. Sua trajetória culmina na criação da Mansão do Caminho, instituição dedicada à assistência social e à educação.",
+cast: [
+  "Bruno Garcia",
+  "Ghilherme Lobo",
+  "João Bravo",
+  "Regiane Alves",
+  "Marcos Veras",
+  "Laila Garin",
+  "Ana Cecília Costa",
+  "Caco Monteiro"
+],
     poster: ""
   },
   {

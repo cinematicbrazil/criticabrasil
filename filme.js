@@ -1,4 +1,3 @@
-
 const API_URL = "https://criticabrasil-api.criticabrasilcb.workers.dev";
 
 const params = new URLSearchParams(window.location.search);
@@ -46,24 +45,35 @@ function normalizeTitle(title) {
 // SISTEMA DE NOTAS — ESCALA 0 A 100
 // ========================================
 
-function normalizeScore(review) {
-  const score = Number(review.score);
-  const max = Number(review.scoreMax);
+function normalizeValue(score, max) {
+  const value = Number(score);
+  const maximum = Number(max);
 
   if (
-    review.score === null ||
-    review.score === undefined ||
-    review.score === "" ||
-    !Number.isFinite(score) ||
-    !Number.isFinite(max) ||
-    max <= 0 ||
-    score < 0 ||
-    score > max
+    score === null ||
+    score === undefined ||
+    score === "" ||
+    !Number.isFinite(value) ||
+    !Number.isFinite(maximum) ||
+    maximum <= 0 ||
+    value < 0 ||
+    value > maximum
   ) {
     return null;
   }
 
-  return (score / max) * 100;
+  return (value / maximum) * 100;
+}
+
+function normalizeScore(review) {
+  return normalizeValue(review.score, review.scoreMax);
+}
+
+function normalizeEditorialScore(review) {
+  return normalizeValue(
+    review.editorialScore,
+    review.editorialScoreMax
+  );
 }
 
 function formatScore(score) {
@@ -222,6 +232,38 @@ function getMovieReviews(movie) {
 }
 
 // ========================================
+// DEFINIR NOTA UTILIZADA NA MÉDIA
+// ========================================
+
+function getReviewEvaluation(review) {
+  const originalScore = normalizeScore(review);
+
+  // Se o veículo publicou uma nota válida,
+  // ela tem prioridade sobre a nota editorial.
+
+  if (originalScore !== null) {
+    return {
+      normalizedScore: originalScore,
+      type: "original"
+    };
+  }
+
+  // Na ausência de nota publicada, utiliza
+  // a nota editorial aprovada pelo CríticaBrasil.
+
+  const editorialScore = normalizeEditorialScore(review);
+
+  if (editorialScore !== null) {
+    return {
+      normalizedScore: editorialScore,
+      type: "editorial"
+    };
+  }
+
+  return null;
+}
+
+// ========================================
 // MÉDIA PONDERADA
 // ========================================
 
@@ -265,14 +307,35 @@ function renderProfessionalReviews(movie) {
     return;
   }
 
-  const scoredReviews = reviews
-    .map(review => ({
-      review,
-      normalizedScore: normalizeScore(review)
-    }))
-    .filter(item => item.normalizedScore !== null);
+  // Selecionar uma única nota por crítica:
+  // original, quando publicada, ou editorial,
+  // quando não existe nota original.
 
-  // Exibir média ponderada.
+  const scoredReviews = reviews
+    .map(review => {
+      const evaluation = getReviewEvaluation(review);
+
+      if (!evaluation) return null;
+
+      return {
+        review,
+        normalizedScore: evaluation.normalizedScore,
+        type: evaluation.type
+      };
+    })
+    .filter(Boolean);
+
+  const originalCount = scoredReviews.filter(
+    item => item.type === "original"
+  ).length;
+
+  const editorialCount = scoredReviews.filter(
+    item => item.type === "editorial"
+  ).length;
+
+  // ========================================
+  // MÉDIA PONDERADA
+  // ========================================
 
   if (scoredReviews.length > 0) {
     const average = calculateWeightedAverage(scoredReviews);
@@ -282,7 +345,8 @@ function renderProfessionalReviews(movie) {
     averageBox.classList.add(getScoreClass(average));
 
     const averageTitle = document.createElement("strong");
-    averageTitle.textContent = "MÉDIA PONDERADA DA CRÍTICA PROFISSIONAL";
+    averageTitle.textContent =
+      "MÉDIA PONDERADA DA CRÍTICA PROFISSIONAL";
 
     const averageScore = document.createElement("div");
     averageScore.className = "review-average-score";
@@ -294,20 +358,33 @@ function renderProfessionalReviews(movie) {
 
     const averageCount = document.createElement("p");
     averageCount.className = "review-average-count";
+
     averageCount.textContent =
-      `${scoredReviews.length} avaliação(ões) profissional(is) com nota`;
+      `${scoredReviews.length} avaliação(ões) consideradas: ` +
+      `${originalCount} nota(s) publicada(s) e ` +
+      `${editorialCount} nota(s) editorial(is) CríticaBrasil.`;
+
+    const averageExplanation = document.createElement("p");
+    averageExplanation.className = "review-average-note";
+    averageExplanation.textContent =
+      "Cada crítica participa uma única vez da média. " +
+      "Quando não há nota publicada pelo veículo, utiliza-se " +
+      "a avaliação editorial CríticaBrasil.";
 
     averageBox.append(
       averageTitle,
       averageScore,
       averageScale,
-      averageCount
+      averageCount,
+      averageExplanation
     );
 
     reviewsContainer.appendChild(averageBox);
   }
 
-  // Criar cartões individuais.
+  // ========================================
+  // CARTÕES INDIVIDUAIS
+  // ========================================
 
   reviews.forEach(review => {
     const card = document.createElement("article");
@@ -323,35 +400,84 @@ function renderProfessionalReviews(movie) {
       ? `Por ${review.critic}`
       : "Autoria não informada";
 
-    const score = document.createElement("p");
-    score.className = "review-score";
+    card.append(outlet, critic);
 
-    const normalizedScore = normalizeScore(review);
+    // Nota publicada pelo veículo.
 
-    if (normalizedScore !== null) {
-      score.classList.add(getScoreClass(normalizedScore));
-      score.textContent =
-        `Nota CríticaBrasil: ${formatScore(normalizedScore)}/100`;
+    const originalNormalized = normalizeScore(review);
 
-      const originalScore = document.createElement("p");
-      originalScore.className = "review-original-score";
-      originalScore.textContent =
-        `Nota original: ${review.originalScore || `${review.score}/${review.scoreMax}`}`;
+    if (originalNormalized !== null) {
+      const originalLabel = document.createElement("p");
+      originalLabel.className = "review-score";
+      originalLabel.classList.add(
+        getScoreClass(originalNormalized)
+      );
 
-      card.append(outlet, critic, score, originalScore);
+      originalLabel.textContent =
+        `Nota publicada: ${formatScore(originalNormalized)}/100`;
+
+      const originalDescription = document.createElement("p");
+      originalDescription.className = "review-original-score";
+
+      originalDescription.textContent =
+        `Nota original do veículo: ${
+          review.originalScore ||
+          `${review.score}/${review.scoreMax}`
+        }`;
+
+      card.append(originalLabel, originalDescription);
 
     } else if (
       review.score !== null &&
       review.score !== undefined &&
       review.score !== ""
     ) {
-      score.textContent = "Nota sem escala válida";
-      card.append(outlet, critic, score);
+      const invalidLabel = document.createElement("p");
+      invalidLabel.className = "review-original-score";
+      invalidLabel.textContent =
+        "Nota original informada sem escala válida.";
 
-    } else {
-      score.textContent = "Nota não publicada";
-      card.append(outlet, critic, score);
+      card.appendChild(invalidLabel);
     }
+
+    // Nota editorial CríticaBrasil.
+
+    const editorialNormalized = normalizeEditorialScore(review);
+
+    if (editorialNormalized !== null) {
+      const editorialLabel = document.createElement("p");
+      editorialLabel.className = "review-score";
+      editorialLabel.classList.add(
+        getScoreClass(editorialNormalized)
+      );
+
+      editorialLabel.textContent =
+        `Nota editorial CríticaBrasil: ${formatScore(editorialNormalized)}/100`;
+
+      card.appendChild(editorialLabel);
+
+      const editorialDescription = document.createElement("p");
+      editorialDescription.className = "review-original-score";
+      editorialDescription.textContent =
+        "Avaliação editorial própria, baseada no conteúdo da crítica publicada.";
+
+      card.appendChild(editorialDescription);
+    }
+
+    // Nenhuma nota disponível.
+
+    if (
+      originalNormalized === null &&
+      editorialNormalized === null
+    ) {
+      const noScore = document.createElement("p");
+      noScore.className = "review-original-score";
+      noScore.textContent = "Nota não publicada e sem avaliação editorial.";
+
+      card.appendChild(noScore);
+    }
+
+    // Link para a crítica original.
 
     const reviewUrl = review.reviewUrl || review.url;
 
@@ -359,7 +485,10 @@ function renderProfessionalReviews(movie) {
       try {
         const url = new URL(reviewUrl);
 
-        if (url.protocol === "https:" || url.protocol === "http:") {
+        if (
+          url.protocol === "https:" ||
+          url.protocol === "http:"
+        ) {
           const link = document.createElement("a");
 
           link.href = url.href;

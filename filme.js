@@ -74,8 +74,8 @@ function formatScore(score) {
 }
 
 function getScoreClass(score) {
-  if (score < 50) return "score-red";
-  if (score < 75) return "score-yellow";
+  if (score <= 48) return "score-red";
+  if (score <= 60) return "score-yellow";
   return "score-green";
 }
 

@@ -272,4 +272,128 @@ const professionalReviews = [
     weight: 1,
     reviewUrl: "https://desconstruindooverbo.com.br/to-ryca-2-critica/"
   }
+  
+  // ========================================
+  // TÔ RYCA! (2016)
+  // ========================================
+
+  // NOTAS PUBLICADAS
+
+  {
+    movieTitle: "Tô Ryca!",
+    movieYear: 2016,
+    outlet: "AdoroCinema",
+    critic: "Francisco Russo",
+    score: 30,
+    scoreMax: 100,
+    originalScore: "1,5/5",
+    weight: 2,
+    reviewUrl: "https://www.adorocinema.com/filmes/filme-234934/criticas-adorocinema/"
+  },
+  {
+    movieTitle: "Tô Ryca!",
+    movieYear: 2016,
+    outlet: "Papo de Cinema",
+    critic: "Robledo Milani",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "6/10",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca/"
+  },
+  {
+    movieTitle: "Tô Ryca!",
+    movieYear: 2016,
+    outlet: "Papo de Cinema",
+    critic: "Alysson Oliveira",
+    score: 10,
+    scoreMax: 100,
+    originalScore: "1/10",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca/"
+  },
+  {
+    movieTitle: "Tô Ryca!",
+    movieYear: 2016,
+    outlet: "Papo de Cinema",
+    critic: "Adriana Androvandi",
+    score: 20,
+    scoreMax: 100,
+    originalScore: "2/10",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca/"
+  },
+  {
+    movieTitle: "Tô Ryca!",
+    movieYear: 2016,
+    outlet: "Papo de Cinema",
+    critic: "Francisco Carbone",
+    score: 50,
+    scoreMax: 100,
+    originalScore: "5/10",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca/"
+  },
+  {
+    movieTitle: "Tô Ryca!",
+    movieYear: 2016,
+    outlet: "Papo de Cinema",
+    critic: "Diego Benevides",
+    score: 50,
+    scoreMax: 100,
+    originalScore: "5/10",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca/"
+  },
+
+  // NOTAS EDITORIAIS CRÍTICABRASIL
+
+  {
+    movieTitle: "Tô Ryca!",
+    movieYear: 2016,
+    outlet: "Gazeta do Povo",
+    critic: "Anderson Gonçalves",
+    score: null,
+    scoreMax: null,
+    editorialScore: 25,
+    editorialScoreMax: 100,
+    weight: 2,
+    reviewUrl: "https://www.gazetadopovo.com.br/caderno-g/cinema/filme-to-ryca-evidencia-o-que-ha-de-pior-no-cinema-brasileiro-bft05x02a0772utj6baz3vvkw/"
+  },
+  {
+    movieTitle: "Tô Ryca!",
+    movieYear: 2016,
+    outlet: "VEJA",
+    critic: "Tiago Faria",
+    score: null,
+    scoreMax: null,
+    editorialScore: 60,
+    editorialScoreMax: 100,
+    weight: 3,
+    reviewUrl: "https://www.adorocinema.com/filmes/filme-234934/criticas/imprensa/"
+  },
+  {
+    movieTitle: "Tô Ryca!",
+    movieYear: 2016,
+    outlet: "CinePipocaCult",
+    critic: "Amanda Aouad",
+    score: null,
+    scoreMax: null,
+    editorialScore: 78,
+    editorialScoreMax: 100,
+    weight: 1,
+    reviewUrl: "https://www.cinepipocacult.com.br/2016/09/to-ryca.html"
+  },
+  {
+    movieTitle: "Tô Ryca!",
+    movieYear: 2016,
+    outlet: "A Tarde",
+    critic: "Bruno Porciúncula",
+    score: null,
+    scoreMax: null,
+    editorialScore: 20,
+    editorialScoreMax: 100,
+    weight: 2,
+    reviewUrl: "https://atarde.com.br/a-tarde-/cineinsite/dificil-achar-alguma-graca-na-comedia-nacional-to-ryca-810595"
+  }
 ];

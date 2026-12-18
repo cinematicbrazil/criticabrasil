@@ -152,9 +152,16 @@ highlights.forEach((movie, index) => {
     }
 
     const poster = document.createElement("div");
-    poster.className = "movie-poster";
+poster.className = "movie-poster";
 
-    const posterUrl = movie.poster || movie.poster_url;
+const rank = document.createElement("span");
+rank.className = "highlight-rank";
+rank.textContent = `${index + 1}º`;
+rank.setAttribute("aria-label", `${index + 1}º lugar no ranking`);
+
+poster.appendChild(rank);
+
+const posterUrl = movie.poster || movie.poster_url;
 
     if (posterUrl) {
       const image = document.createElement("img");

@@ -34,6 +34,14 @@ function getNames(items) {
     .join(", ") || "Não informado";
 }
 
+function normalizeTitle(title) {
+  return String(title || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+}
+
 // ========================================
 // MONTAR PÁGINA DO FILME
 // ========================================
@@ -43,9 +51,13 @@ function renderFilm(movie) {
   const year = getYear(movie);
   const overview = movie.overview || "Sinopse não disponível.";
   const director = movie.director || "Não informado";
+
   const genres = getNames(
-    Array.isArray(movie.genres) ? movie.genres : movie.genre?.split("/").map(g => g.trim())
+    Array.isArray(movie.genres)
+      ? movie.genres
+      : movie.genre?.split("/").map(g => g.trim())
   );
+
   const cast = getNames(
     (movie.cast || []).slice(0, 8)
   );
@@ -82,6 +94,7 @@ function renderFilm(movie) {
     document.createTextNode(title + " "),
     document.createElement("span")
   );
+
   heading.lastElementChild.textContent = `(${year})`;
 
   const metadata = document.createElement("div");
@@ -89,13 +102,23 @@ function renderFilm(movie) {
 
   const directorParagraph = document.createElement("p");
   const directorLabel = document.createElement("strong");
+
   directorLabel.textContent = "Direção: ";
-  directorParagraph.append(directorLabel, document.createTextNode(director));
+
+  directorParagraph.append(
+    directorLabel,
+    document.createTextNode(director)
+  );
 
   const genreParagraph = document.createElement("p");
   const genreLabel = document.createElement("strong");
+
   genreLabel.textContent = "Gênero: ";
-  genreParagraph.append(genreLabel, document.createTextNode(genres));
+
+  genreParagraph.append(
+    genreLabel,
+    document.createTextNode(genres)
+  );
 
   metadata.append(directorParagraph, genreParagraph);
 
@@ -124,6 +147,181 @@ function renderFilm(movie) {
   detailsContainer.append(posterContainer, information);
 
   document.title = `${title} | CríticaBrasil`;
+
+  renderProfessionalReviews(movie);
+}
+
+// ========================================
+// IDENTIFICAR CRÍTICAS DO FILME
+// ========================================
+
+function getMovieReviews(movie) {
+  if (typeof professionalReviews === "undefined") {
+    return [];
+  }
+
+  const title = normalizeTitle(movie.title);
+  const year = String(getYear(movie));
+
+  return professionalReviews.filter(review => {
+    const reviewId = String(review.movieId || "");
+    const reviewTmdbId = String(review.tmdbId || "");
+    const reviewManualId = String(review.manualId || "");
+
+    const idMatch =
+      (movieId && reviewId === String(movieId)) ||
+      (movieId && reviewTmdbId === String(movieId)) ||
+      (manualId && reviewId === String(manualId)) ||
+      (manualId && reviewManualId === String(manualId));
+
+    const titleMatch =
+      review.movieTitle &&
+      normalizeTitle(review.movieTitle) === title;
+
+    const yearMatch =
+      !review.movieYear ||
+      String(review.movieYear) === year;
+
+    return Boolean(idMatch || (titleMatch && yearMatch));
+  });
+}
+
+// ========================================
+// EXIBIR CRÍTICAS PROFISSIONAIS
+// ========================================
+
+function renderProfessionalReviews(movie) {
+  reviewsContainer.replaceChildren();
+
+  const reviews = getMovieReviews(movie);
+
+  if (reviews.length === 0) {
+    const message = document.createElement("p");
+
+    message.textContent =
+      "Ainda não há críticas profissionais cadastradas para este filme.";
+
+    reviewsContainer.appendChild(message);
+    return;
+  }
+
+  // Calcular média somente quando todas as notas
+  // publicadas utilizarem a mesma escala.
+
+  const scoredReviews = reviews.filter(review =>
+    review.score !== null &&
+    review.score !== undefined &&
+    review.score !== "" &&
+    Number.isFinite(Number(review.score))
+  );
+
+  if (scoredReviews.length > 0) {
+    const averageBox = document.createElement("div");
+    averageBox.className = "review-average";
+
+    const scales = scoredReviews.map(review =>
+      Number(review.scoreMax)
+    );
+
+    const validScales = scales.every(scale =>
+      Number.isFinite(scale) && scale > 0
+    );
+
+    const sameScale =
+      validScales &&
+      scales.every(scale => scale === scales[0]);
+
+    if (sameScale) {
+      const average =
+        scoredReviews.reduce(
+          (sum, review) => sum + Number(review.score),
+          0
+        ) / scoredReviews.length;
+
+      averageBox.textContent =
+        `Média da crítica profissional: ${average.toLocaleString("pt-BR", {
+          minimumFractionDigits: 1,
+          maximumFractionDigits: 2
+        })} / ${scales[0]} (${scoredReviews.length} avaliações)`;
+
+      reviewsContainer.appendChild(averageBox);
+
+    } else {
+      const message = document.createElement("p");
+
+      message.className = "review-average-note";
+
+      message.textContent =
+        "As notas publicadas utilizam escalas diferentes ou não informadas. Média não calculada.";
+
+      reviewsContainer.appendChild(message);
+    }
+  }
+
+  // Criar os cartões de críticas.
+
+  reviews.forEach(review => {
+    const card = document.createElement("article");
+    card.className = "review-card";
+
+    const outlet = document.createElement("h3");
+    outlet.className = "review-outlet";
+    outlet.textContent = review.outlet || "Veículo não informado";
+
+    const critic = document.createElement("p");
+    critic.className = "review-critic";
+
+    critic.textContent =
+      review.critic
+        ? `Por ${review.critic}`
+        : "Autoria não informada";
+
+    const score = document.createElement("p");
+    score.className = "review-score";
+
+    if (
+      review.score !== null &&
+      review.score !== undefined &&
+      review.score !== "" &&
+      Number.isFinite(Number(review.score))
+    ) {
+      const scoreValue = Number(review.score);
+      const scoreMax = Number(review.scoreMax);
+
+      score.textContent =
+        Number.isFinite(scoreMax) && scoreMax > 0
+          ? `Nota: ${scoreValue} / ${scoreMax}`
+          : `Nota publicada: ${scoreValue}`;
+    } else {
+      score.textContent = "Nota não publicada";
+    }
+
+    card.append(outlet, critic, score);
+
+    const reviewUrl = review.reviewUrl || review.url;
+
+    if (reviewUrl) {
+      try {
+        const url = new URL(reviewUrl);
+
+        if (url.protocol === "https:" || url.protocol === "http:") {
+          const link = document.createElement("a");
+
+          link.href = url.href;
+          link.textContent = "Ler crítica original";
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.className = "review-link";
+
+          card.appendChild(link);
+        }
+      } catch (error) {
+        console.warn("Link de crítica inválido:", reviewUrl);
+      }
+    }
+
+    reviewsContainer.appendChild(card);
+  });
 }
 
 // ========================================

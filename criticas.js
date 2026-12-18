@@ -395,5 +395,263 @@ const professionalReviews = [
     editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://atarde.com.br/a-tarde-/cineinsite/dificil-achar-alguma-graca-na-comedia-nacional-to-ryca-810595"
+  },
+  
+  // ========================================
+  // FEITO PIPA (2026)
+  // ========================================
+
+  // NOTAS PUBLICADAS
+
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "AdoroCinema",
+    critic: "Aline Pereira",
+    score: 4.5,
+    scoreMax: 5,
+    weight: 2,
+    reviewUrl: "https://www.adorocinema.com/filmes/filme-1000015851/criticas-adorocinema/"
+  },
+
+  // PAPO DE CINEMA
+
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Papo de Cinema",
+    critic: "Robledo Milani",
+    score: 9,
+    scoreMax: 10,
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/feito-pipa/"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Papo de Cinema",
+    critic: "Daniela Pedroso",
+    score: 9,
+    scoreMax: 10,
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/feito-pipa/"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Papo de Cinema",
+    critic: "Edu Fernandes",
+    score: 8,
+    scoreMax: 10,
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/feito-pipa/"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Papo de Cinema",
+    critic: "Ailton Monteiro",
+    score: 8,
+    scoreMax: 10,
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/feito-pipa/"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Papo de Cinema",
+    critic: "Carlos Helí de Almeida",
+    score: 7,
+    scoreMax: 10,
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/feito-pipa/"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Papo de Cinema",
+    critic: "Miguel Barbieri",
+    score: 6,
+    scoreMax: 10,
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/feito-pipa/"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Papo de Cinema",
+    critic: "Ticiano Osorio",
+    score: 8,
+    scoreMax: 10,
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/feito-pipa/"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Papo de Cinema",
+    critic: "Chico Fireman",
+    score: 6,
+    scoreMax: 10,
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/feito-pipa/"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Papo de Cinema",
+    critic: "Francisco Carbone",
+    score: 8,
+    scoreMax: 10,
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/feito-pipa/"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Papo de Cinema",
+    critic: "Arthur Gadelha",
+    score: 8,
+    scoreMax: 10,
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/feito-pipa/"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Papo de Cinema",
+    critic: "Monica Kanitz",
+    score: 8,
+    scoreMax: 10,
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/feito-pipa/"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Papo de Cinema",
+    critic: "Carissa Vieira",
+    score: 9,
+    scoreMax: 10,
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/feito-pipa/"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Papo de Cinema",
+    critic: "Suzana Vidigal",
+    score: 6,
+    scoreMax: 10,
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/feito-pipa/"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Papo de Cinema",
+    critic: "Leonardo Ribeiro",
+    score: 6,
+    scoreMax: 10,
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/feito-pipa/"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Papo de Cinema",
+    critic: "Marília Barbosa",
+    score: 7,
+    scoreMax: 10,
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/feito-pipa/"
+  },
+
+  // LEITURA FÍLMICA
+
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Leitura Fílmica",
+    critic: "Eduardo Kaneco",
+    score: 4.5,
+    scoreMax: 5,
+    weight: 1,
+    reviewUrl: "https://leiturafilmica.com.br/feito-pipa/"
+  },
+
+  // ========================================
+  // NOTAS EDITORIAIS CRÍTICABRASIL
+  // ========================================
+
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Folha de S.Paulo",
+    critic: "Inácio Araujo",
+    editorialScore: 55,
+    editorialScoreMax: 100,
+    weight: 3,
+    reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2026/11/filme-feito-pipa-traz-tramas-e-personagens-com-pouca-precisao.shtml"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Omelete",
+    critic: "André Zuliani",
+    editorialScore: 90,
+    editorialScoreMax: 100,
+    weight: 2,
+    reviewUrl: "https://www.omelete.com.br/filmes/criticas/feito-pipa-critica-filme-lazaro-ramos"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Cineweb",
+    critic: "Neusa Barbosa",
+    editorialScore: 90,
+    editorialScoreMax: 100,
+    weight: 2,
+    reviewUrl: "https://www.cineweb.com.br/Filmes/Ler/9496/feito-pipa"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Revista Cult",
+    critic: "Redação",
+    editorialScore: 90,
+    editorialScoreMax: 100,
+    weight: 1,
+    reviewUrl: "https://revistacult.uol.com.br/home/o-papai-vai-passar-mal-uma-infancia-anacronica-em-feito-pipa/"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Quadro por Quadro",
+    critic: "Felipe Fornari",
+    editorialScore: 85,
+    editorialScoreMax: 100,
+    weight: 1,
+    reviewUrl: "https://www.quadroporquadro.com.br/feito-pipa/"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "CineFialho",
+    critic: "Marco Fialho",
+    editorialScore: 75,
+    editorialScoreMax: 100,
+    weight: 1,
+    reviewUrl: "https://cinefialho.blogspot.com/2026/10/feito-pipa-2026-dir-allan-deberton.html"
+  },
+  {
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "OCA/UFF",
+    critic: "João Pedro Ferreira",
+    editorialScore: 80,
+    editorialScoreMax: 100,
+    weight: 1,
+    reviewUrl: "https://oca.observatorio.uff.br/?p=12659"
   }
 ];

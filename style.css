@@ -776,3 +776,126 @@ a {
   height: auto;
   object-fit: contain;
 }
+
+/* ========================================
+   NOVO DESIGN — CATÁLOGO
+======================================== */
+
+.catalog-section {
+  padding: 65px 0 80px;
+  background: #F5F7F5;
+  min-height: 75vh;
+}
+
+.catalog-section .container {
+  max-width: 1200px;
+}
+
+/* Cabeçalho */
+
+.catalog-section .section-heading {
+  display: block;
+  margin-bottom: 32px;
+}
+
+.catalog-section .section-heading h1 {
+  color: #17251C;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin-bottom: 10px;
+}
+
+.catalog-section .section-heading h1::after {
+  content: ".";
+  color: #176B43;
+}
+
+.catalog-section .section-heading p {
+  color: #68756C;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Área de pesquisa */
+
+.catalog-search {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 220px 170px;
+  gap: 12px;
+  background: #FFFFFF;
+  padding: 20px;
+  border: 1px solid #E2E9E3;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(23, 55, 35, 0.04);
+  margin-bottom: 35px;
+}
+/* Campo de busca e filtros */
+
+.catalog-search input,
+.catalog-search select {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid #DCE5DD;
+  border-radius: 10px;
+  background-color: #F8FAF8;
+  color: #24352A;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+.catalog-search input::placeholder {
+  color: #89948B;
+}
+
+.catalog-search input:focus,
+.catalog-search select:focus {
+  border-color: #176B43;
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(23, 107, 67, 0.10);
+}
+
+.catalog-search select {
+  cursor: pointer;
+}
+
+/* Cartões do catálogo */
+
+.movie-grid {
+  gap: 25px;
+}
+
+/* Responsividade */
+
+@media (max-width: 850px) {
+  .catalog-search {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .catalog-search input {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .catalog-section {
+    padding: 40px 0 55px;
+  }
+
+  .catalog-section .section-heading h1 {
+    font-size: 30px;
+  }
+
+  .catalog-search {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .catalog-search input {
+    grid-column: auto;
+  }
+}

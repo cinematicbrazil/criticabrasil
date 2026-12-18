@@ -139,7 +139,6 @@ function renderFilm(movie) {
 
   const directorParagraph = document.createElement("p");
   const directorLabel = document.createElement("strong");
-
   directorLabel.textContent = "Direção: ";
 
   directorParagraph.append(
@@ -149,7 +148,6 @@ function renderFilm(movie) {
 
   const genreParagraph = document.createElement("p");
   const genreLabel = document.createElement("strong");
-
   genreLabel.textContent = "Gênero: ";
 
   genreParagraph.append(
@@ -224,6 +222,31 @@ function getMovieReviews(movie) {
 }
 
 // ========================================
+// MÉDIA PONDERADA
+// ========================================
+
+function calculateWeightedAverage(scoredReviews) {
+  let totalPoints = 0;
+  let totalWeight = 0;
+
+  scoredReviews.forEach(item => {
+    const weight = Number(item.review.weight);
+
+    const validWeight =
+      Number.isFinite(weight) && weight > 0
+        ? weight
+        : 1;
+
+    totalPoints += item.normalizedScore * validWeight;
+    totalWeight += validWeight;
+  });
+
+  if (totalWeight === 0) return null;
+
+  return totalPoints / totalWeight;
+}
+
+// ========================================
 // EXIBIR CRÍTICAS PROFISSIONAIS
 // ========================================
 
@@ -242,8 +265,6 @@ function renderProfessionalReviews(movie) {
     return;
   }
 
-  // Calcular média na escala de 0 a 100.
-
   const scoredReviews = reviews
     .map(review => ({
       review,
@@ -251,19 +272,17 @@ function renderProfessionalReviews(movie) {
     }))
     .filter(item => item.normalizedScore !== null);
 
+  // Exibir média ponderada.
+
   if (scoredReviews.length > 0) {
-    const average =
-      scoredReviews.reduce(
-        (sum, item) => sum + item.normalizedScore,
-        0
-      ) / scoredReviews.length;
+    const average = calculateWeightedAverage(scoredReviews);
 
     const averageBox = document.createElement("div");
     averageBox.className = "review-average";
     averageBox.classList.add(getScoreClass(average));
 
     const averageTitle = document.createElement("strong");
-    averageTitle.textContent = "MÉDIA DA CRÍTICA PROFISSIONAL";
+    averageTitle.textContent = "MÉDIA PONDERADA DA CRÍTICA PROFISSIONAL";
 
     const averageScore = document.createElement("div");
     averageScore.className = "review-average-score";
@@ -276,7 +295,7 @@ function renderProfessionalReviews(movie) {
     const averageCount = document.createElement("p");
     averageCount.className = "review-average-count";
     averageCount.textContent =
-      `${scoredReviews.length} avaliação(ões) profissional(is)`;
+      `${scoredReviews.length} avaliação(ões) profissional(is) com nota`;
 
     averageBox.append(
       averageTitle,
@@ -288,7 +307,7 @@ function renderProfessionalReviews(movie) {
     reviewsContainer.appendChild(averageBox);
   }
 
-  // Criar os cartões de críticas.
+  // Criar cartões individuais.
 
   reviews.forEach(review => {
     const card = document.createElement("article");
@@ -300,11 +319,9 @@ function renderProfessionalReviews(movie) {
 
     const critic = document.createElement("p");
     critic.className = "review-critic";
-
-    critic.textContent =
-      review.critic
-        ? `Por ${review.critic}`
-        : "Autoria não informada";
+    critic.textContent = review.critic
+      ? `Por ${review.critic}`
+      : "Autoria não informada";
 
     const score = document.createElement("p");
     score.className = "review-score";
@@ -318,7 +335,6 @@ function renderProfessionalReviews(movie) {
 
       const originalScore = document.createElement("p");
       originalScore.className = "review-original-score";
-
       originalScore.textContent =
         `Nota original: ${review.originalScore || `${review.score}/${review.scoreMax}`}`;
 

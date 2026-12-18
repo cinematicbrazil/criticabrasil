@@ -1,4 +1,3 @@
-
 const API_URL = "https://criticabrasil-api.criticabrasilcb.workers.dev";
 
 const params = new URLSearchParams(window.location.search);

@@ -1,3 +1,4 @@
+
 const API_URL = "https://criticabrasil-api.criticabrasilcb.workers.dev";
 
 const params = new URLSearchParams(window.location.search);
@@ -372,10 +373,21 @@ function renderProfessionalReviews(movie) {
   }
 
   // ========================================
+  // ORDENAR CRÍTICAS DA MAIOR PARA A MENOR
+  // ========================================
+
+  const sortedReviews = [...reviews].sort((a, b) => {
+    const scoreA = getReviewEvaluation(a)?.normalizedScore ?? -1;
+    const scoreB = getReviewEvaluation(b)?.normalizedScore ?? -1;
+
+    return scoreB - scoreA;
+  });
+
+  // ========================================
   // CARTÕES INDIVIDUAIS
   // ========================================
 
-  reviews.forEach(review => {
+  sortedReviews.forEach(review => {
     const card = document.createElement("article");
     card.className = "review-card";
 

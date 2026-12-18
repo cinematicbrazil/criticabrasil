@@ -134,5 +134,142 @@ const professionalReviews = [
     editorialScoreMax: 100,
     weight: 1,
     reviewUrl: "https://cineset.com.br/critica-minha-melhor-amiga-2026/"
+  }, 
+
+  
+  // ========================================
+  // TÔ RYCA! 2 (2022)
+  // ========================================
+
+  // NOTAS PUBLICADAS
+
+  {
+    movieTitle: "Tô Ryca! 2",
+    movieYear: 2022,
+    outlet: "UOL Splash",
+    critic: "Renata Nogueira",
+    score: 88,
+    scoreMax: 100,
+    originalScore: "4,4/5",
+    weight: 3,
+    reviewUrl: "https://www.uol.com.br/splash/filmes/critica/to-ryca-2-faz-rir-de-perrengues-e-prova-que-pobre-e-que-ajuda-pobre.htm"
+  },
+  {
+    movieTitle: "Tô Ryca! 2",
+    movieYear: 2022,
+    outlet: "Papo de Cinema",
+    critic: "Bruno Carmelo",
+    score: 40,
+    scoreMax: 100,
+    originalScore: "2/5",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca-2/"
+  },
+  {
+    movieTitle: "Tô Ryca! 2",
+    movieYear: 2022,
+    outlet: "Papo de Cinema",
+    critic: "Robledo Milani",
+    score: 80,
+    scoreMax: 100,
+    originalScore: "4/5",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca-2/"
+  },
+  {
+    movieTitle: "Tô Ryca! 2",
+    movieYear: 2022,
+    outlet: "Papo de Cinema",
+    critic: "Ailton Monteiro",
+    score: 80,
+    scoreMax: 100,
+    originalScore: "4/5",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca-2/"
+  },
+  {
+    movieTitle: "Tô Ryca! 2",
+    movieYear: 2022,
+    outlet: "Cineplayers",
+    critic: "Alexandre Koball",
+    score: 100,
+    scoreMax: 100,
+    originalScore: "5/5",
+    weight: 1,
+    reviewUrl: "https://iprofesional.apple.cineplayers.com/filmes/to-ryca-2"
+  },
+  {
+    movieTitle: "Tô Ryca! 2",
+    movieYear: 2022,
+    outlet: "Pipocas Club",
+    critic: "Thiago Muniz",
+    score: 70,
+    scoreMax: 100,
+    originalScore: "7/10",
+    weight: 1,
+    reviewUrl: "https://pipocasclub.com.br/2022/02/03/critica-to-ryca-2-carisma-abundante-de-samantha-schmutz-salva-sequencia-da-mesmice/"
+  },
+
+  // NOTAS EDITORIAIS CRÍTICABRASIL
+
+  {
+    movieTitle: "Tô Ryca! 2",
+    movieYear: 2022,
+    outlet: "VEJA São Paulo",
+    critic: "Barbara Demerov",
+    score: null,
+    scoreMax: null,
+    editorialScore: 60,
+    editorialScoreMax: 100,
+    weight: 3,
+    reviewUrl: "https://vejasp.abril.com.br/coluna/filmes-e-series/to-ryca-2-continuacao/"
+  },
+  {
+    movieTitle: "Tô Ryca! 2",
+    movieYear: 2022,
+    outlet: "Diário do Rio",
+    critic: "Sara Ganime",
+    score: null,
+    scoreMax: null,
+    editorialScore: 74,
+    editorialScoreMax: 100,
+    weight: 2,
+    reviewUrl: "https://www.diariodorio.com/critica-do-filme-to-ryca-2/"
+  },
+  {
+    movieTitle: "Tô Ryca! 2",
+    movieYear: 2022,
+    outlet: "A Toupeira",
+    critic: "Angela Debellis",
+    score: null,
+    scoreMax: null,
+    editorialScore: 78,
+    editorialScoreMax: 100,
+    weight: 1,
+    reviewUrl: "https://www.atoupeira.com.br/critica-to-ryca-2/"
+  },
+  {
+    movieTitle: "Tô Ryca! 2",
+    movieYear: 2022,
+    outlet: "Vivente Andante",
+    critic: "Felipe Novoa",
+    score: null,
+    scoreMax: null,
+    editorialScore: 42,
+    editorialScoreMax: 100,
+    weight: 1,
+    reviewUrl: "https://viventeandante.com/to-ryca-2-samanta-schmutz-da-show-mas-filme-e-a-celebracao-do-estereotipo/"
+  },
+  {
+    movieTitle: "Tô Ryca! 2",
+    movieYear: 2022,
+    outlet: "{Des}Construindo o Verbo",
+    critic: "Alison Henrique",
+    score: null,
+    scoreMax: null,
+    editorialScore: 55,
+    editorialScoreMax: 100,
+    weight: 1,
+    reviewUrl: "https://desconstruindooverbo.com.br/to-ryca-2-critica/"
   }
 ];

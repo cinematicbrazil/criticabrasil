@@ -677,4 +677,14 @@ a {
   .professional-reviews {
     padding: 20px;
   }
+.movie-card-clickable {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.movie-card-clickable:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 4px;
 }

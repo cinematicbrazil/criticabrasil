@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176B43">
+  <meta name="description" content="Explore o catálogo de filmes brasileiros do CríticaBrasil.">
+  <title>Catálogo de Filmes | CríticaBrasil</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="index.html">
+        <img src="criticabrasil-logo.png" alt="CríticaBrasil" class="logo">
+      </a>
+
+      <nav>
+        <a href="index.html">Início</a>
+        <a href="catalogo.html" class="active">Catálogo</a>
+        <a href="index.html#sobre">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="catalog-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <h1>Catálogo de filmes</h1>
+          <p>Explore os filmes brasileiros e descubra o que a crítica especializada está dizendo.</p>
+        </div>
+
+        <div class="catalog-search">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Buscar filme, diretor ou ano..."
+          >
+        </div>
+
+        <div id="movieGrid" class="movie-grid"></div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>CríticaBrasil — O cinema brasileiro sob o olhar da crítica.</p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=20261218"></script>
+
+</body>
+</html>

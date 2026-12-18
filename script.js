@@ -52,6 +52,7 @@ const movies = [
   { title: "Nosso Lar 2 - Os Mensageiros", year: 2024, genre: "Drama / Fantasia", director: "Wagner de Assis" },
   { title: "Os Farofeiros 2", year: 2024, genre: "Comédia", director: "Roberto Santucci" },
   { title: "Manas", year: 2025, genre: "Drama", director: "Mariana Brennand" },
+  {title: "Feito Pipa", year: 2026, genre: "Drama", director: "Allan Deberton" },
   { title: "Homem com H", year: 2025, genre: "Drama / Musical", director: "Esmir Filho" },
   { title: "Vitória", year: 2025, genre: "Drama", director: "Andrucha Waddington" },
   { title: "Elis & Tom, Só Tinha de Ser com Você", year: 2023, genre: "Documentário", director: "Roberto de Oliveira e Jom Tob Azulay" },

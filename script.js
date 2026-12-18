@@ -108,7 +108,7 @@ async function loadMovieData() {
 }
 
 // ========================================
-// FILTRO DE BUSCA
+// FILTRO DE BUSCA E ORDEM ALFABÉTICA
 // ========================================
 
 function getFilteredMovies() {
@@ -116,11 +116,17 @@ function getFilteredMovies() {
     ? search.value.trim().toLocaleLowerCase("pt-BR")
     : "";
 
-  return catalog.filter(movie =>
-    movie.title.toLocaleLowerCase("pt-BR").includes(query) ||
-    movie.director.toLocaleLowerCase("pt-BR").includes(query) ||
-    String(movie.year).includes(query)
-  );
+  return catalog
+    .filter(movie =>
+      movie.title.toLocaleLowerCase("pt-BR").includes(query) ||
+      movie.director.toLocaleLowerCase("pt-BR").includes(query) ||
+      String(movie.year).includes(query)
+    )
+    .sort((a, b) =>
+      a.title.localeCompare(b.title, "pt-BR", {
+        sensitivity: "base"
+      })
+    );
 }
 
 // ========================================
@@ -205,8 +211,8 @@ if (search) {
 // INICIALIZAÇÃO
 // ========================================
 
-// Só executa quando a página possui o catálogo.
 if (grid) {
-  renderMovies(catalog);
+  renderMovies(getFilteredMovies());
   loadMovieData();
 }
+

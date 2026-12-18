@@ -17,7 +17,7 @@ cast: [
   "Ana Cecília Costa",
   "Caco Monteiro"
 ],
-    poster: ""
+    poster: "https://br.web.img3.acsta.net/c_310_420/pictures/19/05/14/21/39/4747107.jpg"
   },
   {
     id: "a-sombra-do-pai",
@@ -32,7 +32,7 @@ cast: [
   "Luciana Paes",
   "Rafael Raposo"
 ],
-    poster: ""
+    poster: "https://br.web.img2.acsta.net/c_310_420/pictures/19/04/05/14/08/3905326.jpg"
   },
   {
     id: "a-febre",
@@ -51,7 +51,7 @@ cast: [
   "Marta Anunciata Teles Soares",
   "Wanderlei Lourinelson Wladmir"
 ],
-    poster: ""
+    poster: "https://br.web.img3.acsta.net/c_310_420/pictures/20/07/01/21/26/4007009.jpg"
   },
   {
     id: "elis-e-tom",
@@ -65,7 +65,7 @@ cast: [
   "Tom Jobim",
   "César Camargo Mariano"
 ],
-    poster: ""
+    poster: "https://br.web.img2.acsta.net/c_310_420/pictures/23/05/15/21/29/0258894.jpg"
   },
   {
     id: "luiz-gonzaga-legua-tirana",
@@ -84,7 +84,7 @@ cast: [
   "Welinton Oliveira",
   "Eliana Figueiredo"
 ],
-    poster: ""
+    poster: "https://br.web.img3.acsta.net/r_1280_720/img/95/42/95422a9171ba1aabb5f3825fe18e3659.png"
   },
   {
     id: "minha-mae-e-uma-peca-3",
@@ -103,7 +103,7 @@ cast: [
   "Patricya Travassos",
   "Malu Valle"
 ],
-    poster: ""
+    poster: "https://br.web.img3.acsta.net/c_310_420/pictures/19/12/12/22/35/3598465.jpg"
   },
   {
     id: "minha-mae-e-uma-peca-2",
@@ -122,7 +122,7 @@ cast: [
   "Samantha Schmütz",
   "Ilva Niño"
 ],
-    poster: ""
+    poster: "https://br.web.img3.acsta.net/c_310_420/pictures/16/11/18/15/20/442595.jpg"
   },
   {
     id: "nada-a-perder-2",
@@ -141,7 +141,7 @@ cast: [
   "Leonardo Franco",
   "Raphael Viana"
 ],
-    poster: ""
+    poster:"https://br.web.img3.acsta.net/c_310_420/pictures/19/05/15/21/37/5583252.jpg"
   },
   {
     id: "nise-coracao-da-loucura",
@@ -160,7 +160,7 @@ cast: [
   "Michel Bercovitch",
   "Felipe Rocha"
 ],
-    poster: ""
+    poster: "https://br.web.img2.acsta.net/r_1280_720/pictures/16/03/08/17/53/306580.jpg"
   },
   {
     id: "nosso-lar-2",
@@ -179,7 +179,7 @@ cast: [
   "Vanessa Gerbelli",
   "Fernanda Rodrigues"
 ],
-    poster: ""
+    poster: "https://lumiere-a.akamaihd.net/v1/images/4x5_nosso_lar_2_1a390c9a.jpeg?region=0%2C0%2C1080%2C1350"
   },
   {
     id: "os-dez-mandamentos",
@@ -198,7 +198,7 @@ cast: [
   "Paulo Gorgulho",
   "Vera Zimmermann"
 ],
-    poster: ""
+    poster: "https://br.web.img3.acsta.net/c_310_420/pictures/15/12/09/16/27/464209.jpg"
   },
   {
     id: "to-ryca-2",
@@ -217,6 +217,6 @@ cast: [
   "Wallie Ruy",
   "Rafael Portugal"
 ],
-    poster: ""
+    poster: "https://br.web.img2.acsta.net/c_310_420/pictures/21/12/22/22/13/4584513.jpg"
   }
 ];

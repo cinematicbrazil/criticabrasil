@@ -68,6 +68,7 @@ async function loadMovieData() {
           movie.overview = result.overview;
           movie.tmdbId = result.id;
         }
+
       } catch (error) {
         console.error(`Erro ao carregar ${movie.title}:`, error);
       }
@@ -95,6 +96,35 @@ function renderMovies(items) {
   items.forEach(movie => {
     const card = document.createElement("article");
     card.className = "movie-card";
+
+    if (movie.tmdbId) {
+      card.classList.add("movie-card-clickable");
+      card.setAttribute(
+        "role",
+        "link"
+      );
+      card.setAttribute(
+        "tabindex",
+        "0"
+      );
+      card.setAttribute(
+        "aria-label",
+        `Ver informações de ${movie.title}`
+      );
+
+      const openMovie = () => {
+        window.location.href = `filme.html?id=${movie.tmdbId}`;
+      };
+
+      card.addEventListener("click", openMovie);
+
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openMovie();
+        }
+      });
+    }
 
     const poster = document.createElement("div");
     poster.className = "movie-poster";
@@ -139,4 +169,3 @@ if (search) {
 
 renderMovies(catalog);
 loadMovieData();
-

@@ -155,37 +155,15 @@ const professionalReviews = [
     reviewUrl: "https://www.uol.com.br/splash/filmes/critica/to-ryca-2-faz-rir-de-perrengues-e-prova-que-pobre-e-que-ajuda-pobre.htm"
   },
   {
-    movieTitle: "Tô Ryca! 2",
-    movieYear: 2022,
-    outlet: "Papo de Cinema",
-    critic: "Bruno Carmelo",
-    score: 40,
-    scoreMax: 100,
-    originalScore: "2/5",
-    weight: 2,
-    reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca-2/"
-  },
-  {
-    movieTitle: "Tô Ryca! 2",
-    movieYear: 2022,
-    outlet: "Papo de Cinema",
-    critic: "Robledo Milani",
-    score: 80,
-    scoreMax: 100,
-    originalScore: "4/5",
-    weight: 2,
-    reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca-2/"
-  },
-  {
-    movieTitle: "Tô Ryca! 2",
-    movieYear: 2022,
-    outlet: "Papo de Cinema",
-    critic: "Ailton Monteiro",
-    score: 80,
-    scoreMax: 100,
-    originalScore: "4/5",
-    weight: 2,
-    reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca-2/"
+  movieTitle: "Tô Ryca! 2",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Média dos críticos do veículo",
+  score: 66.67,
+  scoreMax: 100,
+  originalScore: "Média: 3,33/5",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca-2/"
   },
   {
     movieTitle: "Tô Ryca! 2",

@@ -1,4 +1,6 @@
 
+const API_URL = "https://criticabrasil-api.criticabrasilcb.workers.dev";
+
 const movies = [
   {
     title: "Ainda Estou Aqui",
@@ -41,6 +43,50 @@ const movies = [
 const grid = document.getElementById("movieGrid");
 const search = document.getElementById("searchInput");
 
+let catalog = movies.map(movie => ({ ...movie }));
+
+async function loadMovieData() {
+  await Promise.all(
+    catalog.map(async movie => {
+      try {
+        const response = await fetch(
+          `${API_URL}/search?query=${encodeURIComponent(movie.title)}`
+        );
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        const result = (data.results || []).find(item =>
+          item.title?.toLocaleLowerCase("pt-BR") ===
+            movie.title.toLocaleLowerCase("pt-BR") &&
+          String(item.year) === String(movie.year)
+        );
+
+        if (result) {
+          movie.poster = result.poster_url;
+          movie.overview = result.overview;
+          movie.tmdbId = result.id;
+        }
+      } catch (error) {
+        console.error(`Erro ao carregar ${movie.title}:`, error);
+      }
+    })
+  );
+
+  renderMovies(getFilteredMovies());
+}
+
+function getFilteredMovies() {
+  const query = search
+    ? search.value.trim().toLocaleLowerCase("pt-BR")
+    : "";
+
+  return catalog.filter(movie =>
+    movie.title.toLocaleLowerCase("pt-BR").includes(query)
+  );
+}
+
 function renderMovies(items) {
   if (!grid) return;
 
@@ -52,7 +98,16 @@ function renderMovies(items) {
 
     const poster = document.createElement("div");
     poster.className = "movie-poster";
-    poster.textContent = movie.title;
+
+    if (movie.poster) {
+      const image = document.createElement("img");
+      image.src = movie.poster;
+      image.alt = `Cartaz de ${movie.title}`;
+      image.loading = "lazy";
+      poster.appendChild(image);
+    } else {
+      poster.textContent = movie.title;
+    }
 
     const info = document.createElement("div");
     info.className = "movie-info";
@@ -77,19 +132,11 @@ function renderMovies(items) {
 }
 
 if (search) {
-  search.addEventListener("input", event => {
-    const query = event.target.value
-      .trim()
-      .toLocaleLowerCase("pt-BR");
-
-    const filtered = movies.filter(movie =>
-      movie.title.toLocaleLowerCase("pt-BR").includes(query)
-    );
-
-    renderMovies(filtered);
+  search.addEventListener("input", () => {
+    renderMovies(getFilteredMovies());
   });
 }
 
-renderMovies(movies);
-
+renderMovies(catalog);
+loadMovieData();
 

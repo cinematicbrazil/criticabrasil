@@ -64,6 +64,8 @@ const movies = [
 
 const grid = document.getElementById("movieGrid");
 const search = document.getElementById("searchInput");
+const genreFilter = document.getElementById("genreFilter");
+const yearFilter = document.getElementById("yearFilter");
 
 let catalog = movies.map(movie => ({ ...movie }));
 

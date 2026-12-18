@@ -25,8 +25,13 @@ cast: [
     year: 2019,
     genre: "Drama / Terror",
     director: "Gabriela Amaral Almeida",
-    overview: "",
-    cast: [],
+overview: "Após a morte da mãe, Dalva, uma menina de nove anos, passa a viver com o pai, Jorge, um pedreiro consumido pela tristeza e pelo desgaste do trabalho. Com a ausência cada vez maior do pai, a menina acredita possuir poderes sobrenaturais capazes de trazer sua mãe de volta à vida. Entre o luto, a imaginação infantil e acontecimentos inquietantes, Dalva tenta lidar com uma realidade familiar que se torna cada vez mais difícil.",
+cast: [
+  "Nina Medeiros",
+  "Júlio Machado",
+  "Luciana Paes",
+  "Rafael Raposo"
+],
     poster: ""
   },
   {
@@ -35,8 +40,17 @@ cast: [
     year: 2020,
     genre: "Drama",
     director: "Maya Da-Rin",
-    overview: "",
-    cast: [],
+    overview: "Justino, um indígena do povo Desana, trabalha como vigilante em um porto de cargas em Manaus. Desde a morte da esposa, vive com sua filha Vanessa, que está prestes a partir para Brasília para estudar Medicina. Quando uma febre misteriosa começa a afetá-lo, Justino passa a ter sonhos e experiências inquietantes, enquanto sua relação com a cidade e com suas origens indígenas ganha novos significados.",
+cast: [
+  "Reginaldo Myrupu",
+  "Rosa Peixoto",
+  "Everton Johnatan Sodré",
+  "Jalmira Kaisaro",
+  "Jussara Brito",
+  "André Edmildo Vaz Pimentel",
+  "Marta Anunciata Teles Soares",
+  "Wanderlei Lourinelson Wladmir"
+],
     poster: ""
   },
   {
@@ -45,8 +59,12 @@ cast: [
     year: 2023,
     genre: "Documentário",
     director: "Roberto de Oliveira e Jom Tob Azulay",
-    overview: "",
-    cast: [],
+    overview: "Em 1974, Elis Regina e Tom Jobim se encontram em Los Angeles para gravar o álbum Elis & Tom, que se tornaria um marco da música brasileira. A partir de imagens raras dos bastidores da gravação, o documentário revela os conflitos, as dificuldades, os momentos de descontração e o processo criativo por trás da colaboração entre dois dos maiores nomes da música nacional.",
+cast: [
+  "Elis Regina",
+  "Tom Jobim",
+  "César Camargo Mariano"
+],
     poster: ""
   },
   {
@@ -55,8 +73,17 @@ cast: [
     year: 2025,
     genre: "Drama",
     director: "Diogo Fontes e Marcos Carvalho",
-    overview: "",
-    cast: [],
+    overview: "A cinebiografia acompanha a infância e a juventude de Luiz Gonzaga, nascido em Exu, no sertão de Pernambuco. Em meio às dificuldades da vida no campo, à convivência familiar e às tradições culturais e religiosas do Nordeste, o jovem desenvolve sua relação com a música e constrói as bases da trajetória que o transformaria no Rei do Baião.",
+cast: [
+  "Kayro Oliveira",
+  "Chambinho do Acordeon",
+  "Luiz Carlos Vasconcelos",
+  "Cláudia Ohana",
+  "Tonico Pereira",
+  "Joaquim Bruno",
+  "Welinton Oliveira",
+  "Eliana Figueiredo"
+],
     poster: ""
   },
   {
@@ -65,8 +92,17 @@ cast: [
     year: 2019,
     genre: "Comédia",
     director: "Susana Garcia",
-    overview: "",
-    cast: [],
+    overview: "Dona Hermínia precisa enfrentar uma nova fase da vida quando descobre que sua filha Marcelina está grávida e que Juliano pretende se casar. Enquanto tenta se adaptar à ideia de ver os filhos construindo suas próprias famílias, ela também precisa lidar com a reaproximação de seu ex-marido, Carlos Alberto, provocando novas situações divertidas e conflitos familiares.",
+cast: [
+  "Paulo Gustavo",
+  "Mariana Xavier",
+  "Rodrigo Pandolfo",
+  "Herson Capri",
+  "Samantha Schmütz",
+  "Alexandra Richter",
+  "Patricya Travassos",
+  "Malu Valle"
+],
     poster: ""
   },
   {
@@ -75,8 +111,17 @@ cast: [
     year: 2016,
     genre: "Comédia",
     director: "César Rodrigues",
-    overview: "",
-    cast: [],
+    overview: "Dona Hermínia alcança o sucesso como apresentadora de televisão e passa a viver uma realidade financeira muito diferente daquela que conhecia. Apesar das mudanças, continua preocupada com a família, especialmente quando Marcelina e Juliano decidem sair de casa. A situação se complica ainda mais com a visita de sua irmã Lúcia Helena, que mora em Nova York.",
+cast: [
+  "Paulo Gustavo",
+  "Rodrigo Pandolfo",
+  "Herson Capri",
+  "Patricya Travassos",
+  "Suely Franco",
+  "Mariana Xavier",
+  "Samantha Schmütz",
+  "Ilva Niño"
+],
     poster: ""
   },
   {
@@ -85,8 +130,17 @@ cast: [
     year: 2019,
     genre: "Drama",
     director: "Alexandre Avancini",
-    overview: "",
-    cast: [],
+    overview: "Após deixar a prisão, Edir Macedo enfrenta novos conflitos pessoais e institucionais enquanto sua igreja atravessa um período de dificuldades. Entre disputas políticas, tensões religiosas, problemas familiares e a oposição de diferentes setores da sociedade, ele passa a concentrar seus esforços na construção do Templo de Salomão, em São Paulo.",
+cast: [
+  "Petrônio Gontijo",
+  "Day Mesquita",
+  "Beth Goulart",
+  "Dalton Vigh",
+  "Eduardo Galvão",
+  "César Mello",
+  "Leonardo Franco",
+  "Raphael Viana"
+],
     poster: ""
   },
   {
@@ -95,8 +149,17 @@ cast: [
     year: 2016,
     genre: "Drama",
     director: "Roberto Berliner",
-    overview: "",
-    cast: [],
+    overview: "Após retornar ao trabalho em um hospital psiquiátrico no Rio de Janeiro, a médica Nise da Silveira se recusa a utilizar métodos agressivos como eletrochoque e lobotomia no tratamento de pacientes. Isolada pelos colegas, assume o setor de terapia ocupacional e desenvolve uma abordagem baseada na arte, na criatividade e no respeito à individualidade dos internos.",
+cast: [
+  "Glória Pires",
+  "Luciana Fregolente",
+  "Simone Mazzer",
+  "Fabrício Boliveira",
+  "Zé Mário Farias",
+  "Julio Adrião",
+  "Michel Bercovitch",
+  "Felipe Rocha"
+],
     poster: ""
   },
   {
@@ -105,8 +168,17 @@ cast: [
     year: 2024,
     genre: "Drama / Fantasia",
     director: "Wagner de Assis",
-    overview: "",
-    cast: [],
+    overview: "O médico André Luiz se junta a um grupo de espíritos mensageiros liderados por Aniceto em uma missão para auxiliar pessoas cujos projetos de vida estão ameaçados. Entre os protegidos estão um médium que se afasta de sua missão, um líder espírita e um empresário envolvido na criação de uma oficina espiritual na Terra. Suas histórias se conectam em uma jornada sobre amor, perdão e responsabilidade.",
+cast: [
+  "Renato Prieto",
+  "Edson Celulari",
+  "Felipe de Carolis",
+  "Mouhamed Harfouch",
+  "Rafael Sieg",
+  "Fábio Lago",
+  "Vanessa Gerbelli",
+  "Fernanda Rodrigues"
+],
     poster: ""
   },
   {
@@ -115,8 +187,17 @@ cast: [
     year: 2016,
     genre: "Drama",
     director: "Alexandre Avancini",
-    overview: "",
-    cast: [],
+    overview: "Acolhido pela filha do faraó ainda bebê, Moisés cresce como príncipe do Egito, mas sua origem e o sofrimento do povo hebreu o levam a romper com a família que o criou. Ao assumir a liderança dos hebreus, ele enfrenta o poder do faraó e conduz seu povo em busca da liberdade. O filme adapta para o cinema a história apresentada na novela televisiva de mesmo nome.",
+cast: [
+  "Guilherme Winter",
+  "Sérgio Marone",
+  "Camila Rodrigues",
+  "Petrônio Gontijo",
+  "Giselle Itié",
+  "Denise Del Vecchio",
+  "Paulo Gorgulho",
+  "Vera Zimmermann"
+],
     poster: ""
   },
   {
@@ -125,8 +206,17 @@ cast: [
     year: 2022,
     genre: "Comédia",
     director: "Pedro Antônio",
-    overview: "",
-    cast: [],
+    overview: "Selminha está aproveitando sua fortuna e seu estilo de vida extravagante quando surge uma mulher que afirma ser a verdadeira herdeira. Com seus bens bloqueados pela Justiça, ela precisa voltar a viver com recursos limitados. Além de enfrentar as dificuldades financeiras, Selminha tenta ajudar a comunidade de Quintino, que também sofre as consequências de sua situação.",
+cast: [
+  "Samantha Schmütz",
+  "Katiuscia Canoro",
+  "Evelyn Castro",
+  "Anderson Di Rizzi",
+  "Marcelo Mello Jr.",
+  "Charles Paraventi",
+  "Wallie Ruy",
+  "Rafael Portugal"
+],
     poster: ""
   }
 ];

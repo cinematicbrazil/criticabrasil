@@ -52,7 +52,7 @@ const movies = [
   { title: "Nosso Lar 2 - Os Mensageiros", year: 2024, genre: "Drama / Fantasia", director: "Wagner de Assis" },
   { title: "Os Farofeiros 2", year: 2024, genre: "Comédia", director: "Roberto Santucci" },
   { title: "Manas", year: 2025, genre: "Drama", director: "Mariana Brennand" },
-  {title: "Feito Pipa", year: 2026, genre: "Drama", director: "Allan Deberton" },
+  { title: "Feito Pipa", year: 2026, genre: "Drama", director: "Allan Deberton" },
   { title: "Homem com H", year: 2025, genre: "Drama / Musical", director: "Esmir Filho" },
   { title: "Vitória", year: 2025, genre: "Drama", director: "Andrucha Waddington" },
   { title: "Elis & Tom, Só Tinha de Ser com Você", year: 2023, genre: "Documentário", director: "Roberto de Oliveira e Jom Tob Azulay" },
@@ -68,7 +68,49 @@ const search = document.getElementById("searchInput");
 const genreFilter = document.getElementById("genreFilter");
 const yearFilter = document.getElementById("yearFilter");
 
-let catalog = movies.map(movie => ({ ...movie }));
+// ========================================
+// INTEGRAÇÃO DOS FILMES MANUAIS
+// ========================================
+
+const manualList = typeof manualMovies !== "undefined"
+  ? manualMovies
+  : [];
+
+let catalog = movies.map(movie => {
+  const manual = manualList.find(item =>
+    item.title.toLocaleLowerCase("pt-BR") ===
+      movie.title.toLocaleLowerCase("pt-BR") &&
+    Number(item.year) === Number(movie.year)
+  );
+
+  if (manual) {
+    return {
+      ...movie,
+      ...manual,
+      isManual: true,
+      manualId: manual.id
+    };
+  }
+
+  return { ...movie };
+});
+
+// Inclui eventuais filmes manuais que ainda não estejam no catálogo principal.
+manualList.forEach(manual => {
+  const alreadyExists = catalog.some(movie =>
+    movie.title.toLocaleLowerCase("pt-BR") ===
+      manual.title.toLocaleLowerCase("pt-BR") &&
+    Number(movie.year) === Number(manual.year)
+  );
+
+  if (!alreadyExists) {
+    catalog.push({
+      ...manual,
+      isManual: true,
+      manualId: manual.id
+    });
+  }
+});
 
 // ========================================
 // PREENCHER FILTROS
@@ -111,6 +153,10 @@ function populateFilters() {
 async function loadMovieData() {
   await Promise.all(
     catalog.map(async movie => {
+
+      // Filmes manuais não precisam consultar o TMDB.
+      if (movie.isManual) return;
+
       try {
         const response = await fetch(
           `${API_URL}/search?query=${encodeURIComponent(movie.title)}`
@@ -197,15 +243,21 @@ function renderMovies(items) {
   }
 
   items.forEach(movie => {
+    const isClickable = Boolean(movie.tmdbId || movie.isManual);
+
     const card = document.createElement(
-      movie.tmdbId ? "a" : "article"
+      isClickable ? "a" : "article"
     );
 
     card.className = "movie-card";
 
-    if (movie.tmdbId) {
-      card.href = `filme.html?id=${movie.tmdbId}`;
+    if (isClickable) {
+      card.href = movie.isManual
+        ? `filme.html?manual=${encodeURIComponent(movie.manualId)}`
+        : `filme.html?id=${movie.tmdbId}`;
+
       card.classList.add("movie-card-clickable");
+
       card.setAttribute(
         "aria-label",
         `Ver informações de ${movie.title}`
@@ -215,9 +267,11 @@ function renderMovies(items) {
     const poster = document.createElement("div");
     poster.className = "movie-poster";
 
-    if (movie.poster) {
+    const posterUrl = movie.poster || movie.poster_url;
+
+    if (posterUrl) {
       const image = document.createElement("img");
-      image.src = movie.poster;
+      image.src = posterUrl;
       image.alt = `Cartaz de ${movie.title}`;
       image.loading = "lazy";
       poster.appendChild(image);

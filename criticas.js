@@ -458,5 +458,129 @@ const professionalReviews = [
     editorialScoreMax: 100,
     weight: 1,
     reviewUrl: "https://oca.observatorio.uff.br/?p=12659"
-  }
+  },
+  // ========================================
+// VITÓRIA (2025)
+// ========================================
+
+// NOTAS PUBLICADAS
+
+{
+  movieTitle: "Vitória",
+  movieYear: 2025,
+  outlet: "Papo de Cinema",
+  critic: "Média dos críticos do veículo",
+  score: 53.5714285714,
+  scoreMax: 100,
+  originalScore: "Média: 5,3571/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/vitoria-2/"
+},
+{
+  movieTitle: "Vitória",
+  movieYear: 2025,
+  outlet: "AdoroCinema",
+  critic: "Diego Souza Carlos",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "3,5/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-304270/criticas-adorocinema/"
+},
+{
+  movieTitle: "Vitória",
+  movieYear: 2025,
+  outlet: "VEJA São Paulo",
+  critic: "Crítica da revista",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 3,
+  reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/vitoria-filme-fernanda-montenegro-critica/"
+},
+{
+  movieTitle: "Vitória",
+  movieYear: 2025,
+  outlet: "Correio Braziliense",
+  critic: "Ricardo Daehn",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3 estrelas",
+  weight: 2,
+  reviewUrl: "https://www.correiobraziliense.com.br/diversao-e-arte/2025/03/7082517-leia-critica-do-filme-sobre-uma-suburbana-contra-o-trafico-e-vitoria.html"
+},
+{
+  movieTitle: "Vitória",
+  movieYear: 2025,
+  outlet: "Filmes e Filmes",
+  critic: "Victor Russo",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 1,
+  reviewUrl: "https://filmesefilmes.com/Publicacao.aspx?id=576151"
+},
+{
+  movieTitle: "Vitória",
+  movieYear: 2025,
+  outlet: "Cinem(ação)",
+  critic: "Fabiana Lima",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 1,
+  reviewUrl: "https://cinemacao.com/2025/03/19/critica-vitoria/"
+},
+{
+  movieTitle: "Vitória",
+  movieYear: 2025,
+  outlet: "Tribernna",
+  critic: "Hector Sousa",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 1,
+  reviewUrl: "https://tribernna.com.br/2025/03/20/critica-vitoria-nos-emociona-com-uma-historia-real-de-justica/"
+},
+{
+  movieTitle: "Vitória",
+  movieYear: 2025,
+  outlet: "Leitura Fílmica",
+  critic: "Eduardo Kaneco",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "3,5/5",
+  weight: 1,
+  reviewUrl: "https://leiturafilmica.com.br/vitoria/"
+},
+
+// NOTAS EDITORIAIS CRÍTICABRASIL
+
+{
+  movieTitle: "Vitória",
+  movieYear: 2025,
+  outlet: "Folha de S.Paulo",
+  critic: "Inácio Araujo",
+  editorialScore: 70,
+  weight: 3,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2025/03/vitoria-mostra-salto-de-maturidade-de-andrucha-waddington-na-direcao.shtml"
+},
+{
+  movieTitle: "Vitória",
+  movieYear: 2025,
+  outlet: "Omelete",
+  critic: "Bruna Nobrega",
+  editorialScore: 80,
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/vitoria-critica-fernanda-montenegro"
+},
+{
+  movieTitle: "Vitória",
+  movieYear: 2025,
+  outlet: "OCA/UFF",
+  critic: "Janaina Schequenne",
+  editorialScore: 65,
+  weight: 1,
+  reviewUrl: "https://oca.observatorio.uff.br/?p=8226"
+},
 ];

@@ -144,7 +144,7 @@ async function loadMovieData() {
 }
 
 // ========================================
-// BUSCA E FILTROS
+// BUSCA E FILTROS COMBINADOS
 // ========================================
 
 function getFilteredMovies() {
@@ -162,11 +162,12 @@ function getFilteredMovies() {
         movie.director.toLocaleLowerCase("pt-BR").includes(query) ||
         String(movie.year).includes(query);
 
+      const genres = movie.genre
+        .split("/")
+        .map(genre => genre.trim());
+
       const matchesGenre =
-        !selectedGenre ||
-        movie.genre.split("/").some(genre =>
-          genre.trim() === selectedGenre
-        );
+        !selectedGenre || genres.includes(selectedGenre);
 
       const matchesYear =
         !selectedYear || String(movie.year) === selectedYear;
@@ -247,7 +248,7 @@ function renderMovies(items) {
 }
 
 // ========================================
-// EVENTOS
+// EVENTOS DOS FILTROS E DA BUSCA
 // ========================================
 
 if (search) {

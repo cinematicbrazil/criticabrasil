@@ -271,7 +271,7 @@ const professionalReviews = [
     editorialScoreMax: 100,
     weight: 1,
     reviewUrl: "https://desconstruindooverbo.com.br/to-ryca-2-critica/"
-  }
+  },
   
   // ========================================
   // TÔ RYCA! (2016)

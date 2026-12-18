@@ -947,3 +947,40 @@ a {
     font-size: 10px;
   }
 }
+/* RODAPÉ MAIS COMPACTO */
+
+.footer {
+  padding: 22px 0;
+}
+
+.footer-content {
+  gap: 12px;
+}
+
+.footer-brand {
+  font-size: 14px;
+}
+
+.footer-content p,
+.footer-content > span {
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+/* CRÉDITOS TMDB MAIS COMPACTOS */
+
+.tmdb-credits {
+  padding: 18px 20px;
+}
+
+.tmdb-credits .container {
+  gap: 8px;
+}
+
+.tmdb-logo {
+  width: 85px;
+}
+
+.tmdb-credits p {
+  font-size: 9px;
+}

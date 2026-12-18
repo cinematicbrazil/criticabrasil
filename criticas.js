@@ -1,14 +1,4 @@
-const professionalReviews = [
-  {
-    movieTitle: "Minha Melhor Amiga",
-    movieYear: 2026,
-    outlet: "AdoroCinema",
-    critic: "Aline Pereira",
-    score: 80,
-    scoreMax: 100,
-    originalScore: "4,0/5",
-    reviewUrl: "https://www.adorocinema.com/filmes/filme-1000027736/criticas-adorocinema/"
-  }
+
 const professionalReviews = [
   // 1. ADOROCINEMA
   {
@@ -19,6 +9,7 @@ const professionalReviews = [
     score: 80,
     scoreMax: 100,
     originalScore: "4,0/5",
+    weight: 2,
     reviewUrl: "https://www.adorocinema.com/filmes/filme-1000027736/criticas-adorocinema/"
   },
 
@@ -31,6 +22,7 @@ const professionalReviews = [
     score: 80,
     scoreMax: 100,
     originalScore: "4,0/5",
+    weight: 1,
     reviewUrl: "https://pipocanamadrugada.com.br/site/critica-minha-melhor-amiga/"
   },
 
@@ -43,6 +35,7 @@ const professionalReviews = [
     score: 70,
     scoreMax: 100,
     originalScore: "3,5/5",
+    weight: 1,
     reviewUrl: "https://www.agendartecultura.com.br/audiovisual-2/critica-melhor-amiga-filme-amizade-entrega-propoe-355/"
   },
 
@@ -55,6 +48,7 @@ const professionalReviews = [
     score: 60,
     scoreMax: 100,
     originalScore: "3/5 estrelas",
+    weight: 3,
     reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/filme-minha-melhor-amiga/"
   },
 
@@ -66,6 +60,7 @@ const professionalReviews = [
     critic: "Lúcia Monteiro",
     score: null,
     scoreMax: null,
+    weight: 3,
     reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2026/09/minha-melhor-amiga-e-agradavel-e-tenta-ser-um-sex-and-the-city-brasileiro.shtml"
   },
 
@@ -77,6 +72,7 @@ const professionalReviews = [
     critic: "Pedro Fonseca",
     score: null,
     scoreMax: null,
+    weight: 1,
     reviewUrl: "https://www.quadroporquadro.com.br/minha-melhor-amiga/"
   },
 
@@ -88,6 +84,7 @@ const professionalReviews = [
     critic: "Andreza Nunes",
     score: null,
     scoreMax: null,
+    weight: 1,
     reviewUrl: "https://www.cinemundo.com.br/criticaminha-melhor-amiga/"
   },
 
@@ -99,6 +96,7 @@ const professionalReviews = [
     critic: "Gabriel Miranda",
     score: null,
     scoreMax: null,
+    weight: 2,
     reviewUrl: "https://www.folhavitoria.com.br/cultura/filmes/critica-minha-melhor-amiga-e-tao-ruim-que-so-rende-risadas-involuntarias/"
   },
 
@@ -110,6 +108,7 @@ const professionalReviews = [
     critic: "Rodrigo Fonseca",
     score: null,
     scoreMax: null,
+    weight: 2,
     reviewUrl: "https://www.correiodamanha.com.br/cultura/cinema/2026/09/315731-minha-melhor-amiga-a-vez-das-manas.html"
   },
 
@@ -121,7 +120,7 @@ const professionalReviews = [
     critic: "Pâmela Eurídice",
     score: null,
     scoreMax: null,
+    weight: 1,
     reviewUrl: "https://cineset.com.br/critica-minha-melhor-amiga-2026/"
   }
 ];
-

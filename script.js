@@ -70,6 +70,40 @@ const yearFilter = document.getElementById("yearFilter");
 let catalog = movies.map(movie => ({ ...movie }));
 
 // ========================================
+// PREENCHER FILTROS DE GÊNERO E ANO
+// ========================================
+
+function populateFilters() {
+  if (genreFilter) {
+    const genres = [...new Set(
+      catalog.flatMap(movie =>
+        movie.genre.split("/").map(genre => genre.trim())
+      )
+    )].sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+    genres.forEach(genre => {
+      const option = document.createElement("option");
+      option.value = genre;
+      option.textContent = genre;
+      genreFilter.appendChild(option);
+    });
+  }
+
+  if (yearFilter) {
+    const years = [...new Set(
+      catalog.map(movie => movie.year)
+    )].sort((a, b) => b - a);
+
+    years.forEach(year => {
+      const option = document.createElement("option");
+      option.value = year;
+      option.textContent = year;
+      yearFilter.appendChild(option);
+    });
+  }
+}
+
+// ========================================
 // BUSCAR DADOS NO TMDB
 // ========================================
 

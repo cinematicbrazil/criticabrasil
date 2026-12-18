@@ -70,7 +70,7 @@ const yearFilter = document.getElementById("yearFilter");
 let catalog = movies.map(movie => ({ ...movie }));
 
 // ========================================
-// PREENCHER FILTROS DE GÊNERO E ANO
+// PREENCHER FILTROS
 // ========================================
 
 function populateFilters() {
@@ -96,7 +96,7 @@ function populateFilters() {
 
     years.forEach(year => {
       const option = document.createElement("option");
-      option.value = year;
+      option.value = String(year);
       option.textContent = year;
       yearFilter.appendChild(option);
     });
@@ -144,7 +144,7 @@ async function loadMovieData() {
 }
 
 // ========================================
-// FILTRO DE BUSCA E ORDEM ALFABÉTICA
+// BUSCA E FILTROS
 // ========================================
 
 function getFilteredMovies() {
@@ -152,12 +152,27 @@ function getFilteredMovies() {
     ? search.value.trim().toLocaleLowerCase("pt-BR")
     : "";
 
+  const selectedGenre = genreFilter ? genreFilter.value : "";
+  const selectedYear = yearFilter ? yearFilter.value : "";
+
   return catalog
-    .filter(movie =>
-      movie.title.toLocaleLowerCase("pt-BR").includes(query) ||
-      movie.director.toLocaleLowerCase("pt-BR").includes(query) ||
-      String(movie.year).includes(query)
-    )
+    .filter(movie => {
+      const matchesSearch =
+        movie.title.toLocaleLowerCase("pt-BR").includes(query) ||
+        movie.director.toLocaleLowerCase("pt-BR").includes(query) ||
+        String(movie.year).includes(query);
+
+      const matchesGenre =
+        !selectedGenre ||
+        movie.genre.split("/").some(genre =>
+          genre.trim() === selectedGenre
+        );
+
+      const matchesYear =
+        !selectedYear || String(movie.year) === selectedYear;
+
+      return matchesSearch && matchesGenre && matchesYear;
+    })
     .sort((a, b) =>
       a.title.localeCompare(b.title, "pt-BR", {
         sensitivity: "base"
@@ -195,7 +210,6 @@ function renderMovies(items) {
       );
     }
 
-    // Cartaz
     const poster = document.createElement("div");
     poster.className = "movie-poster";
 
@@ -209,7 +223,6 @@ function renderMovies(items) {
       poster.textContent = movie.title;
     }
 
-    // Informações
     const info = document.createElement("div");
     info.className = "movie-info";
 
@@ -234,11 +247,23 @@ function renderMovies(items) {
 }
 
 // ========================================
-// EVENTO DE BUSCA
+// EVENTOS
 // ========================================
 
 if (search) {
   search.addEventListener("input", () => {
+    renderMovies(getFilteredMovies());
+  });
+}
+
+if (genreFilter) {
+  genreFilter.addEventListener("change", () => {
+    renderMovies(getFilteredMovies());
+  });
+}
+
+if (yearFilter) {
+  yearFilter.addEventListener("change", () => {
     renderMovies(getFilteredMovies());
   });
 }
@@ -248,7 +273,7 @@ if (search) {
 // ========================================
 
 if (grid) {
+  populateFilters();
   renderMovies(getFilteredMovies());
   loadMovieData();
 }
-

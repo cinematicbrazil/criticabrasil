@@ -377,7 +377,7 @@ function renderMovies(items) {
 
       const count = document.createElement("p");
       count.className = "movie-review-count";
-      count.textContent = `${scoreData.count} avaliações profissionais`;
+      count.textContent = `${scoreData.count} avaliações`;
 
       info.append(title, year, director, status, count);
     } else {

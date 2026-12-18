@@ -114,6 +114,77 @@ manualList.forEach(manual => {
 });
 
 // ========================================
+// CALCULAR NOTAS DO CRÍTICABRASIL
+// ========================================
+
+function normalizeTitle(title) {
+  return String(title || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+function getCatalogScore(movie) {
+  const reviews = typeof professionalReviews !== "undefined"
+    ? professionalReviews
+    : [];
+
+  const movieReviews = reviews.filter(review =>
+    normalizeTitle(review.movieTitle) === normalizeTitle(movie.title) &&
+    Number(review.movieYear) === Number(movie.year)
+  );
+
+  let totalPoints = 0;
+  let totalWeight = 0;
+  let count = 0;
+
+  movieReviews.forEach(review => {
+    let score;
+    let maxScore;
+
+    if (review.score !== null && review.score !== undefined) {
+      score = Number(review.score);
+      maxScore = Number(review.scoreMax) || 100;
+    } else if (
+      review.editorialScore !== null &&
+      review.editorialScore !== undefined
+    ) {
+      score = Number(review.editorialScore);
+      maxScore = Number(review.editorialScoreMax) || 100;
+    } else {
+      return;
+    }
+
+    if (!Number.isFinite(score) || maxScore <= 0) return;
+
+    const normalizedScore = (score / maxScore) * 100;
+    const weight = Number(review.weight) || 1;
+
+    totalPoints += normalizedScore * weight;
+    totalWeight += weight;
+    count++;
+  });
+
+  if (totalWeight === 0) return null;
+
+  return {
+    average: totalPoints / totalWeight,
+    count
+  };
+}
+
+// ========================================
+// CLASSES DE NOTAS
+// ========================================
+
+function getCatalogScoreClass(score) {
+  if (score <= 48) return "score-red";
+  if (score <= 60) return "score-yellow";
+  return "score-green";
+}
+
+// ========================================
 // PREENCHER FILTROS
 // ========================================
 
@@ -292,13 +363,32 @@ function renderMovies(items) {
     const director = document.createElement("p");
     director.textContent = `Direção: ${movie.director}`;
 
-    const status = document.createElement("span");
-    status.className = "movie-status";
-    status.textContent = "Aguardando avaliações";
+    const scoreData = getCatalogScore(movie);
 
-    info.append(title, year, director, status);
+    if (scoreData) {
+      const status = document.createElement("span");
+      status.className = `movie-status review-score ${getCatalogScoreClass(scoreData.average)}`;
+      status.textContent = `${Math.round(scoreData.average)}/100`;
+
+      status.setAttribute(
+        "aria-label",
+        `Nota CríticaBrasil: ${Math.round(scoreData.average)} de 100`
+      );
+
+      const count = document.createElement("p");
+      count.className = "movie-review-count";
+      count.textContent = `${scoreData.count} avaliações profissionais`;
+
+      info.append(title, year, director, status, count);
+    } else {
+      const status = document.createElement("span");
+      status.className = "movie-status";
+      status.textContent = "Aguardando avaliações";
+
+      info.append(title, year, director, status);
+    }
+
     card.append(poster, info);
-
     grid.appendChild(card);
   });
 }

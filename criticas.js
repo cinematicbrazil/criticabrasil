@@ -969,4 +969,54 @@ const professionalReviews = [
   weight: 2,
   reviewUrl: "https://www.terra.com.br/diversao/entre-telas/critica-os-farofeiros-3-nao-reinventa-formula-e-perde-humor,dc9a4293a033949191f0404d7ffab626vblb3f0r.html"
 },
+  // ========================================
+// OS FAROFEIROS 2 (2024)
+// ========================================
+
+// NOTAS PUBLICADAS
+
+{
+  movieTitle: "Os Farofeiros 2",
+  movieYear: 2024,
+  outlet: "Papo de Cinema",
+  critic: "Média dos críticos do veículo",
+  score: 84,
+  scoreMax: 100,
+  originalScore: "Média aritmética: 4,2/5",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/os-farofeiros-2/critica"
+},
+{
+  movieTitle: "Os Farofeiros 2",
+  movieYear: 2024,
+  outlet: "Jornal do Brasil",
+  critic: "Tom Leão",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5 estrelas",
+  weight: 2,
+  reviewUrl: "https://www.jb.com.br/cadernob/cinema/2024/03/amp/1049287-critica-os-farofeiros-2-enfim-uma-comedia-nacional-que-realmente-faz-rir-e-diverte-toda-a-familia.html"
+},
+{
+  movieTitle: "Os Farofeiros 2",
+  movieYear: 2024,
+  outlet: "Por Dentro da Tela",
+  critic: "Albert Hipolito",
+  score: 40,
+  scoreMax: 100,
+  originalScore: "2/5",
+  weight: 1,
+  reviewUrl: "https://pordentrodatela.com.br/critica-os-farofeiros-2-expande-mas-pode-nao-agradar/"
+},
+{
+  movieTitle: "Os Farofeiros 2",
+  movieYear: 2024,
+  outlet: "Club do Filme",
+  critic: "Claudio Gonçalves",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6,0/10",
+  weight: 1,
+  reviewUrl: "https://clubdofilme.com.br/critica-os-farofeiros-2/"
+},
 ];

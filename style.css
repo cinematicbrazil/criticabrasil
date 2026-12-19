@@ -1370,13 +1370,30 @@ a {
   box-shadow: 0 10px 25px rgba(16, 74, 48, 0.09);
 }
 
-.professional-card img,
+.professional-card img {
+display: block;
+width: 100%;
+aspect-ratio: 3 / 4;
+object-fit: cover;
+object-position: center;
+opacity: 1;
+filter: none;
+mix-blend-mode: normal;
+background: #EAF3ED;
+}
+
 .professional-card .no-photo {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  background: var(--green-light);
+display: flex;
+width: 100%;
+aspect-ratio: 3 / 4;
+align-items: center;
+justify-content: center;
+padding: 12px;
+background: #EAF3ED;
+color: var(--green);
+font-size: 11px;
+font-weight: 600;
+text-align: center;
 }
 
 .professional-card .no-photo {

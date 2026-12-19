@@ -1315,4 +1315,97 @@ originalScore: "Média: 8,4/10",
 weight: 1,
 reviewUrl: "https://alive.cineplayers.com/filmes/febre-a"
 },
+  
+  // ========================================
+  // AQUARIUS (2016) — CRÍTICAS QUALITATIVAS
+  // ========================================
+
+  {
+    movieTitle: "Aquarius",
+    movieYear: 2016,
+    outlet: "Omelete",
+    critic: "Marcelo Hessel",
+    editorialScore: 90,
+    editorialScoreMax: 100,
+    originalScore: "Excelente! (avaliação qualitativa)",
+    weight: 2,
+    reviewUrl: "https://www.omelete.com.br/filmes/criticas/aquarius-critica"
+  },
+  {
+    movieTitle: "Aquarius",
+    movieYear: 2016,
+    outlet: "Cineweb",
+    critic: "Neusa Barbosa",
+    editorialScore: 95,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://www.cineweb.com.br/Filmes/Detalhe/5313/Entrevistas"
+  },
+  {
+    movieTitle: "Aquarius",
+    movieYear: 2016,
+    outlet: "Folha de S.Paulo",
+    critic: "Pedro Butcher",
+    editorialScore: 95,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2016/05/1772146-brasileiro-volta-a-exibir-dominio-absurdo-do-cinema-em-aquarius.shtml"
+  },
+  {
+movieTitle: "Aquarius",
+movieYear: 2016,
+outlet: "AdoroCinema",
+critic: "Francisco Russo",
+score: 100,
+scoreMax: 100,
+originalScore: "5,0/5",
+weight: 2,
+reviewUrl: "https://www.adorocinema.com/filmes/filme-239210/criticas-adorocinema/"
+},
+{
+movieTitle: "Aquarius",
+movieYear: 2016,
+outlet: "Papo de Cinema",
+critic: "Média dos críticos do veículo",
+score: 97,
+scoreMax: 100,
+originalScore: "Média: 9,7/10",
+weight: 2,
+reviewUrl: "https://www.papodecinema.com.br/filmes/aquarius/critica/"
+},
+{
+movieTitle: "Aquarius",
+movieYear: 2016,
+outlet: "Cineplayers",
+critic: "Cesar Castanha",
+score: 85,
+scoreMax: 100,
+originalScore: "8,5/10",
+weight: 1,
+reviewUrl: "https://larepublica.cineplayers.com/criticas/aquarius-2"
+},
+{
+movieTitle: "Aquarius",
+movieYear: 2016,
+outlet: "Cineplayers",
+critic: "Francisco Carbone",
+score: 100,
+scoreMax: 100,
+originalScore: "10/10",
+weight: 1,
+reviewUrl: "https://www.springfieldspringfield.cineplayers.com/criticas/aquarius"
+},
+{
+movieTitle: "Aquarius",
+movieYear: 2016,
+outlet: "Cinema em Cena",
+critic: "Pablo Villaça",
+score: 100,
+scoreMax: 100,
+originalScore: "5/5",
+weight: 2,
+reviewUrl: "https://cinemaemcena.com.br/criticas/aquarius"
+},
 ];

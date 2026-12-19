@@ -1,4 +1,4 @@
-
+```javascript
 const professionalReviews = [
   // ========================================
   // MINHA MELHOR AMIGA (2026)
@@ -93,7 +93,7 @@ const professionalReviews = [
     scoreMax: null,
     editorialScore: 40,
     editorialScoreMax: 100,
-    weight: 2,
+    weight: 1,
     reviewUrl: "https://www.folhavitoria.com.br/cultura/filmes/critica-minha-melhor-amiga-e-tao-ruim-que-so-rende-risadas-involuntarias/"
   },
   {
@@ -141,9 +141,9 @@ const professionalReviews = [
     movieYear: 2022,
     outlet: "Papo de Cinema",
     critic: "Média dos críticos do veículo",
-    score: 66.67,
+    score: 54,
     scoreMax: 100,
-    originalScore: "Média: 3,33/5",
+    originalScore: "Média: 2,7/5",
     weight: 2,
     reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca-2/"
   },
@@ -190,7 +190,7 @@ const professionalReviews = [
     scoreMax: null,
     editorialScore: 74,
     editorialScoreMax: 100,
-    weight: 2,
+    weight: 1,
     reviewUrl: "https://www.diariodorio.com/critica-do-filme-to-ryca-2/"
   },
   {
@@ -250,11 +250,11 @@ const professionalReviews = [
     movieYear: 2016,
     outlet: "Papo de Cinema",
     critic: "Média dos críticos do veículo",
-    score: 38,
+    score: 52,
     scoreMax: 100,
-    originalScore: "Média: 3,8/10",
+    originalScore: "Média: 2,6/5",
     weight: 2,
-    reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca/"
+    reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca/critica/"
   },
   {
     movieTitle: "Tô Ryca!",
@@ -278,7 +278,7 @@ const professionalReviews = [
     editorialScore: 60,
     editorialScoreMax: 100,
     weight: 2,
-    reviewUrl: "https://www.adorocinema.com/filmes/filme-234934/criticas/imprensa/"
+    reviewUrl: "https://vejasp.abril.com.br/atracao/to-ryca/"
   },
   {
     movieTitle: "Tô Ryca!",
@@ -419,11 +419,11 @@ const professionalReviews = [
     movieYear: 2025,
     outlet: "Papo de Cinema",
     critic: "Média dos críticos do veículo",
-    score: 53.5714285714,
+    score: 54,
     scoreMax: 100,
-    originalScore: "Média: 5,3571/10",
+    originalScore: "Média: 5,4/10",
     weight: 2,
-    reviewUrl: "https://www.papodecinema.com.br/filmes/vitoria-2/"
+    reviewUrl: "https://www.papodecinema.com.br/filmes/vitoria-2/critica"
   },
   {
     movieTitle: "Vitória",
@@ -508,6 +508,7 @@ const professionalReviews = [
     outlet: "Folha de S.Paulo",
     critic: "Inácio Araujo",
     editorialScore: 70,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2025/03/vitoria-mostra-salto-de-maturidade-de-andrucha-waddington-na-direcao.shtml"
   },
@@ -517,6 +518,7 @@ const professionalReviews = [
     outlet: "Omelete",
     critic: "Bruna Nobrega",
     editorialScore: 80,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://www.omelete.com.br/filmes/criticas/vitoria-critica-fernanda-montenegro"
   },
@@ -526,6 +528,7 @@ const professionalReviews = [
     outlet: "OCA/UFF",
     critic: "Janaina Schequenne",
     editorialScore: 65,
+    editorialScoreMax: 100,
     weight: 1,
     reviewUrl: "https://oca.observatorio.uff.br/?p=8226"
   },
@@ -543,7 +546,7 @@ const professionalReviews = [
     scoreMax: 100,
     originalScore: "Média: 7,5/10",
     weight: 2,
-    reviewUrl: "https://www.papodecinema.com.br/filmes/homem-com-h/"
+    reviewUrl: "https://www.papodecinema.com.br/filmes/homem-com-h/critica/"
   },
   {
     movieTitle: "Homem com H",
@@ -584,6 +587,7 @@ const professionalReviews = [
     outlet: "Folha de S.Paulo",
     critic: "Bruno Ghetti",
     editorialScore: 85,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2025/04/em-homem-com-h-jesuita-barbosa-mostra-a-amplitude-de-seu-talento.shtml"
   },
@@ -593,6 +597,7 @@ const professionalReviews = [
     outlet: "VEJA São Paulo",
     critic: "Mattheus Goto",
     editorialScore: 90,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/homem-com-h-ney-matogrosso-critica/"
   },
@@ -602,6 +607,7 @@ const professionalReviews = [
     outlet: "Diario de Pernambuco",
     critic: "André Guerra",
     editorialScore: 80,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://www.diariodepernambuco.com.br/noticia/viver/2025/04/em-homem-com-h-jesuita-barbosa-incorpora-a-coragem-e-desobediencia.html"
   },
@@ -611,6 +617,7 @@ const professionalReviews = [
     outlet: "Plano Crítico",
     critic: "Luiz Santiago",
     editorialScore: 65,
+    editorialScoreMax: 100,
     weight: 1,
     reviewUrl: "https://www.planocritico.com/critica-homem-com-h/"
   },
@@ -694,7 +701,7 @@ const professionalReviews = [
     scoreMax: 100,
     originalScore: "3/5",
     weight: 1,
-    reviewUrl: "https://enlatado.com.br/2024/12/"
+    reviewUrl: "https://enlatado.com.br/2024/12/25/o-auto-da-compadecida-2-2024/"
   },
   {
     movieTitle: "O Auto da Compadecida 2",
@@ -746,6 +753,7 @@ const professionalReviews = [
     outlet: "VEJA",
     critic: "Kelly Miyashiro",
     editorialScore: 70,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://veja.abril.com.br/coluna/em-cartaz/o-auto-da-compadecida-2-encara-o-desafio-de-se-criar-sequencias-e-falha/"
   },
@@ -755,6 +763,7 @@ const professionalReviews = [
     outlet: "Diário de Cuiabá (Folhapress)",
     critic: "Inácio Araujo",
     editorialScore: 45,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://www.diariodecuiaba.com.br/ilustrado/o-auto-da-compadecida-2-nao-funciona-tao-bem-quanto-a-versao-original/698368"
   },
@@ -764,6 +773,7 @@ const professionalReviews = [
     outlet: "Jornal do Commercio",
     critic: "Emannuel Bento",
     editorialScore: 45,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://jc.uol.com.br/cultura/2024/12/19/o-auto-da-compadecida-2-traz-temas-interessantes-mas-nao-arranca-risadas.html"
   },
@@ -773,6 +783,7 @@ const professionalReviews = [
     outlet: "Revista Algomais",
     critic: "Wanderley Andrade",
     editorialScore: 75,
+    editorialScoreMax: 100,
     weight: 1,
     reviewUrl: "https://algomais.com/o-auto-da-compadecida-2-critica/"
   },
@@ -818,7 +829,7 @@ const professionalReviews = [
     movieTitle: "Os Farofeiros 3",
     movieYear: 2026,
     outlet: "Nerdlicious",
-    critic: "Redação",
+    critic: "Dark",
     score: 60,
     scoreMax: 100,
     originalScore: "6/10",
@@ -829,7 +840,7 @@ const professionalReviews = [
     movieTitle: "Os Farofeiros 3",
     movieYear: 2026,
     outlet: "Cinesia Geek",
-    critic: "Redação",
+    critic: "Danilo de Oliveira",
     score: 60,
     scoreMax: 100,
     originalScore: "3/5",
@@ -851,7 +862,7 @@ const professionalReviews = [
     movieTitle: "Os Farofeiros 3",
     movieYear: 2026,
     outlet: "ON Pop Life",
-    critic: "Redação",
+    critic: "Orlando Naninho",
     score: 80,
     scoreMax: 100,
     originalScore: "4/5",
@@ -864,6 +875,7 @@ const professionalReviews = [
     outlet: "Omelete",
     critic: "Isaque Henrique",
     editorialScore: 85,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://www.omelete.com.br/filmes/criticas/os-farofeiros-3-critica"
   },
@@ -873,6 +885,7 @@ const professionalReviews = [
     outlet: "Cineweb",
     critic: "Alysson Oliveira",
     editorialScore: 35,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://www.cineweb.com.br/Filmes/Ler/9529"
   },
@@ -882,6 +895,7 @@ const professionalReviews = [
     outlet: "OCA/UFF",
     critic: "Ana Carolina Conceição",
     editorialScore: 70,
+    editorialScoreMax: 100,
     weight: 1,
     reviewUrl: "https://oca.observatorio.uff.br/?p=12633"
   },
@@ -891,7 +905,8 @@ const professionalReviews = [
     outlet: "Terra",
     critic: "Redação",
     editorialScore: 35,
-    weight: 2,
+    editorialScoreMax: 100,
+    weight: 1,
     reviewUrl: "https://www.terra.com.br/diversao/entre-telas/critica-os-farofeiros-3-nao-reinventa-formula-e-perde-humor,dc9a4293a033949191f0404d7ffab626vblb3f0r.html"
   },
 
@@ -904,9 +919,9 @@ const professionalReviews = [
     movieYear: 2024,
     outlet: "Papo de Cinema",
     critic: "Média dos críticos do veículo",
-    score: 84,
+    score: 72,
     scoreMax: 100,
-    originalScore: "Média aritmética: 4,2/5",
+    originalScore: "Média aritmética: 3,6/5",
     weight: 2,
     reviewUrl: "https://www.papodecinema.com.br/filmes/os-farofeiros-2/critica"
   },
@@ -965,6 +980,7 @@ const professionalReviews = [
     outlet: "Papo de Cinema",
     critic: "Robledo Milani",
     editorialScore: 25,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://www.papodecinema.com.br/filmes/os-dez-mandamentos"
   },
@@ -974,6 +990,7 @@ const professionalReviews = [
     outlet: "Diário de Pernambuco",
     critic: "Redação",
     editorialScore: 65,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://www.diariodepernambuco.com.br/noticia/viver/2016/01/os-dez-mandamentos-e-mal-acabado-mas-consegue-contar-uma-historia.html"
   },
@@ -983,7 +1000,8 @@ const professionalReviews = [
     outlet: "Correio Popular",
     critic: "João Nunes",
     editorialScore: 55,
-    weight: 2,
+    editorialScoreMax: 100,
+    weight: 1,
     reviewUrl: "https://correio.rac.com.br/entretenimento/os-dez-mandamentos-da-novela-para-o-cinema-1.784684"
   },
   {
@@ -992,6 +1010,7 @@ const professionalReviews = [
     outlet: "Cinevitor",
     critic: "Cinevitor",
     editorialScore: 60,
+    editorialScoreMax: 100,
     weight: 1,
     reviewUrl: "https://www.cinevitor.com.br/os-dez-mandamentos-o-filme/"
   },
@@ -1001,6 +1020,7 @@ const professionalReviews = [
     outlet: "Folha de S.Paulo",
     critic: "Inácio Araujo",
     editorialScore: 30,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2016/01/1735069-titulo-do-filme-deveria-ser-os-dez-mandamentos---o-pesadelo.shtml"
   },
@@ -1041,6 +1061,7 @@ const professionalReviews = [
     outlet: "Folha de S.Paulo",
     critic: "Lúcia Monteiro",
     editorialScore: 90,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2025/05/manas-e-exuberante-e-triste-interpretado-por-um-elenco-muito-forte.shtml"
   },
@@ -1051,6 +1072,7 @@ const professionalReviews = [
     outlet: "Cineweb",
     critic: "Neusa Barbosa",
     editorialScore: 90,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://www.cineweb.com.br/Filmes/Ler/8935"
   },
@@ -1061,6 +1083,7 @@ const professionalReviews = [
     outlet: "CineFialho",
     critic: "Marco Fialho",
     editorialScore: 90,
+    editorialScoreMax: 100,
     weight: 1,
     reviewUrl: "https://cinefialho.blogspot.com/2025/05/manas-2024-dir-marianna-brennand.html"
   },
@@ -1083,6 +1106,7 @@ const professionalReviews = [
     outlet: "The New York Times",
     critic: "Natalia Winkelman",
     editorialScore: 75,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://www.nytimes.com/2026/05/21/movies/manas-review.html"
   },
@@ -1093,6 +1117,7 @@ const professionalReviews = [
     outlet: "The New Indian Express",
     critic: "Namrata Joshi",
     editorialScore: 90,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://www.newindianexpress.com/amp/story/entertainment/entertainment-news/2026/May/14/internationalfeatures2026may12cinema-without-borders-children-of-a-lesser-godmanas"
   },
@@ -1103,6 +1128,7 @@ const professionalReviews = [
     outlet: "Rolling Stone en Español",
     critic: "André Didyme-Dôme",
     editorialScore: 90,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://es.rollingstone.com/critica-manas/"
   },
@@ -1113,6 +1139,7 @@ const professionalReviews = [
     outlet: "In Review Online",
     critic: "Christian Craig",
     editorialScore: 80,
+    editorialScoreMax: 100,
     weight: 1,
     reviewUrl: "https://inreviewonline.com/2026/05/25/manas-review/"
   },
@@ -1123,7 +1150,9 @@ const professionalReviews = [
     outlet: "Cineuropa",
     critic: "Vittoria Scarpa",
     editorialScore: 95,
+    editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://cineuropa.org/en/newsdetail/466631/"
   }
 ];
+```

@@ -2708,6 +2708,94 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
     weight: 2,
     reviewUrl: "https://www.cartacapital.com.br/cultura/walter-salles-e-o-luto-inacabado-do-brasil/"
   },
+  {
+    movieTitle: "Ainda Estou Aqui",
+    movieYear: 2024,
+    outlet: "Folha de S.Paulo",
+    critic: "Inácio Araujo",
+    editorialScore: 70,
+    editorialScoreMax: 100,
+    originalScore: "Bom",
+    weight: 2,
+    reviewUrl: "https://www1.folha.uol.com.br/amp/ilustrada/2024/11/ainda-estou-aqui-aborda-ditadura-militar-com-suavidade-apolitica.shtml"
+  },
+  {
+    movieTitle: "Ainda Estou Aqui",
+    movieYear: 2024,
+    outlet: "RUA - Revista Universitária do Audiovisual",
+    critic: "Arthur Matsubara Barroso",
+    editorialScore: 85,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://www.rua.ufscar.br/critica-ainda-estou-aqui-2024-walter-salles/"
+  },
+  {
+    movieTitle: "Ainda Estou Aqui",
+    movieYear: 2024,
+    outlet: "OQVer",
+    critic: "Suzana Uchôa Itiberê",
+    editorialScore: 85,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://www.oqver.net/critica/ainda%2Bestou%2Baqui"
+  },
+  {
+    movieTitle: "Ainda Estou Aqui",
+    movieYear: 2024,
+    outlet: "Jornal do Commercio",
+    critic: "Emannuel Bento",
+    editorialScore: 90,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://jc.uol.com.br/cultura/2024/11/06/ainda-estou-aqui-e-filme-necessario-frente-ao-negacionismo-sobre-a-ditadura.html"
+  },
+  {
+    movieTitle: "Ainda Estou Aqui",
+    movieYear: 2024,
+    outlet: "Observatório de Cinema e Audiovisual (UFF)",
+    critic: "Janaína Schequenne",
+    editorialScore: 90,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://oca.observatorio.uff.br/?p=7706"
+  },
+  {
+    movieTitle: "Ainda Estou Aqui",
+    movieYear: 2024,
+    outlet: "Revista O Grito!",
+    critic: "Alexandre Cunha",
+    editorialScore: 90,
+    editorialScoreMax: 100,
+    originalScore: "Avaliação 4 (escala não especificada)",
+    weight: 1,
+    reviewUrl: "https://revistaogrito.com/ainda-estou-aqui-critica/"
+  },
+  {
+    movieTitle: "Ainda Estou Aqui",
+    movieYear: 2024,
+    outlet: "Cinema à Brasileira",
+    critic: "André Rossi",
+    score: 80,
+    scoreMax: 100,
+    originalScore: "4/5",
+    weight: 1,
+    reviewUrl: "https://cinemaabrasileira.substack.com/p/critica-ainda-estou-aqui"
+  },
+  {
+    movieTitle: "Ainda Estou Aqui",
+    movieYear: 2024,
+    outlet: "Revista Descompasso",
+    critic: "Renan Eduardo",
+    editorialScore: 70,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://revistadescompasso.com/critica-ainda-estou-aqui/"
+  },
     // ========================================
   // AINDA ESTOU AQUI (2024) — INTERNACIONAIS
   // ========================================
@@ -2821,5 +2909,60 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
     originalScore: "C (nota por conceito)",
     weight: 1,
     reviewUrl: "https://thefilmstage.com/venice-review-walter-salles-im-still-here-shows-a-blissful-family-fractured-under-brazilian-dictatorship/"
+  },
+    {
+    movieTitle: "Ainda Estou Aqui",
+    movieYear: 2024,
+    outlet: "TheWrap",
+    critic: "Chase Hutchinson",
+    editorialScore: 90,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://www.thewrap.com/im-still-here-review-fernanda-torres/"
+  },
+  {
+    movieTitle: "Ainda Estou Aqui",
+    movieYear: 2024,
+    outlet: "RogerEbert.com",
+    critic: "Robert Daniels",
+    editorialScore: 90,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://www.rogerebert.com/reviews/im-still-here-film-review-2025"
+  },
+  {
+    movieTitle: "Ainda Estou Aqui",
+    movieYear: 2024,
+    outlet: "Los Angeles Times",
+    critic: "Carlos Aguilar",
+    editorialScore: 95,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://www.latimes.com/entertainment-arts/movies/story/2025-01-17/im-still-here-review-fernanda-torres-walter-salles-brazil"
+  },
+  {
+    movieTitle: "Ainda Estou Aqui",
+    movieYear: 2024,
+    outlet: "Slant Magazine",
+    critic: "Cole Kronman",
+    editorialScore: 40,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://www.slantmagazine.com/film/im-still-here-review-walter-salles/"
+  },
+    {
+    movieTitle: "Ainda Estou Aqui",
+    movieYear: 2024,
+    outlet: "The Guardian",
+    critic: "Wendy Ide",
+    score: 100,
+    scoreMax: 100,
+    originalScore: "5/5 estrelas",
+    weight: 2,
+    reviewUrl: "https://www.theguardian.com/film/2025/feb/23/im-still-here-review-walter-salles-fernanda-torres-phenomenal-true-life-saga-family-torn-apart-brazil-military-dictatorship"
   },
 ];

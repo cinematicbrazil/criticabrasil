@@ -2160,7 +2160,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   {
     movieTitle: "Pacarrete",
     movieYear: 2020,
-    publication: "Cineplayers",
+    outlet:: "Cineplayers",
     critic: "Francisco Carbone",
     score: 95,
     scoreMax: 100,
@@ -2171,7 +2171,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   {
     movieTitle: "Pacarrete",
     movieYear: 2020,
-    publication: "AdoroCinema",
+    outlet:: "AdoroCinema",
     critic: "Francisco Russo",
     score: 90,
     scoreMax: 100,
@@ -2182,7 +2182,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   {
     movieTitle: "Pacarrete",
     movieYear: 2020,
-    publication: "Papo de Cinema",
+    outlet:: "Papo de Cinema",
     critic: "Média dos críticos do veículo",
     score: 81,
     scoreMax: 100,
@@ -2193,7 +2193,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   {
     movieTitle: "Pacarrete",
     movieYear: 2020,
-    publication: "Leitura Fílmica",
+    outlet:: "Leitura Fílmica",
     critic: "Eduardo Kaneco",
     score: 90,
     scoreMax: 100,
@@ -2204,7 +2204,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   {
     movieTitle: "Pacarrete",
     movieYear: 2020,
-    publication: "Cineweb",
+    outlet:: "Cineweb",
     critic: "Neusa Barbosa",
     editorialScore: 95,
     editorialScoreMax: 100,
@@ -2215,7 +2215,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   {
     movieTitle: "Pacarrete",
     movieYear: 2020,
-    publication: "Correio Braziliense",
+    outlet:: "Correio Braziliense",
     critic: "Ricardo Daehn",
     editorialScore: 90,
     editorialScoreMax: 100,
@@ -2226,7 +2226,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   {
     movieTitle: "Pacarrete",
     movieYear: 2020,
-    publication: "VEJA São Paulo",
+    outlet:: "VEJA São Paulo",
     critic: "Miguel Barbieri Jr.",
     editorialScore: 90,
     editorialScoreMax: 100,
@@ -2237,7 +2237,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   {
     movieTitle: "Pacarrete",
     movieYear: 2020,
-    publication: "OQver",
+   outlet:: "OQver",
     critic: "Suzana Uchôa Itiberê",
     editorialScore: 95,
     editorialScoreMax: 100,
@@ -2248,7 +2248,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   {
     movieTitle: "Pacarrete",
     movieYear: 2020,
-    publication: "The Hollywood Reporter",
+    outlet:: "The Hollywood Reporter",
     critic: "Deborah Young",
     editorialScore: 95,
     editorialScoreMax: 100,

@@ -33,6 +33,7 @@
         <a href="index.html">Início</a>
         <a href="catalogo.html">Catálogo</a>
         <a href="index.html#sobre">Sobre</a>
+        <a href="metodologia.html" class="active">Metodologia</a>
       </nav>
 
     </div>
@@ -150,14 +151,21 @@
 
         <p>
           A nota geral de cada filme é calculada por meio de uma
-          média ponderada das avaliações numéricas cadastradas.
+          média ponderada das avaliações numéricas válidas
+          cadastradas na plataforma.
         </p>
 
         <p>
-          Nesse procedimento, cada avaliação recebe um peso
-          definido no cadastro metodológico do projeto.
-          A média considera a pontuação convertida e o respectivo
-          peso de cada registro.
+          Cada avaliação pode receber um peso específico,
+          registrado individualmente no cadastro da crítica.
+          Esse peso determina a influência proporcional daquela
+          avaliação no cálculo da média final.
+        </p>
+
+        <p>
+          Quando o peso não está informado ou apresenta um valor
+          inválido ou não positivo, o sistema utiliza
+          automaticamente o peso 1.
         </p>
 
         <p>
@@ -174,25 +182,28 @@
         <p>
           Dessa forma, avaliações com pesos diferentes exercem
           influência proporcional na composição da média final.
+          Quando todas possuem peso 1, o cálculo corresponde
+          a uma média aritmética simples.
         </p>
 
         <h3>5. Apresentação dos resultados</h3>
 
         <p>
-          As médias são apresentadas em uma escala de 0 a 100,
-          com arredondamento para o número inteiro mais próximo
-          na exibição da plataforma.
+          As médias são calculadas na escala de 0 a 100 e
+          apresentadas com arredondamento para o número inteiro
+          mais próximo na exibição da plataforma.
         </p>
 
         <p>
           A quantidade de avaliações também é apresentada para
-          indicar quantas notas numéricas foram consideradas
+          indicar quantas notas numéricas válidas foram consideradas
           no cálculo de cada filme.
         </p>
 
         <p>
-          Críticas sem pontuação numérica podem ser referenciadas
-          na página do filme, mas não entram no cálculo da média.
+          Críticas sem pontuação numérica válida podem ser
+          referenciadas na página do filme, mas não entram
+          no cálculo da média.
         </p>
 
         <h3>6. Atualização das informações</h3>

@@ -37,7 +37,7 @@ const movies = [
   { title: "Minha Mãe é uma Peça 3", year: 2019, genre: "Comédia", director: "Susana Garcia" },
   { title: "Nada a Perder 2", year: 2019, genre: "Drama", director: "Alexandre Avancini" },
   { title: "Divaldo - O Mensageiro da Paz", year: 2019, genre: "Drama", director: "Clovis Mello" },
-  { title: "Os Farofeiros 3",  year: 2026,  genre: "Comédia", director: "Roberto Santucci" },
+  { title: "Os Farofeiros 3", year: 2026, genre: "Comédia", director: "Roberto Santucci" },
   { title: "Pacarrete", year: 2020, genre: "Drama", director: "Allan Deberton" },
   { title: "A Febre", year: 2020, genre: "Drama", director: "Maya Da-Rin" },
   { title: "A Sombra do Pai", year: 2019, genre: "Drama / Terror", director: "Gabriela Amaral Almeida" },
@@ -53,7 +53,7 @@ const movies = [
   { title: "O Auto da Compadecida 2", year: 2024, genre: "Comédia / Aventura", director: "Guel Arraes e Flávia Lacerda" },
   { title: "Nosso Lar 2 - Os Mensageiros", year: 2024, genre: "Drama / Fantasia", director: "Wagner de Assis" },
   { title: "Os Farofeiros 2", year: 2024, genre: "Comédia", director: "Roberto Santucci" },
-  { title: "Manas", year: 2025, genre: "Drama", director: "Mariana Brennand" },
+  { title: "Manas", year: 2025, genre: "Drama", director: "Mariana Brennand", tmdbId: 1256408 },
   { title: "Feito Pipa", year: 2026, genre: "Drama", director: "Allan Deberton" },
   { title: "Homem com H", year: 2025, genre: "Drama / Musical", director: "Esmir Filho" },
   { title: "Vitória", year: 2025, genre: "Drama", director: "Andrucha Waddington" },
@@ -97,7 +97,6 @@ let catalog = movies.map(movie => {
   return { ...movie };
 });
 
-// Inclui eventuais filmes manuais que ainda não estejam no catálogo principal.
 manualList.forEach(manual => {
   const alreadyExists = catalog.some(movie =>
     movie.title.toLocaleLowerCase("pt-BR") ===
@@ -115,64 +114,15 @@ manualList.forEach(manual => {
 });
 
 // ========================================
-// CALCULAR NOTAS DO CRÍTICABRASIL
+// CALCULAR NOTAS — SISTEMA CENTRAL
 // ========================================
-
-function normalizeTitle(title) {
-  return String(title || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
-}
 
 function getCatalogScore(movie) {
   const reviews = typeof professionalReviews !== "undefined"
     ? professionalReviews
     : [];
 
-  const movieReviews = reviews.filter(review =>
-    normalizeTitle(review.movieTitle) === normalizeTitle(movie.title) &&
-    Number(review.movieYear) === Number(movie.year)
-  );
-
-  let totalPoints = 0;
-  let totalWeight = 0;
-  let count = 0;
-
-  movieReviews.forEach(review => {
-    let score;
-    let maxScore;
-
-    if (review.score !== null && review.score !== undefined) {
-      score = Number(review.score);
-      maxScore = Number(review.scoreMax) || 100;
-    } else if (
-      review.editorialScore !== null &&
-      review.editorialScore !== undefined
-    ) {
-      score = Number(review.editorialScore);
-      maxScore = Number(review.editorialScoreMax) || 100;
-    } else {
-      return;
-    }
-
-    if (!Number.isFinite(score) || maxScore <= 0) return;
-
-    const normalizedScore = (score / maxScore) * 100;
-    const weight = Number(review.weight) || 1;
-
-    totalPoints += normalizedScore * weight;
-    totalWeight += weight;
-    count++;
-  });
-
-  if (totalWeight === 0) return null;
-
-  return {
-    average: totalPoints / totalWeight,
-    count
-  };
+  return getSharedMovieScore(movie, reviews);
 }
 
 // ========================================
@@ -180,9 +130,7 @@ function getCatalogScore(movie) {
 // ========================================
 
 function getCatalogScoreClass(score) {
-  if (score <= 48) return "score-red";
-  if (score <= 60) return "score-yellow";
-  return "score-green";
+  return getSharedScoreClass(score);
 }
 
 // ========================================
@@ -226,9 +174,7 @@ function populateFilters() {
 async function loadMovieData() {
   await Promise.all(
     catalog.map(async movie => {
-
-      // Filmes manuais não precisam consultar o TMDB.
-      if (movie.isManual) return;
+      if (movie.isManual || movie.tmdbId) return;
 
       try {
         const response = await fetch(
@@ -368,7 +314,9 @@ function renderMovies(items) {
 
     if (scoreData) {
       const status = document.createElement("span");
-      status.className = `movie-status review-score ${getCatalogScoreClass(scoreData.average)}`;
+      status.className =
+        `movie-status review-score ${getCatalogScoreClass(scoreData.average)}`;
+
       status.textContent = `${Math.round(scoreData.average)}/100`;
 
       status.setAttribute(

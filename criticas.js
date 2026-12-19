@@ -841,19 +841,132 @@ const professionalReviews = [
 {
   movieTitle: "O Auto da Compadecida 2",
   movieYear: 2024,
-  outlet: "Isabela Boscov",
-  critic: "Isabela Boscov",
-  editorialScore: 40,
-  weight: 2,
-  reviewUrl: "https://www.youtube.com/watch?v=UYo9eHVtCjE"
-},
-{
-  movieTitle: "O Auto da Compadecida 2",
-  movieYear: 2024,
   outlet: "Revista Algomais",
   critic: "Wanderley Andrade",
   editorialScore: 75,
   weight: 1,
   reviewUrl: "https://algomais.com/o-auto-da-compadecida-2-critica/"
+},
+  // ========================================
+// OS FAROFEIROS 3 (2026)
+// ========================================
+
+// NOTAS PUBLICADAS
+
+{
+  movieTitle: "Os Farofeiros 3",
+  movieYear: 2026,
+  outlet: "JWave",
+  critic: "Giuliano Peccilli",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 1,
+  reviewUrl: "https://www.jwave.com.br/2026/11/critica-os-farofeiros-3/"
+},
+{
+  movieTitle: "Os Farofeiros 3",
+  movieYear: 2026,
+  outlet: "Oxente Pipoca",
+  critic: "Giulia Meneses",
+  score: 40,
+  scoreMax: 100,
+  originalScore: "2/5",
+  weight: 1,
+  reviewUrl: "https://www.oxentepipoca.com.br/post/cr%C3%ADtica-os-farofeiros-3"
+},
+{
+  movieTitle: "Os Farofeiros 3",
+  movieYear: 2026,
+  outlet: "Pimenta Nerd",
+  critic: "Marcio Souza",
+  score: 40,
+  scoreMax: 100,
+  originalScore: "4/10",
+  weight: 1,
+  reviewUrl: "https://pimentanerd.com.br/os-farofeiros-3-2026/"
+},
+{
+  movieTitle: "Os Farofeiros 3",
+  movieYear: 2026,
+  outlet: "Nerdlicious",
+  critic: "Redação",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 1,
+  reviewUrl: "https://nerdlicious.com.br/2026/12/analise-do-filme-os-farofeiros-3-em-cartaz-nos-cinemas-brasileiros/"
+},
+{
+  movieTitle: "Os Farofeiros 3",
+  movieYear: 2026,
+  outlet: "Cinesia Geek",
+  critic: "Redação",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 1,
+  reviewUrl: "https://cinesiageek.com.br/os-farofeiros-3-leva-o-caos-brasileiro-ao-caribe-e-prova-que-a-formula-da-franquia-ainda-rende-boas-risadas/"
+},
+{
+  movieTitle: "Os Farofeiros 3",
+  movieYear: 2026,
+  outlet: "Não Parece Mas É Sério",
+  critic: "Bruno Simioni Cunha",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 1,
+  reviewUrl: "https://naoparecemaseserio.com/2026/10/29/os-farofeiros-3-critica/"
+},
+{
+  movieTitle: "Os Farofeiros 3",
+  movieYear: 2026,
+  outlet: "ON Pop Life",
+  critic: "Redação",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 1,
+  reviewUrl: "https://onpoplife.com.br/critica-os-farofeiros-3-retorna-com-novas-confusoes-e-garante-boas-risadas/"
+},
+
+// NOTAS EDITORIAIS CRÍTICABRASIL
+
+{
+  movieTitle: "Os Farofeiros 3",
+  movieYear: 2026,
+  outlet: "Omelete",
+  critic: "Isaque Henrique",
+  editorialScore: 85,
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/os-farofeiros-3-critica"
+},
+{
+  movieTitle: "Os Farofeiros 3",
+  movieYear: 2026,
+  outlet: "Cineweb",
+  critic: "Alysson Oliveira",
+  editorialScore: 35,
+  weight: 2,
+  reviewUrl: "https://www.cineweb.com.br/Filmes/Ler/9529"
+},
+{
+  movieTitle: "Os Farofeiros 3",
+  movieYear: 2026,
+  outlet: "OCA/UFF",
+  critic: "Ana Carolina Conceição",
+  editorialScore: 70,
+  weight: 1,
+  reviewUrl: "https://oca.observatorio.uff.br/?p=12633"
+},
+{
+  movieTitle: "Os Farofeiros 3",
+  movieYear: 2026,
+  outlet: "Terra",
+  critic: "Redação",
+  editorialScore: 35,
+  weight: 2,
+  reviewUrl: "https://www.terra.com.br/diversao/entre-telas/critica-os-farofeiros-3-nao-reinventa-formula-e-perde-humor,dc9a4293a033949191f0404d7ffab626vblb3f0r.html"
 },
 ];

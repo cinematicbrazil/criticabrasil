@@ -234,6 +234,6 @@ cast: [
       "Samya de Lavor",
       "Edneia Tutti"
     ],
-    poster: "https://image.tmdb.org/t/p/w500/COLOQUE_AQUI"
+    poster: "https://m.media-amazon.com/images/S/pv-target-images/06ce3579b2987ae6cb576c777e0363a57ad2b77216ab96b5a72eaade99e7eccd.jpg",
   },
 ];

@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         "Nina Medeiros", "Ingrid Guimarães", "Luciana Paes", "Rosa Peixoto",
         "Jalmira Kaisaro", "Jussara Brito",
         "Marta Anunciata Teles Soares", "Cláudia Ohana",
-        "Eliana Figueiredo", "Mariana Xavier", "Samantha Schmütz",
+        "Eliana Figueiredo", "Mônica Martelli", "Mariana Xavier", "Samantha Schmütz",
         "Patricya Travassos", "Suely Franco", "Ilva Niño",
         "Day Mesquita", "Beth Goulart", "Giselle Itié",
         "Denise Del Vecchio", "Vera Zimmermann", "Glória Pires",

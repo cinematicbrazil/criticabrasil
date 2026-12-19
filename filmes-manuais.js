@@ -218,5 +218,22 @@ cast: [
   "Rafael Portugal"
 ],
     poster: "https://br.web.img2.acsta.net/c_310_420/pictures/21/12/22/22/13/4584513.jpg"
-  }
+  },
+    {
+    id: "pacarrete",
+    title: "Pacarrete",
+    year: 2019,
+    genre: "Drama",
+    director: "Allan Deberton",
+    overview: "Pacarrete é uma bailarina idosa que vive em Russas, no interior do Ceará. Às vésperas da inauguração de uma praça na cidade, ela decide realizar uma apresentação de dança, enfrentando a resistência e a incompreensão dos moradores. O filme acompanha sua luta por reconhecimento, dignidade e pela realização de seu sonho.",
+    cast: [
+      "Marcélia Cartaxo",
+      "João Miguel",
+      "Soia Lira",
+      "Débora Ingrid",
+      "Samya de Lavor",
+      "Edneia Tutti"
+    ],
+    poster: "https://image.tmdb.org/t/p/w500/COLOQUE_AQUI"
+  },
 ];

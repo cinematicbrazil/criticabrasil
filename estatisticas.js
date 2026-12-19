@@ -17,105 +17,105 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Cadastro de profissionais brasileiros confirmados.
   // Acrescente novos nomes após verificar sua nacionalidade.
   const BRAZILIAN_PEOPLE = {
-  actors: [
-    "Bruno Garcia",
-    "Ghilherme Lobo",
-    "João Bravo",
-    "Marcos Veras",
-    "Caco Monteiro",
-    "Júlio Machado",
-    "Rafael Raposo",
-    "Reginaldo Myrupu",
-    "Everton Johnatan Sodré",
-    "André Edmildo Vaz Pimentel",
-    "Wanderlei Lourinelson Wladmir",
-    "Tom Jobim",
-    "César Camargo Mariano",
-    "Kayro Oliveira",
-    "Chambinho do Acordeon",
-    "Luiz Carlos Vasconcelos",
-    "Tonico Pereira",
-    "Joaquim Bruno",
-    "Welinton Oliveira",
-    "Paulo Gustavo",
-    "Rodrigo Pandolfo",
-    "Herson Capri",
-    "Petrônio Gontijo",
-    "Dalton Vigh",
-    "Eduardo Galvão",
-    "César Mello",
-    "Leonardo Franco",
-    "Raphael Viana",
-    "Fabrício Boliveira",
-    "Zé Mário Farias",
-    "Julio Adrião",
-    "Michel Bercovitch",
-    "Felipe Rocha",
-    "Renato Prieto",
-    "Edson Celulari",
-    "Felipe de Carolis",
-    "Mouhamed Harfouch",
-    "Rafael Sieg",
-    "Fábio Lago",
-    "Guilherme Winter",
-    "Sérgio Marone",
-    "Paulo Gorgulho",
-    "Anderson Di Rizzi",
-    "Marcelo Mello Jr.",
-    "Charles Paraventi",
-    "Wallie Ruy",
-    "Rafael Portugal"
-  ],
+    actors: [
+      "Bruno Garcia",
+      "Ghilherme Lobo",
+      "João Bravo",
+      "Marcos Veras",
+      "Caco Monteiro",
+      "Júlio Machado",
+      "Rafael Raposo",
+      "Reginaldo Myrupu",
+      "Everton Johnatan Sodré",
+      "André Edmildo Vaz Pimentel",
+      "Wanderlei Lourinelson Wladmir",
+      "Tom Jobim",
+      "César Camargo Mariano",
+      "Kayro Oliveira",
+      "Chambinho do Acordeon",
+      "Luiz Carlos Vasconcelos",
+      "Tonico Pereira",
+      "Joaquim Bruno",
+      "Welinton Oliveira",
+      "Paulo Gustavo",
+      "Rodrigo Pandolfo",
+      "Herson Capri",
+      "Petrônio Gontijo",
+      "Dalton Vigh",
+      "Eduardo Galvão",
+      "César Mello",
+      "Leonardo Franco",
+      "Raphael Viana",
+      "Fabrício Boliveira",
+      "Zé Mário Farias",
+      "Julio Adrião",
+      "Michel Bercovitch",
+      "Felipe Rocha",
+      "Renato Prieto",
+      "Edson Celulari",
+      "Felipe de Carolis",
+      "Mouhamed Harfouch",
+      "Rafael Sieg",
+      "Fábio Lago",
+      "Guilherme Winter",
+      "Sérgio Marone",
+      "Paulo Gorgulho",
+      "Anderson Di Rizzi",
+      "Marcelo Mello Jr.",
+      "Charles Paraventi",
+      "Wallie Ruy",
+      "Rafael Portugal"
+    ],
 
-  actresses: [
-    "Regiane Alves",
-    "Laila Garin",
-    "Ana Cecília Costa",
-    "Nina Medeiros",
-    "Luciana Paes",
-    "Rosa Peixoto",
-    "Jalmira Kaisaro",
-    "Jussara Brito",
-    "Marta Anunciata Teles Soares",
-    "Elis Regina",
-    "Cláudia Ohana",
-    "Eliana Figueiredo",
-    "Mariana Xavier",
-    "Samantha Schmütz",
-    "Patricya Travassos",
-    "Suely Franco",
-    "Ilva Niño",
-    "Day Mesquita",
-    "Beth Goulart",
-    "Giselle Itié",
-    "Denise Del Vecchio",
-    "Vera Zimmermann",
-    "Glória Pires",
-    "Luciana Fregolente",
-    "Simone Mazzer",
-    "Vanessa Gerbelli",
-    "Fernanda Rodrigues",
-    "Camila Rodrigues",
-    "Katiuscia Canoro",
-    "Evelyn Castro"
-  ],
+    actresses: [
+      "Regiane Alves",
+      "Laila Garin",
+      "Ana Cecília Costa",
+      "Nina Medeiros",
+      "Luciana Paes",
+      "Rosa Peixoto",
+      "Jalmira Kaisaro",
+      "Jussara Brito",
+      "Marta Anunciata Teles Soares",
+      "Elis Regina",
+      "Cláudia Ohana",
+      "Eliana Figueiredo",
+      "Mariana Xavier",
+      "Samantha Schmütz",
+      "Patricya Travassos",
+      "Suely Franco",
+      "Ilva Niño",
+      "Day Mesquita",
+      "Beth Goulart",
+      "Giselle Itié",
+      "Denise Del Vecchio",
+      "Vera Zimmermann",
+      "Glória Pires",
+      "Luciana Fregolente",
+      "Simone Mazzer",
+      "Vanessa Gerbelli",
+      "Fernanda Rodrigues",
+      "Camila Rodrigues",
+      "Katiuscia Canoro",
+      "Evelyn Castro"
+    ],
 
-  directors: [
-    "Clovis Mello",
-    "Gabriela Amaral Almeida",
-    "Maya Da-Rin",
-    "Roberto de Oliveira",
-    "Jom Tob Azulay",
-    "Diogo Fontes",
-    "Marcos Carvalho",
-    "Susana Garcia",
-    "César Rodrigues",
-    "Alexandre Avancini",
-    "Roberto Berliner",
-    "Wagner de Assis",
-    "Pedro Antônio"
-  ]
-};
+    directors: [
+      "Clovis Mello",
+      "Gabriela Amaral Almeida",
+      "Maya Da-Rin",
+      "Roberto de Oliveira",
+      "Jom Tob Azulay",
+      "Diogo Fontes",
+      "Marcos Carvalho",
+      "Susana Garcia",
+      "César Rodrigues",
+      "Alexandre Avancini",
+      "Roberto Berliner",
+      "Wagner de Assis",
+      "Pedro Antônio"
+    ]
+  };
 
   function normalize(value) {
     return String(value || "")
@@ -445,8 +445,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const personGender = Number(gender);
 
-if (type === "actor" && personGender === 1) return;
-if (type === "actress" && personGender === 2) return;
+      if (type === "actor" && personGender === 1) return;
+      if (type === "actress" && personGender === 2) return;
 
       const key = normalize(name);
 
@@ -462,7 +462,14 @@ if (type === "actress" && personGender === 2) return;
 
       if (!entry.photo && photo) entry.photo = photo;
 
-      const movieKey = normalize(movie.title);
+      // Identifica o filme pelo TMDB ID ou ID interno.
+      // Usa o título normalizado como alternativa.
+      const movieKey = String(
+        movie.tmdbId ||
+        movie.id ||
+        normalize(movie.title)
+      );
+
       if (!entry.movies.has(movieKey)) {
         entry.movies.set(movieKey, {
           title: movie.title,

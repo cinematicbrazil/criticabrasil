@@ -2969,6 +2969,10 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   // A SOMBRA DO PAI (2018) — BRASILEIRAS
   // ========================================
 
+    // ========================================
+  // A SOMBRA DO PAI (2019) — BRASILEIRAS
+  // ========================================
+
   {
     movieTitle: "A Sombra do Pai",
     movieYear: 2019,
@@ -2978,18 +2982,18 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
     scoreMax: 100,
     originalScore: "3,5/5",
     weight: 1,
-    reviewUrl: "https://www.adorocinema.com/filmes/filme-266557/"
+    reviewUrl: "https://www.adorocinema.com/amp/filmes/filme-266557/criticas-adorocinema/"
   },
   {
     movieTitle: "A Sombra do Pai",
     movieYear: 2019,
     outlet: "Folha de S.Paulo",
     critic: "Naief Haddad",
-    editorialScore: 90,
+    editorialScore: 80,
     editorialScoreMax: 100,
     originalScore: "Ótimo",
     weight: 2,
-    reviewUrl: "https://www1.folha.uol.com.br/amp/ilustrada/2019/05/a-sombra-do-pai-e-bom-filme-que-surge-apesar-da-crise-no-cinema-nacional.shtml"
+    reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2019/05/a-sombra-do-pai-e-bom-filme-que-surge-apesar-da-crise-no-cinema-nacional.shtml"
   },
   {
     movieTitle: "A Sombra do Pai",
@@ -3000,7 +3004,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
     editorialScoreMax: 100,
     originalScore: "Crítica qualitativa, sem nota numérica",
     weight: 2,
-    reviewUrl: "https://www.cineweb.com.br/Filmes/Detalhe/6652/Entrevistas"
+    reviewUrl: "https://www.cineweb.com.br/Filmes/Detalhe/6652/Emcartaz"
   },
   {
     movieTitle: "A Sombra do Pai",
@@ -3016,13 +3020,13 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   {
     movieTitle: "A Sombra do Pai",
     movieYear: 2019,
-    outlet: "Veja SP",
-    critic: "Miguel Barbieri Jr.",
-    editorialScore: 45,
+    outlet: "CartaCapital",
+    critic: "Pedro Alexandre Sanches",
+    editorialScore: 80,
     editorialScoreMax: 100,
     originalScore: "Crítica qualitativa, sem nota numérica",
-    weight: 1,
-    reviewUrl: "https://vejasp.abril.com.br/atracao/a-sombra-do-pai/"
+    weight: 2,
+    reviewUrl: "https://www.cartacapital.com.br/cultura/cinema-a-vida-real-e-um-filme-de-terror-para-a-familia-silva/"
   },
   {
     movieTitle: "A Sombra do Pai",
@@ -3038,35 +3042,26 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   {
     movieTitle: "A Sombra do Pai",
     movieYear: 2019,
-    outlet: "Terra",
-    critic: "Luiz Zanin Oricchio",
-    editorialScore: 85,
+    outlet: "Veja SP",
+    critic: "Miguel Barbieri Jr.",
+    editorialScore: 45,
     editorialScoreMax: 100,
     originalScore: "Crítica qualitativa, sem nota numérica",
     weight: 1,
-    reviewUrl: "https://www.terra.com.br/diversao/entre-telas/critica-a-sombra-do-pai-une-real-e-terror-para-representar-o-mundo-atual,c575fbb05bb9895a2fc5ce55bf62bb7daquyyl2t.html"
+    reviewUrl: "https://vejasp.abril.com.br/atracao/a-sombra-do-pai/"
   },
-  {
-    movieTitle: "A Sombra do Pai",
-    movieYear: 2019,
-    outlet: "Papo de Cinema",
-    critic: "Marcelo Müller",
-    editorialScore: 85,
-    editorialScoreMax: 100,
-    originalScore: "Crítica qualitativa, sem nota numérica",
-    weight: 2,
-    reviewUrl: "https://www.papodecinema.com.br/filmes/a-sombra-do-pai/critica"
-  },
+  
     // ========================================
   // A SOMBRA DO PAI (2018) — INTERNACIONAIS
   // ========================================
+
 
   {
     movieTitle: "A Sombra do Pai",
     movieYear: 2019,
     outlet: "Variety",
     critic: "Dennis Harvey",
-    editorialScore: 80,
+    editorialScore: 75,
     editorialScoreMax: 100,
     originalScore: "Crítica qualitativa, sem nota numérica",
     weight: 2,
@@ -3097,12 +3092,12 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   {
     movieTitle: "A Sombra do Pai",
     movieYear: 2019,
-    outlet: "Horror Nonna",
-    critic: "Alexandra Heller-Nicholas",
-    editorialScore: 90,
-    editorialScoreMax: 100,
-    originalScore: "Crítica qualitativa, sem nota numérica",
+    outlet: "Nightmarish Conjurings",
+    critic: "Sarah Musnicky",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "6/10",
     weight: 1,
-    reviewUrl: "https://horrornonna.com/review-the-fathers-shadow/"
+    reviewUrl: "https://nightmarishconjurings.com/2020/06/23/film-review-the-fathers-shadow-2020/"
   },
 ];

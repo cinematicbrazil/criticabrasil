@@ -3000,7 +3000,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
     movieYear: 2019,
     outlet: "Cineweb",
     critic: "Neusa Barbosa",
-    editorialScore: 90,
+    editorialScore: 80,
     editorialScoreMax: 100,
     originalScore: "Crítica qualitativa, sem nota numérica",
     weight: 2,

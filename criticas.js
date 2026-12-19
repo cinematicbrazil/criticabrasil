@@ -3309,7 +3309,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www.thewrap.com/invisible-life-film-review-brazil-cannes/"
 },
-
 {
   movieTitle: "A Vida Invisível",
   movieYear: 2019,
@@ -3321,7 +3320,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.original-cin.ca/posts/2019/12/20/the-invisible-life-of-eurydice-gusmao-brazils-oscar-nom-is-a-feminist-lament-about-sisters-separated-by-patriarchy"
 },
-
 {
   movieTitle: "A Vida Invisível",
   movieYear: 2019,
@@ -3333,7 +3331,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.avclub.com/oscar-hopeful-invisible-life-is-a-slog-of-misfortune-u-1840473789"
 },
-
 {
   movieTitle: "A Vida Invisível",
   movieYear: 2019,
@@ -3344,5 +3341,188 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   originalScore: "50/100",
   weight: 1,
   reviewUrl: "https://www.slantmagazine.com/film/invisible-life-review-karim-ainouz/"
+},
+  
+  // ========================================
+// ALEMÃO 2 (2022)
+// ========================================
+
+{
+  movieTitle: "Alemão 2",
+  movieYear: 2022,
+  outlet: "Omelete",
+  critic: "Eduardo Pereira",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "Excelente (5/5)",
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/alemao-2-critica"
+},
+
+{
+  movieTitle: "Alemão 2",
+  movieYear: 2022,
+  outlet: "AdoroCinema",
+  critic: "Aline Pereira",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "3,5/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-248565/criticas-adorocinema/"
+},
+
+{
+  movieTitle: "Alemão 2",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Marcelo Müller",
+  score: 50,
+  scoreMax: 100,
+  originalScore: "5/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/alemao-2/critica/"
+},
+
+{
+  movieTitle: "Alemão 2",
+  movieYear: 2022,
+  outlet: "Meio Amargo",
+  critic: "Bruno Carmelo",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 1,
+  reviewUrl: "https://meioamargo.com/critica-alemao-2-2022/"
+},
+
+{
+  movieTitle: "Alemão 2",
+  movieYear: 2022,
+  outlet: "Leitura Fílmica",
+  critic: "Eduardo Kaneco",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 1,
+  reviewUrl: "https://leiturafilmica.com.br/alemao-2/"
+},
+
+{
+  movieTitle: "Alemão 2",
+  movieYear: 2022,
+  outlet: "Folha de S.Paulo",
+  critic: "Neusa Barbosa",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2022/03/filme-alemao-2-alfineta-bolsonaro-e-as-upps-sem-esquecer-cenas-de-acao.shtml"
+},
+
+{
+  movieTitle: "Alemão 2",
+  movieYear: 2022,
+  outlet: "Cineweb",
+  critic: "Alysson Oliveira",
+  editorialScore: 75,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.cineweb.com.br/Filmes/Detalhe/7817/Festivais"
+},
+
+{
+  movieTitle: "Alemão 2",
+  movieYear: 2022,
+  outlet: "Notícias da TV",
+  critic: "André Zuliani",
+  editorialScore: 80,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://noticiasdatv.uol.com.br/noticia/filmes-na-tv/alemao-2-filme-coloca-dedo-na-ferida-e-escancara-falhas-da-policia-do-rj-78241"
+},
+
+{
+  movieTitle: "Alemão 2",
+  movieYear: 2022,
+  outlet: "Cenas de Cinema",
+  critic: "Francisco Carbone",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica confirmada",
+  weight: 1,
+  reviewUrl: "https://cenasdecinema.com/alemao-2/"
+},
+
+{
+  movieTitle: "Alemão 2",
+  movieYear: 2022,
+  outlet: "Cinema com Crítica",
+  critic: "Marcio Sallem",
+  editorialScore: 80,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://cinemacomcritica.com.br/2022/04/alemao-2-filme-de-acao-tenso-na-comunidade-carioca/"
+},
+  {
+  movieTitle: "Alemão 2",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Robledo Milani",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/alemao-2/critica/"
+},
+
+{
+  movieTitle: "Alemão 2",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Francisco Carbone",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "7/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/alemao-2/critica/"
+},
+
+{
+  movieTitle: "Alemão 2",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Bruno Carmelo",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/alemao-2/critica/"
+},
+
+{
+  movieTitle: "Alemão 2",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Alysson Oliveira",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/alemao-2/critica/"
+},
+
+{
+  movieTitle: "Alemão 2",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Lucas Salgado",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/alemao-2/critica/"
 },
 ];

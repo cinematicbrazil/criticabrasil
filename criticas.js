@@ -2078,4 +2078,182 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.correio24horas.com.br/noticia/nid/muito-violento-e-com-historia-inusitada-bacurau-e-thriller-e-western/"
 },
+  // ========================================
+  // TURMA DA MÔNICA: LIÇÕES (2021)
+  // ========================================
+
+  {
+    movieTitle: "Turma da Mônica: Lições",
+    movieYear: 2021,
+    outlet: "Papo de Cinema",
+    critic: "Média dos críticos do veículo",
+    score: 69,
+    scoreMax: 100,
+    originalScore: "Média: 6,9/10",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/turma-da-monica-licoes/critica/"
+  },
+  {
+    movieTitle: "Turma da Mônica: Lições",
+    movieYear: 2021,
+    outlet: "Omelete",
+    critic: "Julia Sabbaga",
+    score: null,
+    scoreMax: null,
+    editorialScore: 90,
+    editorialScoreMax: 100,
+    weight: 2,
+    reviewUrl: "https://www.omelete.com.br/filmes/criticas/turma-da-monica-licoes"
+  },
+  {
+    movieTitle: "Turma da Mônica: Lições",
+    movieYear: 2021,
+    outlet: "Cineweb",
+    critic: "Alysson Oliveira",
+    score: null,
+    scoreMax: null,
+    editorialScore: 90,
+    editorialScoreMax: 100,
+    weight: 1,
+    reviewUrl: "https://cineweb.com.br/Filmes/Detalhe/7736/Entrevistas"
+  },
+  {
+    movieTitle: "Turma da Mônica: Lições",
+    movieYear: 2021,
+    outlet: "Canaltech",
+    critic: "Beatriz Vaccari",
+    score: null,
+    scoreMax: null,
+    editorialScore: 85,
+    editorialScoreMax: 100,
+    weight: 1,
+    reviewUrl: "https://canaltech.com.br/entretenimento/critica-turma-da-monica-licoes-204601/"
+  },
+  {
+    movieTitle: "Turma da Mônica: Lições",
+    movieYear: 2021,
+    outlet: "Folha de S.Paulo",
+    critic: "Bruno Molinero",
+    score: null,
+    scoreMax: null,
+    editorialScore: 75,
+    editorialScoreMax: 100,
+    weight: 2,
+    reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2021/12/turma-da-monica-licoes-aposta-no-arroz-com-feijao-bem-feito.shtml"
+  },
+  {
+    movieTitle: "Turma da Mônica: Lições",
+    movieYear: 2021,
+    outlet: "Cineset",
+    critic: "Lucas Aflitos",
+    score: null,
+    scoreMax: null,
+    editorialScore: 90,
+    editorialScoreMax: 100,
+    weight: 1,
+    reviewUrl: "https://cineset.com.br/critica-turma-da-monica-licoes-2021/"
+  },
+    // ========================================
+  // PACARRETE (2020)
+  // ========================================
+
+  {
+    movieTitle: "Pacarrete",
+    movieYear: 2020,
+    publication: "Cineplayers",
+    critic: "Francisco Carbone",
+    score: 95,
+    scoreMax: 100,
+    originalScore: "9,5/10",
+    weight: 1,
+    reviewUrl: "https://olhardigital.cineplayers.com/criticas/pacarrete"
+  },
+  {
+    movieTitle: "Pacarrete",
+    movieYear: 2020,
+    publication: "AdoroCinema",
+    critic: "Francisco Russo",
+    score: 90,
+    scoreMax: 100,
+    originalScore: "4,5/5",
+    weight: 2,
+    reviewUrl: "https://www.adorocinema.com/amp/filmes/filme-274987/criticas-adorocinema/"
+  },
+  {
+    movieTitle: "Pacarrete",
+    movieYear: 2020,
+    publication: "Papo de Cinema",
+    critic: "Média dos críticos do veículo",
+    score: 81,
+    scoreMax: 100,
+    originalScore: "Média: 8,1/10",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/pacarrete/"
+  },
+  {
+    movieTitle: "Pacarrete",
+    movieYear: 2020,
+    publication: "Leitura Fílmica",
+    critic: "Eduardo Kaneco",
+    score: 90,
+    scoreMax: 100,
+    originalScore: "4,5/5",
+    weight: 1,
+    reviewUrl: "https://leiturafilmica.com.br/pacarrete/"
+  },
+  {
+    movieTitle: "Pacarrete",
+    movieYear: 2020,
+    publication: "Cineweb",
+    critic: "Neusa Barbosa",
+    editorialScore: 95,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://cineweb.com.br/Filmes/Detalhe/7136/Cineastas"
+  },
+  {
+    movieTitle: "Pacarrete",
+    movieYear: 2020,
+    publication: "Correio Braziliense",
+    critic: "Ricardo Daehn",
+    editorialScore: 90,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://www.correiobraziliense.com.br/diversao-e-arte/2020/11/amp/4891477-confira-a-critica-de-pacarrete-tratado-sobre-a-desvalia-da-velhice.html"
+  },
+  {
+    movieTitle: "Pacarrete",
+    movieYear: 2020,
+    publication: "VEJA São Paulo",
+    critic: "Miguel Barbieri Jr.",
+    editorialScore: 90,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://vejasp.abril.com.br/atracao/pacarrete/"
+  },
+  {
+    movieTitle: "Pacarrete",
+    movieYear: 2020,
+    publication: "OQver",
+    critic: "Suzana Uchôa Itiberê",
+    editorialScore: 95,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://www.oqver.net/critica/pacarrete"
+  },
+  {
+    movieTitle: "Pacarrete",
+    movieYear: 2020,
+    publication: "The Hollywood Reporter",
+    critic: "Deborah Young",
+    editorialScore: 95,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://www.hollywoodreporter.com/review/pacarrete-review-1218750"
+  },
 ];

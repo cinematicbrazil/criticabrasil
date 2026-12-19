@@ -1,6 +1,9 @@
 
 const professionalReviews = [
-  // 1. ADOROCINEMA — NOTA PUBLICADA
+  // ========================================
+  // MINHA MELHOR AMIGA (2026)
+  // ========================================
+
   {
     movieTitle: "Minha Melhor Amiga",
     movieYear: 2026,
@@ -12,8 +15,6 @@ const professionalReviews = [
     weight: 2,
     reviewUrl: "https://www.adorocinema.com/filmes/filme-1000027736/criticas-adorocinema/"
   },
-
-  // 2. PIPOCA NA MADRUGADA — NOTA PUBLICADA
   {
     movieTitle: "Minha Melhor Amiga",
     movieYear: 2026,
@@ -25,8 +26,6 @@ const professionalReviews = [
     weight: 1,
     reviewUrl: "https://pipocanamadrugada.com.br/site/critica-minha-melhor-amiga/"
   },
-
-  // 3. AGENDA ARTE E CULTURA — NOTA PUBLICADA
   {
     movieTitle: "Minha Melhor Amiga",
     movieYear: 2026,
@@ -38,8 +37,6 @@ const professionalReviews = [
     weight: 1,
     reviewUrl: "https://www.agendartecultura.com.br/audiovisual-2/critica-melhor-amiga-filme-amizade-entrega-propoe-355/"
   },
-
-  // 4. VEJA SÃO PAULO — NOTA PUBLICADA
   {
     movieTitle: "Minha Melhor Amiga",
     movieYear: 2026,
@@ -51,8 +48,6 @@ const professionalReviews = [
     weight: 3,
     reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/filme-minha-melhor-amiga/"
   },
-
-  // 5. FOLHA DE S.PAULO — NOTA EDITORIAL
   {
     movieTitle: "Minha Melhor Amiga",
     movieYear: 2026,
@@ -65,8 +60,6 @@ const professionalReviews = [
     weight: 3,
     reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2026/09/minha-melhor-amiga-e-agradavel-e-tenta-ser-um-sex-and-the-city-brasileiro.shtml"
   },
-
-  // 6. QUADRO POR QUADRO — NOTA EDITORIAL
   {
     movieTitle: "Minha Melhor Amiga",
     movieYear: 2026,
@@ -79,8 +72,6 @@ const professionalReviews = [
     weight: 1,
     reviewUrl: "https://www.quadroporquadro.com.br/minha-melhor-amiga/"
   },
-
-  // 7. CINE MUNDO — NOTA EDITORIAL
   {
     movieTitle: "Minha Melhor Amiga",
     movieYear: 2026,
@@ -93,8 +84,6 @@ const professionalReviews = [
     weight: 1,
     reviewUrl: "https://www.cinemundo.com.br/criticaminha-melhor-amiga/"
   },
-
-  // 8. FOLHA VITÓRIA — NOTA EDITORIAL
   {
     movieTitle: "Minha Melhor Amiga",
     movieYear: 2026,
@@ -107,8 +96,6 @@ const professionalReviews = [
     weight: 2,
     reviewUrl: "https://www.folhavitoria.com.br/cultura/filmes/critica-minha-melhor-amiga-e-tao-ruim-que-so-rende-risadas-involuntarias/"
   },
-
-  // 9. CORREIO DA MANHÃ — NOTA EDITORIAL
   {
     movieTitle: "Minha Melhor Amiga",
     movieYear: 2026,
@@ -121,8 +108,6 @@ const professionalReviews = [
     weight: 2,
     reviewUrl: "https://www.correiodamanha.com.br/cultura/cinema/2026/09/315731-minha-melhor-amiga-a-vez-das-manas.html"
   },
-
-  // 10. CINE SET — NOTA EDITORIAL
   {
     movieTitle: "Minha Melhor Amiga",
     movieYear: 2026,
@@ -134,14 +119,11 @@ const professionalReviews = [
     editorialScoreMax: 100,
     weight: 1,
     reviewUrl: "https://cineset.com.br/critica-minha-melhor-amiga-2026/"
-  }, 
+  },
 
-  
   // ========================================
   // TÔ RYCA! 2 (2022)
   // ========================================
-
-  // NOTAS PUBLICADAS
 
   {
     movieTitle: "Tô Ryca! 2",
@@ -155,15 +137,15 @@ const professionalReviews = [
     reviewUrl: "https://www.uol.com.br/splash/filmes/critica/to-ryca-2-faz-rir-de-perrengues-e-prova-que-pobre-e-que-ajuda-pobre.htm"
   },
   {
-  movieTitle: "Tô Ryca! 2",
-  movieYear: 2022,
-  outlet: "Papo de Cinema",
-  critic: "Média dos críticos do veículo",
-  score: 66.67,
-  scoreMax: 100,
-  originalScore: "Média: 3,33/5",
-  weight: 2,
-  reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca-2/"
+    movieTitle: "Tô Ryca! 2",
+    movieYear: 2022,
+    outlet: "Papo de Cinema",
+    critic: "Média dos críticos do veículo",
+    score: 66.67,
+    scoreMax: 100,
+    originalScore: "Média: 3,33/5",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca-2/"
   },
   {
     movieTitle: "Tô Ryca! 2",
@@ -187,9 +169,6 @@ const professionalReviews = [
     weight: 1,
     reviewUrl: "https://pipocasclub.com.br/2022/02/03/critica-to-ryca-2-carisma-abundante-de-samantha-schmutz-salva-sequencia-da-mesmice/"
   },
-
-  // NOTAS EDITORIAIS CRÍTICABRASIL
-
   {
     movieTitle: "Tô Ryca! 2",
     movieYear: 2022,
@@ -250,12 +229,10 @@ const professionalReviews = [
     weight: 1,
     reviewUrl: "https://desconstruindooverbo.com.br/to-ryca-2-critica/"
   },
-  
+
   // ========================================
   // TÔ RYCA! (2016)
   // ========================================
-
-  // NOTAS PUBLICADAS
 
   {
     movieTitle: "Tô Ryca!",
@@ -269,30 +246,16 @@ const professionalReviews = [
     reviewUrl: "https://www.adorocinema.com/filmes/filme-234934/criticas-adorocinema/"
   },
   {
-  movieTitle: "Tô Ryca!",
-  movieYear: 2016,
-  outlet: "Papo de Cinema",
-  critic: "Média dos críticos do veículo",
-  score: 38,
-  scoreMax: 100,
-  originalScore: "Média: 3,8/10",
-  weight: 2,
-  reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca/"
-  },
-  {
     movieTitle: "Tô Ryca!",
     movieYear: 2016,
     outlet: "Papo de Cinema",
-    critic: "Diego Benevides",
-    score: 50,
+    critic: "Média dos críticos do veículo",
+    score: 38,
     scoreMax: 100,
-    originalScore: "5/10",
+    originalScore: "Média: 3,8/10",
     weight: 2,
     reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca/"
   },
-
-  // NOTAS EDITORIAIS CRÍTICABRASIL
-
   {
     movieTitle: "Tô Ryca!",
     movieYear: 2016,
@@ -341,12 +304,10 @@ const professionalReviews = [
     weight: 2,
     reviewUrl: "https://atarde.com.br/a-tarde-/cineinsite/dificil-achar-alguma-graca-na-comedia-nacional-to-ryca-810595"
   },
-  
+
   // ========================================
   // FEITO PIPA (2026)
   // ========================================
-
-  // NOTAS PUBLICADAS
 
   {
     movieTitle: "Feito Pipa",
@@ -358,22 +319,16 @@ const professionalReviews = [
     weight: 2,
     reviewUrl: "https://www.adorocinema.com/filmes/filme-1000015851/criticas-adorocinema/"
   },
-
-  // PAPO DE CINEMA
-
   {
-  movieTitle: "Feito Pipa",
-  movieYear: 2026,
-  outlet: "Papo de Cinema",
-  critic: "Média dos críticos do veículo",
-  score: 75,
-  scoreMax: 100,
-  weight: 2,
-  reviewUrl: "https://www.papodecinema.com.br/filmes/feito-pipa/"
-},
-
-  // LEITURA FÍLMICA
-
+    movieTitle: "Feito Pipa",
+    movieYear: 2026,
+    outlet: "Papo de Cinema",
+    critic: "Média dos críticos do veículo",
+    score: 75,
+    scoreMax: 100,
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/feito-pipa/"
+  },
   {
     movieTitle: "Feito Pipa",
     movieYear: 2026,
@@ -384,11 +339,6 @@ const professionalReviews = [
     weight: 1,
     reviewUrl: "https://leiturafilmica.com.br/feito-pipa/"
   },
-
-  // ========================================
-  // NOTAS EDITORIAIS CRÍTICABRASIL
-  // ========================================
-
   {
     movieTitle: "Feito Pipa",
     movieYear: 2026,
@@ -459,757 +409,721 @@ const professionalReviews = [
     weight: 1,
     reviewUrl: "https://oca.observatorio.uff.br/?p=12659"
   },
+
   // ========================================
-// VITÓRIA (2025)
-// ========================================
-
-// NOTAS PUBLICADAS
-
-{
-  movieTitle: "Vitória",
-  movieYear: 2025,
-  outlet: "Papo de Cinema",
-  critic: "Média dos críticos do veículo",
-  score: 53.5714285714,
-  scoreMax: 100,
-  originalScore: "Média: 5,3571/10",
-  weight: 2,
-  reviewUrl: "https://www.papodecinema.com.br/filmes/vitoria-2/"
-},
-{
-  movieTitle: "Vitória",
-  movieYear: 2025,
-  outlet: "AdoroCinema",
-  critic: "Diego Souza Carlos",
-  score: 70,
-  scoreMax: 100,
-  originalScore: "3,5/5",
-  weight: 2,
-  reviewUrl: "https://www.adorocinema.com/filmes/filme-304270/criticas-adorocinema/"
-},
-{
-  movieTitle: "Vitória",
-  movieYear: 2025,
-  outlet: "VEJA São Paulo",
-  critic: "Crítica da revista",
-  score: 60,
-  scoreMax: 100,
-  originalScore: "3/5",
-  weight: 3,
-  reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/vitoria-filme-fernanda-montenegro-critica/"
-},
-{
-  movieTitle: "Vitória",
-  movieYear: 2025,
-  outlet: "Correio Braziliense",
-  critic: "Ricardo Daehn",
-  score: 60,
-  scoreMax: 100,
-  originalScore: "3 estrelas",
-  weight: 2,
-  reviewUrl: "https://www.correiobraziliense.com.br/diversao-e-arte/2025/03/7082517-leia-critica-do-filme-sobre-uma-suburbana-contra-o-trafico-e-vitoria.html"
-},
-{
-  movieTitle: "Vitória",
-  movieYear: 2025,
-  outlet: "Filmes e Filmes",
-  critic: "Victor Russo",
-  score: 60,
-  scoreMax: 100,
-  originalScore: "3/5",
-  weight: 1,
-  reviewUrl: "https://filmesefilmes.com/Publicacao.aspx?id=576151"
-},
-{
-  movieTitle: "Vitória",
-  movieYear: 2025,
-  outlet: "Cinem(ação)",
-  critic: "Fabiana Lima",
-  score: 60,
-  scoreMax: 100,
-  originalScore: "3/5",
-  weight: 1,
-  reviewUrl: "https://cinemacao.com/2025/03/19/critica-vitoria/"
-},
-{
-  movieTitle: "Vitória",
-  movieYear: 2025,
-  outlet: "Tribernna",
-  critic: "Hector Sousa",
-  score: 60,
-  scoreMax: 100,
-  originalScore: "3/5",
-  weight: 1,
-  reviewUrl: "https://tribernna.com.br/2025/03/20/critica-vitoria-nos-emociona-com-uma-historia-real-de-justica/"
-},
-{
-  movieTitle: "Vitória",
-  movieYear: 2025,
-  outlet: "Leitura Fílmica",
-  critic: "Eduardo Kaneco",
-  score: 70,
-  scoreMax: 100,
-  originalScore: "3,5/5",
-  weight: 1,
-  reviewUrl: "https://leiturafilmica.com.br/vitoria/"
-},
-
-// NOTAS EDITORIAIS CRÍTICABRASIL
-
-{
-  movieTitle: "Vitória",
-  movieYear: 2025,
-  outlet: "Folha de S.Paulo",
-  critic: "Inácio Araujo",
-  editorialScore: 70,
-  weight: 3,
-  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2025/03/vitoria-mostra-salto-de-maturidade-de-andrucha-waddington-na-direcao.shtml"
-},
-{
-  movieTitle: "Vitória",
-  movieYear: 2025,
-  outlet: "Omelete",
-  critic: "Bruna Nobrega",
-  editorialScore: 80,
-  weight: 2,
-  reviewUrl: "https://www.omelete.com.br/filmes/criticas/vitoria-critica-fernanda-montenegro"
-},
-{
-  movieTitle: "Vitória",
-  movieYear: 2025,
-  outlet: "OCA/UFF",
-  critic: "Janaina Schequenne",
-  editorialScore: 65,
-  weight: 1,
-  reviewUrl: "https://oca.observatorio.uff.br/?p=8226"
-},
+  // VITÓRIA (2025)
   // ========================================
-// HOMEM COM H (2025)
-// ========================================
 
-// NOTAS PUBLICADAS
+  {
+    movieTitle: "Vitória",
+    movieYear: 2025,
+    outlet: "Papo de Cinema",
+    critic: "Média dos críticos do veículo",
+    score: 53.5714285714,
+    scoreMax: 100,
+    originalScore: "Média: 5,3571/10",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/vitoria-2/"
+  },
+  {
+    movieTitle: "Vitória",
+    movieYear: 2025,
+    outlet: "AdoroCinema",
+    critic: "Diego Souza Carlos",
+    score: 70,
+    scoreMax: 100,
+    originalScore: "3,5/5",
+    weight: 2,
+    reviewUrl: "https://www.adorocinema.com/filmes/filme-304270/criticas-adorocinema/"
+  },
+  {
+    movieTitle: "Vitória",
+    movieYear: 2025,
+    outlet: "VEJA São Paulo",
+    critic: "Crítica da revista",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "3/5",
+    weight: 3,
+    reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/vitoria-filme-fernanda-montenegro-critica/"
+  },
+  {
+    movieTitle: "Vitória",
+    movieYear: 2025,
+    outlet: "Correio Braziliense",
+    critic: "Ricardo Daehn",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "3 estrelas",
+    weight: 2,
+    reviewUrl: "https://www.correiobraziliense.com.br/diversao-e-arte/2025/03/7082517-leia-critica-do-filme-sobre-uma-suburbana-contra-o-trafico-e-vitoria.html"
+  },
+  {
+    movieTitle: "Vitória",
+    movieYear: 2025,
+    outlet: "Filmes e Filmes",
+    critic: "Victor Russo",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "3/5",
+    weight: 1,
+    reviewUrl: "https://filmesefilmes.com/Publicacao.aspx?id=576151"
+  },
+  {
+    movieTitle: "Vitória",
+    movieYear: 2025,
+    outlet: "Cinem(ação)",
+    critic: "Fabiana Lima",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "3/5",
+    weight: 1,
+    reviewUrl: "https://cinemacao.com/2025/03/19/critica-vitoria/"
+  },
+  {
+    movieTitle: "Vitória",
+    movieYear: 2025,
+    outlet: "Tribernna",
+    critic: "Hector Sousa",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "3/5",
+    weight: 1,
+    reviewUrl: "https://tribernna.com.br/2025/03/20/critica-vitoria-nos-emociona-com-uma-historia-real-de-justica/"
+  },
+  {
+    movieTitle: "Vitória",
+    movieYear: 2025,
+    outlet: "Leitura Fílmica",
+    critic: "Eduardo Kaneco",
+    score: 70,
+    scoreMax: 100,
+    originalScore: "3,5/5",
+    weight: 1,
+    reviewUrl: "https://leiturafilmica.com.br/vitoria/"
+  },
+  {
+    movieTitle: "Vitória",
+    movieYear: 2025,
+    outlet: "Folha de S.Paulo",
+    critic: "Inácio Araujo",
+    editorialScore: 70,
+    weight: 3,
+    reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2025/03/vitoria-mostra-salto-de-maturidade-de-andrucha-waddington-na-direcao.shtml"
+  },
+  {
+    movieTitle: "Vitória",
+    movieYear: 2025,
+    outlet: "Omelete",
+    critic: "Bruna Nobrega",
+    editorialScore: 80,
+    weight: 2,
+    reviewUrl: "https://www.omelete.com.br/filmes/criticas/vitoria-critica-fernanda-montenegro"
+  },
+  {
+    movieTitle: "Vitória",
+    movieYear: 2025,
+    outlet: "OCA/UFF",
+    critic: "Janaina Schequenne",
+    editorialScore: 65,
+    weight: 1,
+    reviewUrl: "https://oca.observatorio.uff.br/?p=8226"
+  },
 
-{
-  movieTitle: "Homem com H",
-  movieYear: 2025,
-  outlet: "Papo de Cinema",
-  critic: "Média dos críticos do veículo",
-  score: 75,
-  scoreMax: 100,
-  originalScore: "Média: 7,5/10",
-  weight: 2,
-  reviewUrl: "https://www.papodecinema.com.br/filmes/homem-com-h/"
-},
-{
-  movieTitle: "Homem com H",
-  movieYear: 2025,
-  outlet: "AdoroCinema",
-  critic: "Aline Pereira",
-  score: 80,
-  scoreMax: 100,
-  originalScore: "4/5",
-  weight: 2,
-  reviewUrl: "https://www.adorocinema.com/filmes/filme-271511/criticas-adorocinema/"
-},
-{
-  movieTitle: "Homem com H",
-  movieYear: 2025,
-  outlet: "Escutai",
-  critic: "Carolina Palermo",
-  score: 100,
-  scoreMax: 100,
-  originalScore: "100/100",
-  weight: 1,
-  reviewUrl: "https://escutai.com/entre-fardas-e-plumas-o-retrato-de-ney-matogrosso-por-esmir-filho-em-homem-com-h/"
-},
-{
-  movieTitle: "Homem com H",
-  movieYear: 2025,
-  outlet: "Omelete",
-  critic: "Caio Coletti",
-  score: 85,
-  scoreMax: 100,
-  originalScore: "Ótimo",
-  weight: 2,
-  reviewUrl: "https://www.omelete.com.br/filmes/criticas/homem-com-h-ney-matogrosso-jesuita-barbosa"
-},
-
-// NOTAS EDITORIAIS CRÍTICABRASIL
-
-{
-  movieTitle: "Homem com H",
-  movieYear: 2025,
-  outlet: "Folha de S.Paulo",
-  critic: "Bruno Ghetti",
-  editorialScore: 85,
-  weight: 3,
-  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2025/04/em-homem-com-h-jesuita-barbosa-mostra-a-amplitude-de-seu-talento.shtml"
-},
-{
-  movieTitle: "Homem com H",
-  movieYear: 2025,
-  outlet: "VEJA São Paulo",
-  critic: "Mattheus Goto",
-  editorialScore: 90,
-  weight: 3,
-  reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/homem-com-h-ney-matogrosso-critica/"
-},
-{
-  movieTitle: "Homem com H",
-  movieYear: 2025,
-  outlet: "Omelete",
-  critic: "Caio Coletti",
-  editorialScore: 85,
-  weight: 2,
-  reviewUrl: "https://www.omelete.com.br/filmes/criticas/homem-com-h-ney-matogrosso-jesuita-barbosa"
-},
-{
-  movieTitle: "Homem com H",
-  movieYear: 2025,
-  outlet: "Diario de Pernambuco",
-  critic: "André Guerra",
-  editorialScore: 80,
-  weight: 2,
-  reviewUrl: "https://www.diariodepernambuco.com.br/noticia/viver/2025/04/em-homem-com-h-jesuita-barbosa-incorpora-a-coragem-e-desobediencia.html"
-},
-{
-  movieTitle: "Homem com H",
-  movieYear: 2025,
-  outlet: "Plano Crítico",
-  critic: "Luiz Santiago",
-  editorialScore: 65,
-  weight: 1,
-  reviewUrl: "https://www.planocritico.com/critica-homem-com-h/"
-},
   // ========================================
-// O AUTO DA COMPADECIDA 2 (2024)
-// ========================================
-
-// NOTAS PUBLICADAS
-
-{
-  movieTitle: "O Auto da Compadecida 2",
-  movieYear: 2024,
-  outlet: "Papo de Cinema",
-  critic: "Média dos críticos do veículo",
-  score: 55.4545454545,
-  scoreMax: 100,
-  originalScore: "Média calculada: 5,54545/10",
-  weight: 2,
-  reviewUrl: "https://www.papodecinema.com.br/filmes/o-auto-da-compadecida-2/"
-},
-{
-  movieTitle: "O Auto da Compadecida 2",
-  movieYear: 2024,
-  outlet: "AdoroCinema",
-  critic: "Aline Pereira",
-  score: 70,
-  scoreMax: 100,
-  originalScore: "3,5/5",
-  weight: 2,
-  reviewUrl: "https://www.adorocinema.com/filmes/filme-314577/criticas-adorocinema/"
-},
-{
-  movieTitle: "O Auto da Compadecida 2",
-  movieYear: 2024,
-  outlet: "Omelete",
-  critic: "Marcelo Hessel",
-  score: 60,
-  scoreMax: 100,
-  originalScore: "3/5",
-  weight: 2,
-  reviewUrl: "https://www.omelete.com.br/filmes/criticas/o-auto-da-compadecida-2-critica"
-},
-{
-  movieTitle: "O Auto da Compadecida 2",
-  movieYear: 2024,
-  outlet: "CineCríticas",
-  critic: "Aldo",
-  score: 60,
-  scoreMax: 100,
-  originalScore: "3/5",
-  weight: 1,
-  reviewUrl: "https://cinecriticas.com.br/filme/o-auto-da-compadecida-2/"
-},
-{
-  movieTitle: "O Auto da Compadecida 2",
-  movieYear: 2024,
-  outlet: "Leitura Fílmica",
-  critic: "Eduardo Kaneco",
-  score: 70,
-  scoreMax: 100,
-  originalScore: "3,5/5",
-  weight: 1,
-  reviewUrl: "https://leiturafilmica.com.br/o-auto-da-compadecida-2/"
-},
-{
-  movieTitle: "O Auto da Compadecida 2",
-  movieYear: 2024,
-  outlet: "Oxente Pipoca",
-  critic: "Ávila Oliveira",
-  score: 60,
-  scoreMax: 100,
-  originalScore: "3/5",
-  weight: 1,
-  reviewUrl: "https://www.oxentepipoca.com.br/post/cr%C3%ADtica-o-auto-da-compadecida-2"
-},
-{
-  movieTitle: "O Auto da Compadecida 2",
-  movieYear: 2024,
-  outlet: "Enlatado",
-  critic: "Igor Pinheiro",
-  score: 60,
-  scoreMax: 100,
-  originalScore: "3/5",
-  weight: 1,
-  reviewUrl: "https://enlatado.com.br/2024/12/"
-},
-{
-  movieTitle: "O Auto da Compadecida 2",
-  movieYear: 2024,
-  outlet: "Filmes e Filmes",
-  critic: "Victor Russo",
-  score: 50,
-  scoreMax: 100,
-  originalScore: "2,5/5",
-  weight: 1,
-  reviewUrl: "https://filmesefilmes.com/Publicacao.aspx?id=556417"
-},
-{
-  movieTitle: "O Auto da Compadecida 2",
-  movieYear: 2024,
-  outlet: "Diário dos Filmes",
-  critic: "Gabriel Santana",
-  score: 60,
-  scoreMax: 100,
-  originalScore: "3/5",
-  weight: 1,
-  reviewUrl: "https://www.diariodosfilmes.com/critica/o-auto-da-compadecida-2-critica"
-},
-{
-  movieTitle: "O Auto da Compadecida 2",
-  movieYear: 2024,
-  outlet: "Vertentes do Cinema",
-  critic: "Vitor Velloso",
-  score: 60,
-  scoreMax: 100,
-  originalScore: "3/5",
-  weight: 1,
-  reviewUrl: "https://vertentesdocinema.com/o-auto-da-compadecida-2/"
-},
-{
-  movieTitle: "O Auto da Compadecida 2",
-  movieYear: 2024,
-  outlet: "Rapsódia Boêmia",
-  critic: "Lucas Ravazzano",
-  score: 50,
-  scoreMax: 100,
-  originalScore: "5/10",
-  weight: 1,
-  reviewUrl: "https://www.rapsodiaboemia.com/2024/12/critica-o-auto-da-compadecida-2.html"
-},
-
-// NOTAS EDITORIAIS CRÍTICABRASIL
-
-{
-  movieTitle: "O Auto da Compadecida 2",
-  movieYear: 2024,
-  outlet: "VEJA",
-  critic: "Kelly Miyashiro",
-  editorialScore: 70,
-  weight: 3,
-  reviewUrl: "https://veja.abril.com.br/coluna/em-cartaz/o-auto-da-compadecida-2-encara-o-desafio-de-se-criar-sequencias-e-falha/"
-},
-{
-  movieTitle: "O Auto da Compadecida 2",
-  movieYear: 2024,
-  outlet: "Diário de Cuiabá (Folhapress)",
-  critic: "Inácio Araujo",
-  editorialScore: 45,
-  weight: 2,
-  reviewUrl: "https://www.diariodecuiaba.com.br/ilustrado/o-auto-da-compadecida-2-nao-funciona-tao-bem-quanto-a-versao-original/698368"
-},
-{
-  movieTitle: "O Auto da Compadecida 2",
-  movieYear: 2024,
-  outlet: "Jornal do Commercio",
-  critic: "Emannuel Bento",
-  editorialScore: 45,
-  weight: 2,
-  reviewUrl: "https://jc.uol.com.br/cultura/2024/12/19/o-auto-da-compadecida-2-traz-temas-interessantes-mas-nao-arranca-risadas.html"
-},
-{
-  movieTitle: "O Auto da Compadecida 2",
-  movieYear: 2024,
-  outlet: "Revista Algomais",
-  critic: "Wanderley Andrade",
-  editorialScore: 75,
-  weight: 1,
-  reviewUrl: "https://algomais.com/o-auto-da-compadecida-2-critica/"
-},
+  // HOMEM COM H (2025)
   // ========================================
-// OS FAROFEIROS 3 (2026)
-// ========================================
 
-// NOTAS PUBLICADAS
+  {
+    movieTitle: "Homem com H",
+    movieYear: 2025,
+    outlet: "Papo de Cinema",
+    critic: "Média dos críticos do veículo",
+    score: 75,
+    scoreMax: 100,
+    originalScore: "Média: 7,5/10",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/homem-com-h/"
+  },
+  {
+    movieTitle: "Homem com H",
+    movieYear: 2025,
+    outlet: "AdoroCinema",
+    critic: "Aline Pereira",
+    score: 80,
+    scoreMax: 100,
+    originalScore: "4/5",
+    weight: 2,
+    reviewUrl: "https://www.adorocinema.com/filmes/filme-271511/criticas-adorocinema/"
+  },
+  {
+    movieTitle: "Homem com H",
+    movieYear: 2025,
+    outlet: "Escutai",
+    critic: "Carolina Palermo",
+    score: 100,
+    scoreMax: 100,
+    originalScore: "100/100",
+    weight: 1,
+    reviewUrl: "https://escutai.com/entre-fardas-e-plumas-o-retrato-de-ney-matogrosso-por-esmir-filho-em-homem-com-h/"
+  },
+  {
+    movieTitle: "Homem com H",
+    movieYear: 2025,
+    outlet: "Omelete",
+    critic: "Caio Coletti",
+    score: 85,
+    scoreMax: 100,
+    originalScore: "Ótimo",
+    weight: 2,
+    reviewUrl: "https://www.omelete.com.br/filmes/criticas/homem-com-h-ney-matogrosso-jesuita-barbosa"
+  },
+  {
+    movieTitle: "Homem com H",
+    movieYear: 2025,
+    outlet: "Folha de S.Paulo",
+    critic: "Bruno Ghetti",
+    editorialScore: 85,
+    weight: 3,
+    reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2025/04/em-homem-com-h-jesuita-barbosa-mostra-a-amplitude-de-seu-talento.shtml"
+  },
+  {
+    movieTitle: "Homem com H",
+    movieYear: 2025,
+    outlet: "VEJA São Paulo",
+    critic: "Mattheus Goto",
+    editorialScore: 90,
+    weight: 3,
+    reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/homem-com-h-ney-matogrosso-critica/"
+  },
+  {
+    movieTitle: "Homem com H",
+    movieYear: 2025,
+    outlet: "Diario de Pernambuco",
+    critic: "André Guerra",
+    editorialScore: 80,
+    weight: 2,
+    reviewUrl: "https://www.diariodepernambuco.com.br/noticia/viver/2025/04/em-homem-com-h-jesuita-barbosa-incorpora-a-coragem-e-desobediencia.html"
+  },
+  {
+    movieTitle: "Homem com H",
+    movieYear: 2025,
+    outlet: "Plano Crítico",
+    critic: "Luiz Santiago",
+    editorialScore: 65,
+    weight: 1,
+    reviewUrl: "https://www.planocritico.com/critica-homem-com-h/"
+  },
 
-{
-  movieTitle: "Os Farofeiros 3",
-  movieYear: 2026,
-  outlet: "JWave",
-  critic: "Giuliano Peccilli",
-  score: 80,
-  scoreMax: 100,
-  originalScore: "4/5",
-  weight: 1,
-  reviewUrl: "https://www.jwave.com.br/2026/11/critica-os-farofeiros-3/"
-},
-{
-  movieTitle: "Os Farofeiros 3",
-  movieYear: 2026,
-  outlet: "Oxente Pipoca",
-  critic: "Giulia Meneses",
-  score: 40,
-  scoreMax: 100,
-  originalScore: "2/5",
-  weight: 1,
-  reviewUrl: "https://www.oxentepipoca.com.br/post/cr%C3%ADtica-os-farofeiros-3"
-},
-{
-  movieTitle: "Os Farofeiros 3",
-  movieYear: 2026,
-  outlet: "Pimenta Nerd",
-  critic: "Marcio Souza",
-  score: 40,
-  scoreMax: 100,
-  originalScore: "4/10",
-  weight: 1,
-  reviewUrl: "https://pimentanerd.com.br/os-farofeiros-3-2026/"
-},
-{
-  movieTitle: "Os Farofeiros 3",
-  movieYear: 2026,
-  outlet: "Nerdlicious",
-  critic: "Redação",
-  score: 60,
-  scoreMax: 100,
-  originalScore: "6/10",
-  weight: 1,
-  reviewUrl: "https://nerdlicious.com.br/2026/12/analise-do-filme-os-farofeiros-3-em-cartaz-nos-cinemas-brasileiros/"
-},
-{
-  movieTitle: "Os Farofeiros 3",
-  movieYear: 2026,
-  outlet: "Cinesia Geek",
-  critic: "Redação",
-  score: 60,
-  scoreMax: 100,
-  originalScore: "3/5",
-  weight: 1,
-  reviewUrl: "https://cinesiageek.com.br/os-farofeiros-3-leva-o-caos-brasileiro-ao-caribe-e-prova-que-a-formula-da-franquia-ainda-rende-boas-risadas/"
-},
-{
-  movieTitle: "Os Farofeiros 3",
-  movieYear: 2026,
-  outlet: "Não Parece Mas É Sério",
-  critic: "Bruno Simioni Cunha",
-  score: 80,
-  scoreMax: 100,
-  originalScore: "4/5",
-  weight: 1,
-  reviewUrl: "https://naoparecemaseserio.com/2026/10/29/os-farofeiros-3-critica/"
-},
-{
-  movieTitle: "Os Farofeiros 3",
-  movieYear: 2026,
-  outlet: "ON Pop Life",
-  critic: "Redação",
-  score: 80,
-  scoreMax: 100,
-  originalScore: "4/5",
-  weight: 1,
-  reviewUrl: "https://onpoplife.com.br/critica-os-farofeiros-3-retorna-com-novas-confusoes-e-garante-boas-risadas/"
-},
-
-// NOTAS EDITORIAIS CRÍTICABRASIL
-
-{
-  movieTitle: "Os Farofeiros 3",
-  movieYear: 2026,
-  outlet: "Omelete",
-  critic: "Isaque Henrique",
-  editorialScore: 85,
-  weight: 2,
-  reviewUrl: "https://www.omelete.com.br/filmes/criticas/os-farofeiros-3-critica"
-},
-{
-  movieTitle: "Os Farofeiros 3",
-  movieYear: 2026,
-  outlet: "Cineweb",
-  critic: "Alysson Oliveira",
-  editorialScore: 35,
-  weight: 2,
-  reviewUrl: "https://www.cineweb.com.br/Filmes/Ler/9529"
-},
-{
-  movieTitle: "Os Farofeiros 3",
-  movieYear: 2026,
-  outlet: "OCA/UFF",
-  critic: "Ana Carolina Conceição",
-  editorialScore: 70,
-  weight: 1,
-  reviewUrl: "https://oca.observatorio.uff.br/?p=12633"
-},
-{
-  movieTitle: "Os Farofeiros 3",
-  movieYear: 2026,
-  outlet: "Terra",
-  critic: "Redação",
-  editorialScore: 35,
-  weight: 2,
-  reviewUrl: "https://www.terra.com.br/diversao/entre-telas/critica-os-farofeiros-3-nao-reinventa-formula-e-perde-humor,dc9a4293a033949191f0404d7ffab626vblb3f0r.html"
-},
   // ========================================
-// OS FAROFEIROS 2 (2024)
-// ========================================
-
-// NOTAS PUBLICADAS
-
-{
-  movieTitle: "Os Farofeiros 2",
-  movieYear: 2024,
-  outlet: "Papo de Cinema",
-  critic: "Média dos críticos do veículo",
-  score: 84,
-  scoreMax: 100,
-  originalScore: "Média aritmética: 4,2/5",
-  weight: 2,
-  reviewUrl: "https://www.papodecinema.com.br/filmes/os-farofeiros-2/critica"
-},
-{
-  movieTitle: "Os Farofeiros 2",
-  movieYear: 2024,
-  outlet: "Jornal do Brasil",
-  critic: "Tom Leão",
-  score: 80,
-  scoreMax: 100,
-  originalScore: "4/5 estrelas",
-  weight: 2,
-  reviewUrl: "https://www.jb.com.br/cadernob/cinema/2024/03/amp/1049287-critica-os-farofeiros-2-enfim-uma-comedia-nacional-que-realmente-faz-rir-e-diverte-toda-a-familia.html"
-},
-{
-  movieTitle: "Os Farofeiros 2",
-  movieYear: 2024,
-  outlet: "Por Dentro da Tela",
-  critic: "Albert Hipolito",
-  score: 40,
-  scoreMax: 100,
-  originalScore: "2/5",
-  weight: 1,
-  reviewUrl: "https://pordentrodatela.com.br/critica-os-farofeiros-2-expande-mas-pode-nao-agradar/"
-},
-{
-  movieTitle: "Os Farofeiros 2",
-  movieYear: 2024,
-  outlet: "Club do Filme",
-  critic: "Claudio Gonçalves",
-  score: 60,
-  scoreMax: 100,
-  originalScore: "6,0/10",
-  weight: 1,
-  reviewUrl: "https://clubdofilme.com.br/critica-os-farofeiros-2/"
-},
+  // O AUTO DA COMPADECIDA 2 (2024)
   // ========================================
-// OS DEZ MANDAMENTOS - O FILME (2016)
-// ========================================
 
-// NOTA PUBLICADA
+  {
+    movieTitle: "O Auto da Compadecida 2",
+    movieYear: 2024,
+    outlet: "Papo de Cinema",
+    critic: "Média dos críticos do veículo",
+    score: 55.4545454545,
+    scoreMax: 100,
+    originalScore: "Média calculada: 5,54545/10",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/o-auto-da-compadecida-2/"
+  },
+  {
+    movieTitle: "O Auto da Compadecida 2",
+    movieYear: 2024,
+    outlet: "AdoroCinema",
+    critic: "Aline Pereira",
+    score: 70,
+    scoreMax: 100,
+    originalScore: "3,5/5",
+    weight: 2,
+    reviewUrl: "https://www.adorocinema.com/filmes/filme-314577/criticas-adorocinema/"
+  },
+  {
+    movieTitle: "O Auto da Compadecida 2",
+    movieYear: 2024,
+    outlet: "Omelete",
+    critic: "Marcelo Hessel",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "3/5",
+    weight: 2,
+    reviewUrl: "https://www.omelete.com.br/filmes/criticas/o-auto-da-compadecida-2-critica"
+  },
+  {
+    movieTitle: "O Auto da Compadecida 2",
+    movieYear: 2024,
+    outlet: "CineCríticas",
+    critic: "Aldo",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "3/5",
+    weight: 1,
+    reviewUrl: "https://cinecriticas.com.br/filme/o-auto-da-compadecida-2/"
+  },
+  {
+    movieTitle: "O Auto da Compadecida 2",
+    movieYear: 2024,
+    outlet: "Leitura Fílmica",
+    critic: "Eduardo Kaneco",
+    score: 70,
+    scoreMax: 100,
+    originalScore: "3,5/5",
+    weight: 1,
+    reviewUrl: "https://leiturafilmica.com.br/o-auto-da-compadecida-2/"
+  },
+  {
+    movieTitle: "O Auto da Compadecida 2",
+    movieYear: 2024,
+    outlet: "Oxente Pipoca",
+    critic: "Ávila Oliveira",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "3/5",
+    weight: 1,
+    reviewUrl: "https://www.oxentepipoca.com.br/post/cr%C3%ADtica-o-auto-da-compadecida-2"
+  },
+  {
+    movieTitle: "O Auto da Compadecida 2",
+    movieYear: 2024,
+    outlet: "Enlatado",
+    critic: "Igor Pinheiro",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "3/5",
+    weight: 1,
+    reviewUrl: "https://enlatado.com.br/2024/12/"
+  },
+  {
+    movieTitle: "O Auto da Compadecida 2",
+    movieYear: 2024,
+    outlet: "Filmes e Filmes",
+    critic: "Victor Russo",
+    score: 50,
+    scoreMax: 100,
+    originalScore: "2,5/5",
+    weight: 1,
+    reviewUrl: "https://filmesefilmes.com/Publicacao.aspx?id=556417"
+  },
+  {
+    movieTitle: "O Auto da Compadecida 2",
+    movieYear: 2024,
+    outlet: "Diário dos Filmes",
+    critic: "Gabriel Santana",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "3/5",
+    weight: 1,
+    reviewUrl: "https://www.diariodosfilmes.com/critica/o-auto-da-compadecida-2-critica"
+  },
+  {
+    movieTitle: "O Auto da Compadecida 2",
+    movieYear: 2024,
+    outlet: "Vertentes do Cinema",
+    critic: "Vitor Velloso",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "3/5",
+    weight: 1,
+    reviewUrl: "https://vertentesdocinema.com/o-auto-da-compadecida-2/"
+  },
+  {
+    movieTitle: "O Auto da Compadecida 2",
+    movieYear: 2024,
+    outlet: "Rapsódia Boêmia",
+    critic: "Lucas Ravazzano",
+    score: 50,
+    scoreMax: 100,
+    originalScore: "5/10",
+    weight: 1,
+    reviewUrl: "https://www.rapsodiaboemia.com/2024/12/critica-o-auto-da-compadecida-2.html"
+  },
+  {
+    movieTitle: "O Auto da Compadecida 2",
+    movieYear: 2024,
+    outlet: "VEJA",
+    critic: "Kelly Miyashiro",
+    editorialScore: 70,
+    weight: 3,
+    reviewUrl: "https://veja.abril.com.br/coluna/em-cartaz/o-auto-da-compadecida-2-encara-o-desafio-de-se-criar-sequencias-e-falha/"
+  },
+  {
+    movieTitle: "O Auto da Compadecida 2",
+    movieYear: 2024,
+    outlet: "Diário de Cuiabá (Folhapress)",
+    critic: "Inácio Araujo",
+    editorialScore: 45,
+    weight: 2,
+    reviewUrl: "https://www.diariodecuiaba.com.br/ilustrado/o-auto-da-compadecida-2-nao-funciona-tao-bem-quanto-a-versao-original/698368"
+  },
+  {
+    movieTitle: "O Auto da Compadecida 2",
+    movieYear: 2024,
+    outlet: "Jornal do Commercio",
+    critic: "Emannuel Bento",
+    editorialScore: 45,
+    weight: 2,
+    reviewUrl: "https://jc.uol.com.br/cultura/2024/12/19/o-auto-da-compadecida-2-traz-temas-interessantes-mas-nao-arranca-risadas.html"
+  },
+  {
+    movieTitle: "O Auto da Compadecida 2",
+    movieYear: 2024,
+    outlet: "Revista Algomais",
+    critic: "Wanderley Andrade",
+    editorialScore: 75,
+    weight: 1,
+    reviewUrl: "https://algomais.com/o-auto-da-compadecida-2-critica/"
+  },
 
-{
-  movieTitle: "Os Dez Mandamentos - O Filme",
-  movieYear: 2016,
-  outlet: "AdoroCinema",
-  critic: "Renato Hermsdorff",
-  score: 30,
-  scoreMax: 100,
-  originalScore: "1,5/5",
-  weight: 2,
-  reviewUrl: "https://www.adorocinema.com/filmes/filme-243091/criticas-adorocinema/"
-},
-
-// NOTAS EDITORIAIS CRÍTICABRASIL
-
-{
-  movieTitle: "Os Dez Mandamentos - O Filme",
-  movieYear: 2016,
-  outlet: "Papo de Cinema",
-  critic: "Robledo Milani",
-  editorialScore: 25,
-  weight: 2,
-  reviewUrl: "https://www.papodecinema.com.br/filmes/os-dez-mandamentos"
-},
-{
-  movieTitle: "Os Dez Mandamentos - O Filme",
-  movieYear: 2016,
-  outlet: "Diário de Pernambuco",
-  critic: "Redação",
-  editorialScore: 65,
-  weight: 2,
-  reviewUrl: "https://www.diariodepernambuco.com.br/noticia/viver/2016/01/os-dez-mandamentos-e-mal-acabado-mas-consegue-contar-uma-historia.html"
-},
-{
-  movieTitle: "Os Dez Mandamentos - O Filme",
-  movieYear: 2016,
-  outlet: "Correio Popular",
-  critic: "João Nunes",
-  editorialScore: 55,
-  weight: 2,
-  reviewUrl: "https://correio.rac.com.br/entretenimento/os-dez-mandamentos-da-novela-para-o-cinema-1.784684"
-},
-{
-  movieTitle: "Os Dez Mandamentos - O Filme",
-  movieYear: 2016,
-  outlet: "Cinevitor",
-  critic: "Cinevitor",
-  editorialScore: 60,
-  weight: 1,
-  reviewUrl: "https://www.cinevitor.com.br/os-dez-mandamentos-o-filme/"
-},
-{
-  movieTitle: "Os Dez Mandamentos - O Filme",
-  movieYear: 2016,
-  outlet: "Folha de S.Paulo",
-  critic: "Inácio Araujo",
-  editorialScore: 30,
-  weight: 3,
-  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2016/01/1735069-titulo-do-filme-deveria-ser-os-dez-mandamentos---o-pesadelo.shtml"
-},
   // ========================================
-// MANAS (2024)
-// ========================================
+  // OS FAROFEIROS 3 (2026)
+  // ========================================
 
-// ========================================
-// NOTAS PUBLICADAS — BRASIL
-// ========================================
+  {
+    movieTitle: "Os Farofeiros 3",
+    movieYear: 2026,
+    outlet: "JWave",
+    critic: "Giuliano Peccilli",
+    score: 80,
+    scoreMax: 100,
+    originalScore: "4/5",
+    weight: 1,
+    reviewUrl: "https://www.jwave.com.br/2026/11/critica-os-farofeiros-3/"
+  },
+  {
+    movieTitle: "Os Farofeiros 3",
+    movieYear: 2026,
+    outlet: "Oxente Pipoca",
+    critic: "Giulia Meneses",
+    score: 40,
+    scoreMax: 100,
+    originalScore: "2/5",
+    weight: 1,
+    reviewUrl: "https://www.oxentepipoca.com.br/post/cr%C3%ADtica-os-farofeiros-3"
+  },
+  {
+    movieTitle: "Os Farofeiros 3",
+    movieYear: 2026,
+    outlet: "Pimenta Nerd",
+    critic: "Marcio Souza",
+    score: 40,
+    scoreMax: 100,
+    originalScore: "4/10",
+    weight: 1,
+    reviewUrl: "https://pimentanerd.com.br/os-farofeiros-3-2026/"
+  },
+  {
+    movieTitle: "Os Farofeiros 3",
+    movieYear: 2026,
+    outlet: "Nerdlicious",
+    critic: "Redação",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "6/10",
+    weight: 1,
+    reviewUrl: "https://nerdlicious.com.br/2026/12/analise-do-filme-os-farofeiros-3-em-cartaz-nos-cinemas-brasileiros/"
+  },
+  {
+    movieTitle: "Os Farofeiros 3",
+    movieYear: 2026,
+    outlet: "Cinesia Geek",
+    critic: "Redação",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "3/5",
+    weight: 1,
+    reviewUrl: "https://cinesiageek.com.br/os-farofeiros-3-leva-o-caos-brasileiro-ao-caribe-e-prova-que-a-formula-da-franquia-ainda-rende-boas-risadas/"
+  },
+  {
+    movieTitle: "Os Farofeiros 3",
+    movieYear: 2026,
+    outlet: "Não Parece Mas É Sério",
+    critic: "Bruno Simioni Cunha",
+    score: 80,
+    scoreMax: 100,
+    originalScore: "4/5",
+    weight: 1,
+    reviewUrl: "https://naoparecemaseserio.com/2026/10/29/os-farofeiros-3-critica/"
+  },
+  {
+    movieTitle: "Os Farofeiros 3",
+    movieYear: 2026,
+    outlet: "ON Pop Life",
+    critic: "Redação",
+    score: 80,
+    scoreMax: 100,
+    originalScore: "4/5",
+    weight: 1,
+    reviewUrl: "https://onpoplife.com.br/critica-os-farofeiros-3-retorna-com-novas-confusoes-e-garante-boas-risadas/"
+  },
+  {
+    movieTitle: "Os Farofeiros 3",
+    movieYear: 2026,
+    outlet: "Omelete",
+    critic: "Isaque Henrique",
+    editorialScore: 85,
+    weight: 2,
+    reviewUrl: "https://www.omelete.com.br/filmes/criticas/os-farofeiros-3-critica"
+  },
+  {
+    movieTitle: "Os Farofeiros 3",
+    movieYear: 2026,
+    outlet: "Cineweb",
+    critic: "Alysson Oliveira",
+    editorialScore: 35,
+    weight: 2,
+    reviewUrl: "https://www.cineweb.com.br/Filmes/Ler/9529"
+  },
+  {
+    movieTitle: "Os Farofeiros 3",
+    movieYear: 2026,
+    outlet: "OCA/UFF",
+    critic: "Ana Carolina Conceição",
+    editorialScore: 70,
+    weight: 1,
+    reviewUrl: "https://oca.observatorio.uff.br/?p=12633"
+  },
+  {
+    movieTitle: "Os Farofeiros 3",
+    movieYear: 2026,
+    outlet: "Terra",
+    critic: "Redação",
+    editorialScore: 35,
+    weight: 2,
+    reviewUrl: "https://www.terra.com.br/diversao/entre-telas/critica-os-farofeiros-3-nao-reinventa-formula-e-perde-humor,dc9a4293a033949191f0404d7ffab626vblb3f0r.html"
+  },
 
-{
-  movieTitle: "Manas",
-  movieYear: 2024,
-  outlet: "Papo de Cinema",
-  critic: "Média dos críticos do veículo",
-  score: 76.6666666667,
-  scoreMax: 100,
-  originalScore: "Média aritmética: 7,67/10 (15 críticos)",
-  weight: 2,
-  reviewUrl: "https://www.papodecinema.com.br/filmes/manas/"
-},
-{
-  movieTitle: "Manas",
-  movieYear: 2024,
-  outlet: "Omelete",
-  critic: "Marcelo Forlani",
-  score: 80,
-  scoreMax: 100,
-  originalScore: "4/5",
-  weight: 2,
-  reviewUrl: "https://www.omelete.com.br/filmes/criticas/manas-marianna-brennand-critica"
-},
+  // ========================================
+  // OS FAROFEIROS 2 (2024)
+  // ========================================
 
-// ========================================
-// NOTAS EDITORIAIS — BRASIL
-// ========================================
+  {
+    movieTitle: "Os Farofeiros 2",
+    movieYear: 2024,
+    outlet: "Papo de Cinema",
+    critic: "Média dos críticos do veículo",
+    score: 84,
+    scoreMax: 100,
+    originalScore: "Média aritmética: 4,2/5",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/os-farofeiros-2/critica"
+  },
+  {
+    movieTitle: "Os Farofeiros 2",
+    movieYear: 2024,
+    outlet: "Jornal do Brasil",
+    critic: "Tom Leão",
+    score: 80,
+    scoreMax: 100,
+    originalScore: "4/5 estrelas",
+    weight: 2,
+    reviewUrl: "https://www.jb.com.br/cadernob/cinema/2024/03/amp/1049287-critica-os-farofeiros-2-enfim-uma-comedia-nacional-que-realmente-faz-rir-e-diverte-toda-a-familia.html"
+  },
+  {
+    movieTitle: "Os Farofeiros 2",
+    movieYear: 2024,
+    outlet: "Por Dentro da Tela",
+    critic: "Albert Hipolito",
+    score: 40,
+    scoreMax: 100,
+    originalScore: "2/5",
+    weight: 1,
+    reviewUrl: "https://pordentrodatela.com.br/critica-os-farofeiros-2-expande-mas-pode-nao-agradar/"
+  },
+  {
+    movieTitle: "Os Farofeiros 2",
+    movieYear: 2024,
+    outlet: "Club do Filme",
+    critic: "Claudio Gonçalves",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "6,0/10",
+    weight: 1,
+    reviewUrl: "https://clubdofilme.com.br/critica-os-farofeiros-2/"
+  },
 
-{
-  movieTitle: "Manas",
-  movieYear: 2024,
-  outlet: "Folha de S.Paulo",
-  critic: "Lúcia Monteiro",
-  editorialScore: 90,
-  weight: 3,
-  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2025/05/manas-e-exuberante-e-triste-interpretado-por-um-elenco-muito-forte.shtml"
-},
-{
-  movieTitle: "Manas",
-  movieYear: 2024,
-  outlet: "Cineweb",
-  critic: "Neusa Barbosa",
-  editorialScore: 90,
-  weight: 2,
-  reviewUrl: "https://www.cineweb.com.br/Filmes/Ler/8935"
-},
-{
-  movieTitle: "Manas",
-  movieYear: 2024,
-  outlet: "CineFialho",
-  critic: "Marco Fialho",
-  editorialScore: 90,
-  weight: 1,
-  reviewUrl: "https://cinefialho.blogspot.com/2025/05/manas-2024-dir-marianna-brennand.html"
-},
+  // ========================================
+  // OS DEZ MANDAMENTOS - O FILME (2016)
+  // ========================================
 
-// ========================================
-// NOTAS PUBLICADAS — INTERNACIONAL
-// ========================================
+  {
+    movieTitle: "Os Dez Mandamentos - O Filme",
+    movieYear: 2016,
+    outlet: "AdoroCinema",
+    critic: "Renato Hermsdorff",
+    score: 30,
+    scoreMax: 100,
+    originalScore: "1,5/5",
+    weight: 2,
+    reviewUrl: "https://www.adorocinema.com/filmes/filme-243091/criticas-adorocinema/"
+  },
+  {
+    movieTitle: "Os Dez Mandamentos - O Filme",
+    movieYear: 2016,
+    outlet: "Papo de Cinema",
+    critic: "Robledo Milani",
+    editorialScore: 25,
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/os-dez-mandamentos"
+  },
+  {
+    movieTitle: "Os Dez Mandamentos - O Filme",
+    movieYear: 2016,
+    outlet: "Diário de Pernambuco",
+    critic: "Redação",
+    editorialScore: 65,
+    weight: 2,
+    reviewUrl: "https://www.diariodepernambuco.com.br/noticia/viver/2016/01/os-dez-mandamentos-e-mal-acabado-mas-consegue-contar-uma-historia.html"
+  },
+  {
+    movieTitle: "Os Dez Mandamentos - O Filme",
+    movieYear: 2016,
+    outlet: "Correio Popular",
+    critic: "João Nunes",
+    editorialScore: 55,
+    weight: 2,
+    reviewUrl: "https://correio.rac.com.br/entretenimento/os-dez-mandamentos-da-novela-para-o-cinema-1.784684"
+  },
+  {
+    movieTitle: "Os Dez Mandamentos - O Filme",
+    movieYear: 2016,
+    outlet: "Cinevitor",
+    critic: "Cinevitor",
+    editorialScore: 60,
+    weight: 1,
+    reviewUrl: "https://www.cinevitor.com.br/os-dez-mandamentos-o-filme/"
+  },
+  {
+    movieTitle: "Os Dez Mandamentos - O Filme",
+    movieYear: 2016,
+    outlet: "Folha de S.Paulo",
+    critic: "Inácio Araujo",
+    editorialScore: 30,
+    weight: 3,
+    reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2016/01/1735069-titulo-do-filme-deveria-ser-os-dez-mandamentos---o-pesadelo.shtml"
+  },
 
-{
-  movieTitle: "Manas",
-  movieYear: 2024,
-  outlet: "Slant Magazine",
-  critic: "William Repass",
-  score: 50,
-  scoreMax: 100,
-  originalScore: "2/4",
-  weight: 2,
-  reviewUrl: "https://www.slantmagazine.com/film/manas-review-marianna-brennand/"
-},
+  // ========================================
+  // MANAS (2024)
+  // TMDB ID: 1256408
+  // ========================================
 
-// ========================================
-// NOTAS EDITORIAIS — INTERNACIONAL
-// ========================================
-
-{
-  movieTitle: "Manas",
-  movieYear: 2024,
-  outlet: "The New York Times",
-  critic: "Natalia Winkelman",
-  editorialScore: 75,
-  weight: 3,
-  reviewUrl: "https://www.nytimes.com/2026/05/21/movies/manas-review.html"
-},
-{
-  movieTitle: "Manas",
-  movieYear: 2024,
-  outlet: "The New Indian Express",
-  critic: "Namrata Joshi",
-  editorialScore: 90,
-  weight: 2,
-  reviewUrl: "https://www.newindianexpress.com/amp/story/entertainment/entertainment-news/2026/May/14/internationalfeatures2026may12cinema-without-borders-children-of-a-lesser-godmanas"
-},
-{
-  movieTitle: "Manas",
-  movieYear: 2024,
-  outlet: "Rolling Stone en Español",
-  critic: "André Didyme-Dôme",
-  editorialScore: 90,
-  weight: 2,
-  reviewUrl: "https://es.rollingstone.com/critica-manas/"
-},
-{
-  movieTitle: "Manas",
-  movieYear: 2024,
-  outlet: "In Review Online",
-  critic: "Christian Craig",
-  editorialScore: 80,
-  weight: 1,
-  reviewUrl: "https://inreviewonline.com/2026/05/25/manas-review/"
-},
-{
-  movieTitle: "Manas",
-  movieYear: 2024,
-  outlet: "Cineuropa",
-  critic: "Vittoria Scarpa",
-  editorialScore: 95,
-  weight: 2,
-  reviewUrl: "https://cineuropa.org/en/newsdetail/466631/"
-},
+  {
+    movieTitle: "Manas",
+    movieYear: 2024,
+    tmdbId: 1256408,
+    outlet: "Papo de Cinema",
+    critic: "Média dos críticos do veículo",
+    score: 76.6666666667,
+    scoreMax: 100,
+    originalScore: "Média aritmética: 7,67/10 (15 críticos)",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/manas/"
+  },
+  {
+    movieTitle: "Manas",
+    movieYear: 2024,
+    tmdbId: 1256408,
+    outlet: "Omelete",
+    critic: "Marcelo Forlani",
+    score: 80,
+    scoreMax: 100,
+    originalScore: "4/5",
+    weight: 2,
+    reviewUrl: "https://www.omelete.com.br/filmes/criticas/manas-marianna-brennand-critica"
+  },
+  {
+    movieTitle: "Manas",
+    movieYear: 2024,
+    tmdbId: 1256408,
+    outlet: "Folha de S.Paulo",
+    critic: "Lúcia Monteiro",
+    editorialScore: 90,
+    weight: 3,
+    reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2025/05/manas-e-exuberante-e-triste-interpretado-por-um-elenco-muito-forte.shtml"
+  },
+  {
+    movieTitle: "Manas",
+    movieYear: 2024,
+    tmdbId: 1256408,
+    outlet: "Cineweb",
+    critic: "Neusa Barbosa",
+    editorialScore: 90,
+    weight: 2,
+    reviewUrl: "https://www.cineweb.com.br/Filmes/Ler/8935"
+  },
+  {
+    movieTitle: "Manas",
+    movieYear: 2024,
+    tmdbId: 1256408,
+    outlet: "CineFialho",
+    critic: "Marco Fialho",
+    editorialScore: 90,
+    weight: 1,
+    reviewUrl: "https://cinefialho.blogspot.com/2025/05/manas-2024-dir-marianna-brennand.html"
+  },
+  {
+    movieTitle: "Manas",
+    movieYear: 2024,
+    tmdbId: 1256408,
+    outlet: "Slant Magazine",
+    critic: "William Repass",
+    score: 50,
+    scoreMax: 100,
+    originalScore: "2/4",
+    weight: 2,
+    reviewUrl: "https://www.slantmagazine.com/film/manas-review-marianna-brennand/"
+  },
+  {
+    movieTitle: "Manas",
+    movieYear: 2024,
+    tmdbId: 1256408,
+    outlet: "The New York Times",
+    critic: "Natalia Winkelman",
+    editorialScore: 75,
+    weight: 3,
+    reviewUrl: "https://www.nytimes.com/2026/05/21/movies/manas-review.html"
+  },
+  {
+    movieTitle: "Manas",
+    movieYear: 2024,
+    tmdbId: 1256408,
+    outlet: "The New Indian Express",
+    critic: "Namrata Joshi",
+    editorialScore: 90,
+    weight: 2,
+    reviewUrl: "https://www.newindianexpress.com/amp/story/entertainment/entertainment-news/2026/May/14/internationalfeatures2026may12cinema-without-borders-children-of-a-lesser-godmanas"
+  },
+  {
+    movieTitle: "Manas",
+    movieYear: 2024,
+    tmdbId: 1256408,
+    outlet: "Rolling Stone en Español",
+    critic: "André Didyme-Dôme",
+    editorialScore: 90,
+    weight: 2,
+    reviewUrl: "https://es.rollingstone.com/critica-manas/"
+  },
+  {
+    movieTitle: "Manas",
+    movieYear: 2024,
+    tmdbId: 1256408,
+    outlet: "In Review Online",
+    critic: "Christian Craig",
+    editorialScore: 80,
+    weight: 1,
+    reviewUrl: "https://inreviewonline.com/2026/05/25/manas-review/"
+  },
+  {
+    movieTitle: "Manas",
+    movieYear: 2024,
+    tmdbId: 1256408,
+    outlet: "Cineuropa",
+    critic: "Vittoria Scarpa",
+    editorialScore: 95,
+    weight: 2,
+    reviewUrl: "https://cineuropa.org/en/newsdetail/466631/"
+  }
 ];

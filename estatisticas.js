@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       actresses: [
         "Regiane Alves", "Laila Garin", "Ana Cecília Costa",
-        "Nina Medeiros", "Luciana Paes", "Rosa Peixoto",
+        "Nina Medeiros", "Ingrid Guimarães", "Luciana Paes", "Rosa Peixoto",
         "Jalmira Kaisaro", "Jussara Brito",
         "Marta Anunciata Teles Soares", "Cláudia Ohana",
         "Eliana Figueiredo", "Mariana Xavier", "Samantha Schmütz",

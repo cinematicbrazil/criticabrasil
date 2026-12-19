@@ -3275,4 +3275,27 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www.nprillinois.org/generationlisten/2019-12-19/two-sisters-separated-by-hardship-long-to-reconnect-in-invisible-life"
 },
+  {
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "Screen Daily",
+  critic: "Lee Marshall",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica confirmada",
+  weight: 2,
+  reviewUrl: "https://www.screendaily.com/reviews/the-invisible-life-of-euridice-gusmao-cannes-review/5139627.article"
+},
+
+{
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "The Guardian",
+  critic: "Cath Clarke",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 2,
+  reviewUrl: "https://www.theguardian.com/film/2021/oct/12/the-invisible-life-of-euridice-gusmao-review-sisters-fight-the-pain-of-patriarchy"
+},
 ];

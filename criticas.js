@@ -1219,4 +1219,30 @@ reviewUrl: "https://www.omelete.com.br/filmes/criticas/manas-marianna-brennand-c
     weight: 2,
     reviewUrl: "https://www.papodecinema.com.br/filmes/minha-vida-em-marte/"
   },
+    // ========================================
+  // FALA SÉRIO, MÃE! (2017)
+  // ========================================
+
+  {
+    movieTitle: "Fala Sério, Mãe!",
+    movieYear: 2017,
+    outlet: "AdoroCinema",
+    critic: "Rodrigo Torres",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "3,0/5",
+    weight: 2,
+    reviewUrl: "https://www.adorocinema.com/filmes/filme-249032/criticas-adorocinema/"
+  },
+  {
+    movieTitle: "Fala Sério, Mãe!",
+    movieYear: 2017,
+    outlet: "Papo de Cinema",
+    critic: "Robledo Milani",
+    score: 70,
+    scoreMax: 100,
+    originalScore: "7/10",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/fala-serio-mae/critica/"
+  },
 ];

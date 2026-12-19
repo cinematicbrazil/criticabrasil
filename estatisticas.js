@@ -310,7 +310,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           b.score - a.score ||
           b.reviewCount - a.reviewCount
         )
-        .slice(0, 20)
+        .slice(0, 10)
         .map((item, index) => [
           index + 1,
           item.movie.title || "Título não disponível",
@@ -329,7 +329,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           b.count - a.count ||
           a.name.localeCompare(b.name, "pt-BR")
         )
-        .slice(0, 20)
+        .slice(0, 10)
         .map((item, index) => [
           index + 1,
           item.name,

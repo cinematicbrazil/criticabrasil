@@ -327,6 +327,7 @@ reviewUrl: "https://iprofesional.apple.cineplayers.com/filmes/to-ryca-2"
     critic: "Média dos críticos do veículo",
     score: 75,
     scoreMax: 100,
+    originalScore: "Média aritmética: 7,5/10 (15 críticos)",
     weight: 2,
     reviewUrl: "https://www.papodecinema.com.br/filmes/feito-pipa/"
   },
@@ -357,6 +358,7 @@ reviewUrl: "https://iprofesional.apple.cineplayers.com/filmes/to-ryca-2"
     critic: "André Zuliani",
     editorialScore: 90,
     editorialScoreMax: 100,
+    originalScore: "Excelente!",
     weight: 2,
     reviewUrl: "https://www.omelete.com.br/filmes/criticas/feito-pipa-critica-filme-lazaro-ramos"
   },

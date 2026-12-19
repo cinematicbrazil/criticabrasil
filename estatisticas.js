@@ -14,8 +14,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const MIN_MOVIES = 2;
 
-  // Cadastro de profissionais brasileiros confirmados.
-  // Acrescente novos nomes após verificar sua nacionalidade.
+  // Cadastro de profissionais brasileiros.
   const BRAZILIAN_PEOPLE = {
     actors: [
       "Bruno Garcia",
@@ -130,8 +129,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (element) element.textContent = value;
   }
 
+  // Médias exibidas arredondadas para números inteiros.
+  // Os cálculos internos continuam utilizando os valores originais.
   function formatScore(value) {
-    return value.toFixed(1).replace(".", ",");
+    return String(Math.round(value));
   }
 
   function movieScore(movie) {
@@ -334,6 +335,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   setText("total-filmes", moviesList.length);
   setText("total-criticas", reviews.length);
   setText("total-publicacoes", Object.keys(publicationCounts).length);
+
   setText(
     "media-geral",
     averageGeneral === null ? "—" : formatScore(averageGeneral)
@@ -428,7 +430,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     credits.push(...results.filter(Boolean));
   }
 
-  // Constrói os rankings a partir dos profissionais confirmados.
+  // Constrói os rankings a partir dos profissionais cadastrados.
   function buildRanking(category, type) {
     const allowed = new Set(
       BRAZILIAN_PEOPLE[category].map(normalize)
@@ -462,13 +464,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       if (!entry.photo && photo) entry.photo = photo;
 
-      // Identifica o filme pelo TMDB ID ou ID interno.
-      // Usa o título normalizado como alternativa.
-      const movieKey = String(
-        movie.tmdbId ||
-        movie.id ||
-        normalize(movie.title)
-      );
+      const movieKey = normalize(movie.title);
 
       if (!entry.movies.has(movieKey)) {
         entry.movies.set(movieKey, {

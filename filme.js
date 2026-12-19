@@ -1,4 +1,3 @@
-
 const API_URL = "https://criticabrasil-api.criticabrasilcb.workers.dev";
 
 const params = new URLSearchParams(window.location.search);
@@ -48,7 +47,7 @@ function normalizeTitle(title) {
 
 function normalizeValue(score, max) {
   const value = Number(score);
-  const maximum = Number(max);
+  const maximum = Number(max === null || max === undefined || max === "" ? 100 : max);
 
   if (
     score === null ||
@@ -84,6 +83,10 @@ function formatScore(score) {
 }
 
 function getScoreClass(score) {
+  if (typeof getSharedScoreClass === "function") {
+    return getSharedScoreClass(score);
+  }
+
   if (score <= 48) return "score-red";
   if (score <= 60) return "score-yellow";
   return "score-green";
@@ -201,34 +204,14 @@ function renderFilm(movie) {
 // ========================================
 
 function getMovieReviews(movie) {
-  if (typeof professionalReviews === "undefined") {
+  if (
+    typeof professionalReviews === "undefined" ||
+    typeof getSharedMovieReviews !== "function"
+  ) {
     return [];
   }
 
-  const title = normalizeTitle(movie.title);
-  const year = String(getYear(movie));
-
-  return professionalReviews.filter(review => {
-    const reviewId = String(review.movieId || "");
-    const reviewTmdbId = String(review.tmdbId || "");
-    const reviewManualId = String(review.manualId || "");
-
-    const idMatch =
-      (movieId && reviewId === String(movieId)) ||
-      (movieId && reviewTmdbId === String(movieId)) ||
-      (manualId && reviewId === String(manualId)) ||
-      (manualId && reviewManualId === String(manualId));
-
-    const titleMatch =
-      review.movieTitle &&
-      normalizeTitle(review.movieTitle) === title;
-
-    const yearMatch =
-      !review.movieYear ||
-      String(review.movieYear) === year;
-
-    return Boolean(idMatch || (titleMatch && yearMatch));
-  });
+  return getSharedMovieReviews(movie, professionalReviews);
 }
 
 // ========================================
@@ -236,25 +219,22 @@ function getMovieReviews(movie) {
 // ========================================
 
 function getReviewEvaluation(review) {
+  if (typeof getSharedReviewScore !== "function") {
+    return null;
+  }
+
+  const normalizedScore = getSharedReviewScore(review);
+
+  if (normalizedScore === null) {
+    return null;
+  }
+
   const originalScore = normalizeScore(review);
 
-  if (originalScore !== null) {
-    return {
-      normalizedScore: originalScore,
-      type: "original"
-    };
-  }
-
-  const editorialScore = normalizeEditorialScore(review);
-
-  if (editorialScore !== null) {
-    return {
-      normalizedScore: editorialScore,
-      type: "editorial"
-    };
-  }
-
-  return null;
+  return {
+    normalizedScore,
+    type: originalScore !== null ? "original" : "editorial"
+  };
 }
 
 // ========================================
@@ -328,7 +308,14 @@ function renderProfessionalReviews(movie) {
   // ========================================
 
   if (scoredReviews.length > 0) {
-    const average = calculateWeightedAverage(scoredReviews);
+    const sharedResult =
+      typeof getSharedMovieScore === "function"
+        ? getSharedMovieScore(movie, professionalReviews)
+        : null;
+
+    const average = sharedResult
+      ? sharedResult.average
+      : calculateWeightedAverage(scoredReviews);
 
     const averageBox = document.createElement("div");
     averageBox.className = "review-average";

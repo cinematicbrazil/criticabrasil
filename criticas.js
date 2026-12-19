@@ -2392,4 +2392,206 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
     weight: 2,
     reviewUrl: "https://www1.folha.uol.com.br/ilustrissima/2025/11/o-agente-secreto-capta-a-atmosfera-de-um-brasil-sem-rumo.shtml"
   },
+    // ========================================
+  // O AGENTE SECRETO (2025) — CRÍTICAS INTERNACIONAIS
+  // ========================================
+
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "Associated Press",
+    critic: "Jake Coyle",
+    score: 88,
+    scoreMax: 100,
+    originalScore: "3,5/4 estrelas",
+    weight: 1,
+    reviewUrl: "https://apnews.com/article/52254d76594ee056c333df711962bb72"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "The Guardian",
+    critic: "Peter Bradshaw",
+    editorialScore: 95,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://www.theguardian.com/film/2025/may/20/the-secret-agent-review-brilliant-brazilian-drama-of-an-academic-on-the-run-in-the-murderous-1970s"
+  },
+    {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "The GATE",
+    critic: "Andrew Parker",
+    score: 80,
+    scoreMax: 100,
+    originalScore: "8/10",
+    weight: 1,
+    reviewUrl: "https://www.thegate.ca/film/070772/tiff-2025-review-the-secret-agent/"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "RogerEbert.com",
+    critic: "Matt Zoller Seitz",
+    editorialScore: 95,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://www.rogerebert.com/reviews/the-secret-agent-film-review-2025"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "Screen Daily",
+    critic: "Wendy Ide",
+    editorialScore: 95,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://www.screendaily.com/reviews/the-secret-agent-review-kleber-mendonca-filhos-1970s-brazilian-thriller-is-riot-of-a-movie/5205206.article"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "Cineuropa",
+    critic: "Fabien Lemercier",
+    editorialScore: 95,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://cineuropa.org/en/newsdetail/477650"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "RogerEbert.com",
+    critic: "Ben Kenigsberg",
+    score: 100,
+    scoreMax: 100,
+    originalScore: "4/4 estrelas",
+    weight: 1,
+    reviewUrl: "https://www.rogerebert.com/reviews/the-secret-agent-film-review-2025"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "The Guardian",
+    critic: "Peter Bradshaw",
+    score: 100,
+    scoreMax: 100,
+    originalScore: "5/5 estrelas",
+    weight: 2,
+    reviewUrl: "https://www.theguardian.com/film/2025/may/20/the-secret-agent-review-brilliant-brazilian-drama-of-an-academic-on-the-run-in-the-murderous-1970s"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "IndieWire",
+    critic: "David Ehrlich",
+    score: 80,
+    scoreMax: 100,
+    originalScore: "B+ (4/5)",
+    weight: 2,
+    reviewUrl: "https://www.indiewire.com/criticism/movies/the-secret-agent-review-wagner-moura-1235120000/"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "The Times",
+    critic: "Kevin Maher",
+    score: 100,
+    scoreMax: 100,
+    originalScore: "5/5",
+    weight: 2,
+    reviewUrl: "https://www.rottentomatoes.com/m/the_secret_agent_2025"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "The New Yorker",
+    critic: "Richard Brody",
+    editorialScore: 95,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://www.newyorker.com/magazine/2025/12/08/the-secret-agent-movie-review"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "Tribune News Service",
+    critic: "Katie Walsh",
+    score: 100,
+    scoreMax: 100,
+    originalScore: "4/4 estrelas",
+    weight: 1,
+    reviewUrl: "https://tribunecontentagency.com/article/now-playing-reviews-of-movies-showing-in-theaters-or-streaming-online-84/"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "The Washington Post",
+    critic: "Michael Andor Brodeur",
+    score: 100,
+    scoreMax: 100,
+    originalScore: "4/4 estrelas",
+    weight: 2,
+    reviewUrl: "https://www.washingtonpost.com/entertainment/movies/2025/12/19/secret-agent-wagner-moura-review/"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "TheWrap",
+    critic: "Steve Pond",
+    editorialScore: 75,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://www.thewrap.com/the-secret-agent-review-70s-brazilian-romp-includes-wagner-moura-and-a-rampaging-severed-leg/"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "Sight and Sound (BFI)",
+    critic: "Giovanni Marchini Camia",
+    editorialScore: 100,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/secret-agent-masterful-genre-inflected-epic-from-kleber-mendonca-filho"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "The A.V. Club",
+    critic: "Natalia Keogan",
+    editorialScore: 95,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://www.avclub.com/the-secret-agent-review"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "The Boston Globe",
+    critic: "Odie Henderson",
+    score: 100,
+    scoreMax: 100,
+    originalScore: "4/4 estrelas",
+    weight: 2,
+    reviewUrl: "https://www.bostonglobe.com/2025/12/10/arts/the-secret-agent-wagner-moura/"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "El País",
+    critic: "Carlos Boyero",
+    editorialScore: 25,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://elpais.com/cultura/cine/2026-02-20/el-agente-secreto-el-titulo-es-estimulante-el-resto-no.html"
+  },
 ];

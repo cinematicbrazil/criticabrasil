@@ -1,4 +1,3 @@
-
 function normalizeHighlightTitle(title) {
   return String(title || "")
     .normalize("NFD")
@@ -42,9 +41,6 @@ async function loadHighlightPoster(movie) {
   if (movie.poster || movie.poster_url) return;
 
   try {
-    // Manas e outros filmes com ID conhecido:
-    // buscar diretamente pelo ID no TMDB.
-
     if (movie.tmdbId) {
       const response = await fetch(
         `${API_URL}/movie/${encodeURIComponent(movie.tmdbId)}`
@@ -58,11 +54,9 @@ async function loadHighlightPoster(movie) {
           data.poster ||
           null;
 
-        return;
+        if (movie.poster) return;
       }
     }
-
-    // Busca alternativa pelo título.
 
     if (!movie.isManual) {
       const response = await fetch(
@@ -75,7 +69,11 @@ async function loadHighlightPoster(movie) {
         const result = (data.results || []).find(item =>
           normalizeHighlightTitle(item.title) ===
             normalizeHighlightTitle(movie.title) &&
-          String(item.year) === String(movie.year)
+          (
+            !item.year ||
+            !movie.year ||
+            String(item.year) === String(movie.year)
+          )
         );
 
         if (result) {
@@ -84,7 +82,9 @@ async function loadHighlightPoster(movie) {
             result.poster ||
             null;
 
-          movie.tmdbId = result.id;
+          if (result.id) {
+            movie.tmdbId = result.id;
+          }
         }
       }
     }
@@ -106,9 +106,15 @@ async function renderHighlights() {
 
   if (!grid) return;
 
-  const manualList = typeof manualMovies !== "undefined"
-    ? manualMovies
-    : [];
+  if (typeof movies === "undefined" || !Array.isArray(movies)) {
+    console.error("Catálogo de filmes não carregado.");
+    return;
+  }
+
+  const manualList = typeof manualMovies !== "undefined" &&
+    Array.isArray(manualMovies)
+      ? manualMovies
+      : [];
 
   const catalog = movies.map(movie => {
     const manual = manualList.find(item =>
@@ -121,7 +127,6 @@ async function renderHighlights() {
       ? { ...movie, ...manual, isManual: true }
       : { ...movie };
 
-    // ID oficial de Manas no TMDB.
     if (
       normalizeHighlightTitle(merged.title) === "manas"
     ) {
@@ -149,7 +154,7 @@ async function renderHighlights() {
   });
 
   // ========================================
-  // CALCULAR MÉDIAS
+  // CALCULAR MÉDIAS E RANKING
   // ========================================
 
   const highlights = catalog
@@ -161,9 +166,16 @@ async function renderHighlights() {
       movie.scoreData !== null &&
       movie.scoreData.count > 0
     )
-    .sort((a, b) =>
-      b.scoreData.average - a.scoreData.average
-    )
+    .sort((a, b) => {
+      const scoreDifference =
+        b.scoreData.average - a.scoreData.average;
+
+      if (scoreDifference !== 0) {
+        return scoreDifference;
+      }
+
+      return b.scoreData.count - a.scoreData.count;
+    })
     .slice(0, 5);
 
   grid.innerHTML = "";
@@ -176,7 +188,7 @@ async function renderHighlights() {
   }
 
   // ========================================
-  // CARREGAR CARTAZES DOS DESTAQUES
+  // CARREGAR CARTAZES
   // ========================================
 
   await Promise.all(
@@ -195,13 +207,16 @@ async function renderHighlights() {
     card.className = "movie-card movie-card-clickable";
 
     if (movie.isManual) {
-      card.href =
-        `filme.html?manual=${encodeURIComponent(
-          movie.id || movie.manualId || ""
-        )}`;
+      const manualId = movie.manualId || movie.id;
 
-    } else if (movie.tmdbId) {
-      card.href = `filme.html?id=${movie.tmdbId}`;
+      card.href = manualId
+        ? `filme.html?manual=${encodeURIComponent(manualId)}`
+        : "catalogo.html";
+
+    } else if (movie.tmdbId || movie.id) {
+      card.href = `filme.html?id=${encodeURIComponent(
+        movie.tmdbId || movie.id
+      )}`;
 
     } else {
       card.href = "catalogo.html";
@@ -252,7 +267,8 @@ async function renderHighlights() {
     title.textContent = movie.title;
 
     const year = document.createElement("p");
-    year.textContent = `${movie.year} · ${movie.genre || "Filme brasileiro"}`;
+    year.textContent =
+      `${movie.year || "Ano não informado"} · ${movie.genre || "Filme brasileiro"}`;
 
     const score = document.createElement("span");
 

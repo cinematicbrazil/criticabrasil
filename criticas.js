@@ -2965,4 +2965,144 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
     weight: 2,
     reviewUrl: "https://www.theguardian.com/film/2025/feb/23/im-still-here-review-walter-salles-fernanda-torres-phenomenal-true-life-saga-family-torn-apart-brazil-military-dictatorship"
   },
+    // ========================================
+  // A SOMBRA DO PAI (2018) — BRASILEIRAS
+  // ========================================
+
+  {
+    movieTitle: "A Sombra do Pai",
+    movieYear: 2018,
+    outlet: "AdoroCinema",
+    critic: "Bruno Carmelo",
+    score: 70,
+    scoreMax: 100,
+    originalScore: "3,5/5",
+    weight: 1,
+    reviewUrl: "https://www.adorocinema.com/filmes/filme-266557/"
+  },
+  {
+    movieTitle: "A Sombra do Pai",
+    movieYear: 2018,
+    outlet: "Folha de S.Paulo",
+    critic: "Naief Haddad",
+    editorialScore: 90,
+    editorialScoreMax: 100,
+    originalScore: "Ótimo",
+    weight: 2,
+    reviewUrl: "https://www1.folha.uol.com.br/amp/ilustrada/2019/05/a-sombra-do-pai-e-bom-filme-que-surge-apesar-da-crise-no-cinema-nacional.shtml"
+  },
+  {
+    movieTitle: "A Sombra do Pai",
+    movieYear: 2018,
+    outlet: "Cineweb",
+    critic: "Neusa Barbosa",
+    editorialScore: 90,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://www.cineweb.com.br/Filmes/Detalhe/6652/Entrevistas"
+  },
+  {
+    movieTitle: "A Sombra do Pai",
+    movieYear: 2018,
+    outlet: "OQVer",
+    critic: "Fátima Gigliotti",
+    editorialScore: 85,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://www.oqver.net/critica/a%2Bsombra%2Bdo%2Bpai"
+  },
+  {
+    movieTitle: "A Sombra do Pai",
+    movieYear: 2018,
+    outlet: "Veja SP",
+    critic: "Miguel Barbieri Jr.",
+    editorialScore: 45,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://vejasp.abril.com.br/atracao/a-sombra-do-pai/"
+  },
+  {
+    movieTitle: "A Sombra do Pai",
+    movieYear: 2018,
+    outlet: "VEJA",
+    critic: "Isabela Boscov",
+    editorialScore: 70,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://veja.abril.com.br/coluna/isabela-boscov/a-sombra-do-pai/"
+  },
+  {
+    movieTitle: "A Sombra do Pai",
+    movieYear: 2018,
+    outlet: "Terra",
+    critic: "Luiz Zanin Oricchio",
+    editorialScore: 85,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://www.terra.com.br/diversao/entre-telas/critica-a-sombra-do-pai-une-real-e-terror-para-representar-o-mundo-atual,c575fbb05bb9895a2fc5ce55bf62bb7daquyyl2t.html"
+  },
+  {
+    movieTitle: "A Sombra do Pai",
+    movieYear: 2018,
+    outlet: "Papo de Cinema",
+    critic: "Marcelo Müller",
+    editorialScore: 85,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/a-sombra-do-pai/critica"
+  },
+    // ========================================
+  // A SOMBRA DO PAI (2018) — INTERNACIONAIS
+  // ========================================
+
+  {
+    movieTitle: "A Sombra do Pai",
+    movieYear: 2018,
+    outlet: "Variety",
+    critic: "Dennis Harvey",
+    editorialScore: 80,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://variety.com/2019/film/reviews/the-fathers-shadow-review-a-sombra-do-pai-1203292867/"
+  },
+  {
+    movieTitle: "A Sombra do Pai",
+    movieYear: 2018,
+    outlet: "The Hollywood Reporter",
+    critic: "Clarence Tsui",
+    editorialScore: 85,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://www.hollywoodreporter.com/movies/movie-reviews/fathers-shadow-review-1155234/"
+  },
+  {
+    movieTitle: "A Sombra do Pai",
+    movieYear: 2018,
+    outlet: "CGMagazine",
+    critic: "Brendan Frye",
+    score: 85,
+    scoreMax: 100,
+    originalScore: "8,5/10",
+    weight: 1,
+    reviewUrl: "https://www.cgmagonline.com/review/movie/fantasia-2019-the-fathers-shadow-a-sombra-do-pai-review/"
+  },
+  {
+    movieTitle: "A Sombra do Pai",
+    movieYear: 2018,
+    outlet: "Horror Nonna",
+    critic: "Alexandra Heller-Nicholas",
+    editorialScore: 90,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://horrornonna.com/review-the-fathers-shadow/"
+  },
 ];

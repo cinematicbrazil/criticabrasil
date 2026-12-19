@@ -35,7 +35,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         "Edson Celulari", "Felipe de Carolis",
         "Mouhamed Harfouch", "Rafael Sieg", "Fábio Lago",
         "Guilherme Winter", "Sérgio Marone", "Paulo Gorgulho",
-        "Anderson Di Rizzi", "Marcelo Mello Jr.",
+        "Anderson Di Rizzi", "Marcelo Mello Jr.","Maurício Manfrini",
+        "Antônio Fragoso", "Nilton Bicudo",
         "Charles Paraventi", "Wallie Ruy", "Rafael Portugal"
       ],
 
@@ -50,6 +51,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         "Denise Del Vecchio", "Vera Zimmermann", "Glória Pires",
         "Luciana Fregolente", "Simone Mazzer",
         "Vanessa Gerbelli", "Fernanda Rodrigues",
+        "Cacau Protásio", "Danielle Winits", "Elisa Pinheiro", "Aline Campos",
         "Camila Rodrigues", "Katiuscia Canoro", "Evelyn Castro"
       ],
 

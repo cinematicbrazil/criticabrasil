@@ -2256,4 +2256,140 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
     weight: 1,
     reviewUrl: "https://www.hollywoodreporter.com/review/pacarrete-review-1218750"
   },
+    // ========================================
+  // O AGENTE SECRETO (2025)
+  // ========================================
+
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "Papo de Cinema",
+    critic: "Média dos críticos do veículo",
+    score: 93,
+    scoreMax: 100,
+    originalScore: "Média: 9,3/10",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/o-agente-secreto/critica/"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "Meio Amargo",
+    critic: "Bruno Carmelo",
+    score: 100,
+    scoreMax: 100,
+    originalScore: "10/10",
+    weight: 1,
+    reviewUrl: "https://meioamargo.com/critica-o-agente-secreto-2025/"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "Diário dos Filmes",
+    critic: "Gabriel Santana",
+    score: 90,
+    scoreMax: 100,
+    originalScore: "4,5/5",
+    weight: 1,
+    reviewUrl: "https://www.diariodosfilmes.com/critica/o-agente-secreto-critica"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "AdoroCinema",
+    critic: "Aline Pereira",
+    score: 80,
+    scoreMax: 100,
+    originalScore: "4/5",
+    weight: 2,
+    reviewUrl: "https://www.adorocinema.com/filmes/filme-1000009761/criticas-adorocinema/"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "Filmes e Filmes",
+    critic: "Victor Russo",
+    score: 80,
+    scoreMax: 100,
+    originalScore: "4/5",
+    weight: 1,
+    reviewUrl: "https://filmesefilmes.com/Publicacao.aspx?id=626508"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "Folha de S.Paulo",
+    critic: "Sérgio Alpendre",
+    editorialScore: 75,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2025/11/o-agente-secreto-e-bom-mas-peca-em-excesso-de-ideias-e-final-frustrante.shtml"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "Omelete",
+    critic: "Guilherme Jacobs",
+    editorialScore: 95,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://www.omelete.com.br/filmes/criticas/agente-secreto-wagner-moura"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "Observatório de Cinema e Audiovisual (UFF)",
+    critic: "Renata Serra",
+    editorialScore: 95,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://oca.observatorio.uff.br/?p=9639"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "Observatório de Cinema e Audiovisual (UFF)",
+    critic: "Nicolas Mendes",
+    editorialScore: 100,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://oca.observatorio.uff.br/?p=8587"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "BHAZ",
+    critic: "Tol Ramos",
+    editorialScore: 95,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 1,
+    reviewUrl: "https://bhaz.com.br/guia-bhaz/o-agente-secreto-critica-bhaz/"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "A Tarde",
+    critic: "Rafael Carvalho",
+    editorialScore: 95,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://atarde.com.br/cineinsite/com-wagner-moura-contido-e-potente-o-agente-secreto-sinaliza-maturidade-do-cinema-brasileiro-rumo-ao-oscar-1350984"
+  },
+  {
+    movieTitle: "O Agente Secreto",
+    movieYear: 2025,
+    outlet: "Folha de S.Paulo",
+    critic: "Marcelo Rubens Paiva",
+    editorialScore: 95,
+    editorialScoreMax: 100,
+    originalScore: "Crítica qualitativa, sem nota numérica",
+    weight: 2,
+    reviewUrl: "https://www1.folha.uol.com.br/ilustrissima/2025/11/o-agente-secreto-capta-a-atmosfera-de-um-brasil-sem-rumo.shtml"
+  },
 ];

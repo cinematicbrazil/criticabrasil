@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -9,87 +8,112 @@
 
   <title>Estatísticas | CríticaBrasil</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 
   <style>
+    .stats-main {
+      padding: 65px 0 80px;
+    }
+
     .stats-container {
       width: min(1100px, 92%);
-      margin: 40px auto;
+      margin: 0 auto;
     }
 
     .stats-intro {
-      margin-bottom: 32px;
+      margin-bottom: 55px;
+    }
+
+    .stats-intro .section-kicker {
+      display: block;
+      margin-bottom: 12px;
     }
 
     .stats-intro h1 {
+      margin-bottom: 14px;
+    }
+
+    .stats-intro p {
+      max-width: 760px;
+      line-height: 1.8;
+      opacity: .8;
+    }
+
+    .stats-section {
+      margin: 55px 0;
+      min-width: 0;
+    }
+
+    .stats-section h2 {
       margin-bottom: 10px;
+    }
+
+    .stats-description {
+      margin-bottom: 24px;
+      opacity: .75;
+      line-height: 1.7;
     }
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 18px;
-      margin: 25px 0 45px;
+      width: 100%;
+      margin: 28px 0 45px;
     }
 
     .stats-card {
-      background: var(--card-bg, #fff);
+      min-width: 0;
+      padding: 25px;
       border: 1px solid var(--border-color, #ddd);
       border-radius: 12px;
-      padding: 22px;
+      background: var(--card-bg, #fff);
     }
 
     .stats-card span {
       display: block;
+      margin-bottom: 12px;
       font-size: 14px;
+      line-height: 1.5;
       opacity: .75;
-      margin-bottom: 10px;
     }
 
     .stats-card strong {
       display: block;
-      font-size: 30px;
       color: #176B43;
-    }
-
-    .stats-section {
-      margin: 45px 0;
-    }
-
-    .stats-section h2 {
-      margin-bottom: 8px;
-    }
-
-    .stats-description {
-      opacity: .75;
-      margin-bottom: 20px;
-      font-size: 14px;
+      font-size: 32px;
+      font-weight: 800;
     }
 
     .stats-table-wrapper {
       width: 100%;
+      max-width: 100%;
       overflow-x: auto;
-      border-radius: 10px;
       border: 1px solid var(--border-color, #ddd);
+      border-radius: 10px;
     }
 
     .stats-table {
       width: 100%;
-      border-collapse: collapse;
       min-width: 550px;
+      border-collapse: collapse;
       background: var(--card-bg, #fff);
     }
 
     .stats-table th,
     .stats-table td {
-      padding: 14px 16px;
+      padding: 15px 17px;
       text-align: left;
       border-bottom: 1px solid var(--border-color, #ddd);
     }
 
     .stats-table th {
       background: #176B43;
-      color: white;
+      color: #fff;
       font-weight: 600;
     }
 
@@ -103,34 +127,55 @@
 
     .stats-loading,
     .stats-empty {
-      padding: 25px;
+      padding: 28px;
       text-align: center;
+      border: 1px solid var(--border-color, #ddd);
+      border-radius: 10px;
       opacity: .75;
     }
 
     .stats-note {
+      margin-top: 15px;
       font-size: 13px;
-      opacity: .75;
-      margin-top: 12px;
-      line-height: 1.6;
+      line-height: 1.7;
+      opacity: .7;
     }
 
     .stats-error {
-      color: #b42318;
       padding: 15px;
+      color: #b42318;
+    }
+
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 600px) {
-      .stats-container {
-        margin: 25px auto;
+      .stats-main {
+        padding: 40px 0 55px;
+      }
+
+      .stats-intro {
+        margin-bottom: 38px;
+      }
+
+      .stats-section {
+        margin: 40px 0;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
       }
 
       .stats-card {
-        padding: 18px;
+        padding: 20px;
       }
 
       .stats-card strong {
-        font-size: 25px;
+        font-size: 27px;
       }
     }
   </style>
@@ -138,136 +183,212 @@
 
 <body>
 
-  <header class="site-header">
-    <div class="container">
-      <a href="index.html" class="logo">CríticaBrasil</a>
+  <header class="header">
+    <div class="container nav-container">
 
-      <nav>
+      <a href="index.html" class="brand" aria-label="CríticaBrasil - Início">
+        <img
+          src="criticabrasil-logo.png"
+          alt="CríticaBrasil"
+          class="brand-logo"
+        >
+      </a>
+
+      <nav class="navigation">
         <a href="index.html">Início</a>
         <a href="catalogo.html">Catálogo</a>
         <a href="publicacoes.html">Publicações</a>
+        <a href="estatisticas.html" class="active">Estatísticas</a>
+        <a href="index.html#sobre">Sobre</a>
         <a href="metodologia.html">Metodologia</a>
-        <a href="estatisticas.html">Estatísticas</a>
       </nav>
+
     </div>
   </header>
 
-  <main class="stats-container">
+  <main class="stats-main">
 
-    <section class="stats-intro">
-      <h1>Estatísticas</h1>
-      <p>
-        Um panorama do cinema brasileiro a partir das avaliações
-        da crítica profissional reunidas pelo CríticaBrasil.
-      </p>
-    </section>
+    <div class="stats-container">
 
-    <section class="stats-section">
-      <h2>Visão geral</h2>
-      <p class="stats-description">
-        Indicadores gerais do catálogo e das avaliações profissionais.
-      </p>
+      <section class="stats-intro">
+        <span class="section-kicker">DADOS DO CINEMA BRASILEIRO</span>
 
-      <div class="stats-grid">
-        <div class="stats-card">
-          <span>Filmes cadastrados</span>
-          <strong id="total-filmes">—</strong>
+        <h1>Estatísticas<span>.</span></h1>
+
+        <p>
+          Um panorama do cinema brasileiro a partir das avaliações
+          da crítica profissional reunidas pelo CríticaBrasil.
+        </p>
+      </section>
+
+      <section class="stats-section">
+
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">PANORAMA GERAL</span>
+            <h2>Visão geral<span>.</span></h2>
+            <p class="stats-description">
+              Indicadores gerais do catálogo e das avaliações profissionais.
+            </p>
+          </div>
         </div>
 
-        <div class="stats-card">
-          <span>Críticas profissionais</span>
-          <strong id="total-criticas">—</strong>
+        <div class="stats-grid">
+
+          <div class="stats-card">
+            <span>Filmes cadastrados</span>
+            <strong id="total-filmes">—</strong>
+          </div>
+
+          <div class="stats-card">
+            <span>Críticas profissionais</span>
+            <strong id="total-criticas">—</strong>
+          </div>
+
+          <div class="stats-card">
+            <span>Publicações</span>
+            <strong id="total-publicacoes">—</strong>
+          </div>
+
+          <div class="stats-card">
+            <span>Média geral dos filmes</span>
+            <strong id="media-geral">—</strong>
+          </div>
+
         </div>
 
-        <div class="stats-card">
-          <span>Publicações</span>
-          <strong id="total-publicacoes">—</strong>
+      </section>
+
+      <section class="stats-section">
+
+        <span class="section-kicker">CLASSIFICAÇÃO</span>
+        <h2>Filmes mais bem avaliados<span>.</span></h2>
+
+        <p class="stats-description">
+          Classificação pela média ponderada das avaliações profissionais.
+        </p>
+
+        <div id="ranking-filmes" class="stats-loading">
+          Carregando estatísticas...
         </div>
 
-        <div class="stats-card">
-          <span>Média geral dos filmes</span>
-          <strong id="media-geral">—</strong>
+      </section>
+
+      <section class="stats-section">
+
+        <span class="section-kicker">PROFISSIONAIS DO CINEMA</span>
+        <h2>Atores brasileiros<span>.</span></h2>
+
+        <p class="stats-description">
+          Média das avaliações dos filmes em que cada ator participou.
+        </p>
+
+        <div id="ranking-atores" class="stats-loading">
+          Carregando estatísticas...
         </div>
-      </div>
-    </section>
 
-    <section class="stats-section">
-      <h2>Filmes mais bem avaliados</h2>
-      <p class="stats-description">
-        Classificação pela média ponderada das avaliações profissionais.
-      </p>
+        <p class="stats-note">
+          O ranking considera profissionais brasileiros identificados
+          e pelo menos dois filmes avaliados. A média representa os filmes
+          associados ao profissional, não uma avaliação individual de sua atuação.
+        </p>
 
-      <div id="ranking-filmes" class="stats-loading">
-        Carregando estatísticas...
-      </div>
-    </section>
+      </section>
 
-    <section class="stats-section">
-      <h2>Atores brasileiros</h2>
-      <p class="stats-description">
-        Média das avaliações dos filmes em que cada ator participou.
-      </p>
+      <section class="stats-section">
 
-      <div id="ranking-atores" class="stats-loading">
-        Carregando estatísticas...
-      </div>
+        <span class="section-kicker">PROFISSIONAIS DO CINEMA</span>
+        <h2>Atrizes brasileiras<span>.</span></h2>
 
-      <p class="stats-note">
-        O ranking considera profissionais brasileiros identificados
-        e pelo menos dois filmes avaliados. A média representa os filmes
-        associados ao profissional, não uma avaliação individual de sua atuação.
-      </p>
-    </section>
+        <p class="stats-description">
+          Média das avaliações dos filmes em que cada atriz participou.
+        </p>
 
-    <section class="stats-section">
-      <h2>Atrizes brasileiras</h2>
-      <p class="stats-description">
-        Média das avaliações dos filmes em que cada atriz participou.
-      </p>
+        <div id="ranking-atrizes" class="stats-loading">
+          Carregando estatísticas...
+        </div>
 
-      <div id="ranking-atrizes" class="stats-loading">
-        Carregando estatísticas...
-      </div>
+        <p class="stats-note">
+          O ranking considera profissionais brasileiras identificadas
+          e pelo menos dois filmes avaliados. A média representa os filmes
+          associados à profissional, não uma avaliação individual de sua atuação.
+        </p>
 
-      <p class="stats-note">
-        A média representa os filmes associados à profissional,
-        não uma avaliação individual de sua atuação.
-      </p>
-    </section>
+      </section>
 
-    <section class="stats-section">
-  <h2>Profissionais brasileiros de direção</h2>
-  <p class="stats-description">
-    Média das avaliações dos filmes dirigidos por cada profissional.
-  </p>
+      <section class="stats-section">
 
-  <div id="ranking-diretores" class="stats-loading">
-    Carregando estatísticas...
-  </div>
+        <span class="section-kicker">PROFISSIONAIS DO CINEMA</span>
+        <h2>Profissionais brasileiros de direção<span>.</span></h2>
 
-  <p class="stats-note">
-    São considerados profissionais brasileiros com pelo menos
-    dois filmes avaliados. A média representa os filmes associados
-    ao profissional, não uma avaliação individual da qualidade da direção.
-  </p>
-</section>
+        <p class="stats-description">
+          Média das avaliações dos filmes dirigidos por cada profissional.
+        </p>
 
-    <section class="stats-section">
-      <h2>Publicações em destaque</h2>
-      <p class="stats-description">
-        Veículos com maior número de críticas cadastradas no CríticaBrasil.
-      </p>
+        <div id="ranking-diretores" class="stats-loading">
+          Carregando estatísticas...
+        </div>
 
-      <div id="ranking-publicacoes" class="stats-loading">
-        Carregando estatísticas...
-      </div>
-    </section>
+        <p class="stats-note">
+          São considerados profissionais brasileiros com pelo menos
+          dois filmes avaliados. A média representa os filmes associados
+          ao profissional, não uma avaliação individual da qualidade da direção.
+        </p>
+
+      </section>
+
+      <section class="stats-section">
+
+        <span class="section-kicker">VEÍCULOS DE IMPRENSA</span>
+        <h2>Publicações em destaque<span>.</span></h2>
+
+        <p class="stats-description">
+          Veículos com maior número de críticas cadastradas no CríticaBrasil.
+        </p>
+
+        <div id="ranking-publicacoes" class="stats-loading">
+          Carregando estatísticas...
+        </div>
+
+      </section>
+
+    </div>
 
   </main>
 
-  <footer>
+  <section class="tmdb-credits">
     <div class="container">
-      <p>© CríticaBrasil — O cinema brasileiro sob o olhar da crítica.</p>
+
+      <img
+        src="https://www.themoviedb.org/assets/2/v4/logos/variable-media-logo-white.svg"
+        alt="The Movie Database"
+        class="tmdb-logo"
+      >
+
+      <p>
+        This product uses the TMDB API but is not endorsed or certified by TMDB.
+      </p>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-content">
+
+      <a href="index.html" class="footer-brand">
+        CB<span>.</span> CríticaBrasil
+      </a>
+
+      <p>O cinema brasileiro sob o olhar da crítica.</p>
+
+      <a href="politica.html" class="footer-policy">
+        Política e Direitos Autorais
+      </a>
+
+      <span>
+        © 2026 CríticaBrasil. Projeto independente e sem fins lucrativos.
+      </span>
+
     </div>
   </footer>
 

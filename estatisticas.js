@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         "Guilherme Winter", "Sérgio Marone", "Paulo Gorgulho",
         "Anderson Di Rizzi", "Marcelo Mello Jr.","Maurício Manfrini",
         "Antônio Fragoso", "Nilton Bicudo",
-        "Charles Paraventi", "Wallie Ruy", "Rafael Portugal"
+        "Charles Paraventi", "Wallie Ruy", "Rafael Portugal",
       ],
 
       actresses: [
@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         "Luciana Fregolente", "Simone Mazzer",
         "Vanessa Gerbelli", "Fernanda Rodrigues",
         "Cacau Protásio", "Danielle Winits", "Elisa Pinheiro", "Aline Campos",
-        "Camila Rodrigues", "Katiuscia Canoro", "Evelyn Castro"
+        "Camila Rodrigues", "Katiuscia Canoro", "Evelyn Castro",
       ],
 
       directors: [
@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         "Maya Da-Rin", "Roberto de Oliveira", "Jom Tob Azulay",
         "Diogo Fontes", "Marcos Carvalho", "Susana Garcia",
         "César Rodrigues", "Alexandre Avancini", "Roberto Santucci",
-        "Roberto Berliner", "Juliano Dornelles" "Wagner de Assis", "Pedro Antônio"
+        "Roberto Berliner", "Juliano Dornelles" "Wagner de Assis", "Pedro Antônio",
       ],
     };
 

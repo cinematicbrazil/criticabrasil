@@ -443,8 +443,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       if (!name || !allowed.has(normalize(name))) return;
 
-      if (type === "actor" && gender !== 2) return;
-      if (type === "actress" && gender !== 1) return;
+      const personGender = Number(gender);
+
+if (type === "actor" && personGender === 1) return;
+if (type === "actress" && personGender === 2) return;
 
       const key = normalize(name);
 

@@ -1494,7 +1494,8 @@ score: 88,
 scoreMax: 100,
 originalScore: "Avaliação normalizada pelo Metacritic: 88/100",
 weight: 1,
-reviewUrl: "http://www.bostonglobe.com/arts/movies/2016/10/19/aquarius-real-estate-may-may-not-destiny/CXWupcVXM736ftt9gU5yRP/story.html
+reviewUrl: "http://www.bostonglobe.com/arts/movies/2016/10/19/aquarius-real-estate-may-may-not-destiny/CXWupcVXM736ftt9gU5yRP/story.html"
+},
 {
 movieTitle: "Aquarius",
 movieYear: 2016,

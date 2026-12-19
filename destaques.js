@@ -7,63 +7,103 @@ function normalizeHighlightTitle(title) {
     .trim();
 }
 
+// ========================================
+// SISTEMA CENTRAL DE NOTAS
+// ========================================
+
 function getHighlightScore(movie) {
   const reviews = typeof professionalReviews !== "undefined"
     ? professionalReviews
     : [];
 
-  const movieReviews = reviews.filter(review =>
-    normalizeHighlightTitle(review.movieTitle) ===
-      normalizeHighlightTitle(movie.title) &&
-    Number(review.movieYear) === Number(movie.year)
-  );
+  if (typeof getSharedMovieScore !== "function") {
+    console.error("Sistema central de notas não carregado.");
+    return null;
+  }
 
-  let totalPoints = 0;
-  let totalWeight = 0;
-  let count = 0;
-
-  movieReviews.forEach(review => {
-    let score;
-    let maxScore;
-
-    if (review.score !== null && review.score !== undefined) {
-      score = Number(review.score);
-      maxScore = Number(review.scoreMax) || 100;
-    } else if (
-      review.editorialScore !== null &&
-      review.editorialScore !== undefined
-    ) {
-      score = Number(review.editorialScore);
-      maxScore = Number(review.editorialScoreMax) || 100;
-    } else {
-      return;
-    }
-
-    if (!Number.isFinite(score) || maxScore <= 0) return;
-
-    const weight = Number(review.weight) || 1;
-
-    totalPoints += (score / maxScore) * 100 * weight;
-    totalWeight += weight;
-    count++;
-  });
-
-  if (totalWeight === 0) return null;
-
-  return {
-    average: totalPoints / totalWeight,
-    count
-  };
+  return getSharedMovieScore(movie, reviews);
 }
 
 function getHighlightScoreClass(score) {
+  if (typeof getSharedScoreClass === "function") {
+    return getSharedScoreClass(score);
+  }
+
   if (score <= 48) return "score-red";
   if (score <= 60) return "score-yellow";
   return "score-green";
 }
 
+// ========================================
+// CARREGAR CARTAZES
+// ========================================
+
+async function loadHighlightPoster(movie) {
+  if (movie.poster || movie.poster_url) return;
+
+  try {
+    // Manas e outros filmes com ID conhecido:
+    // buscar diretamente pelo ID no TMDB.
+
+    if (movie.tmdbId) {
+      const response = await fetch(
+        `${API_URL}/movie/${encodeURIComponent(movie.tmdbId)}`
+      );
+
+      if (response.ok) {
+        const data = await response.json();
+
+        movie.poster =
+          data.poster_url ||
+          data.poster ||
+          null;
+
+        return;
+      }
+    }
+
+    // Busca alternativa pelo título.
+
+    if (!movie.isManual) {
+      const response = await fetch(
+        `${API_URL}/search?query=${encodeURIComponent(movie.title)}`
+      );
+
+      if (response.ok) {
+        const data = await response.json();
+
+        const result = (data.results || []).find(item =>
+          normalizeHighlightTitle(item.title) ===
+            normalizeHighlightTitle(movie.title) &&
+          String(item.year) === String(movie.year)
+        );
+
+        if (result) {
+          movie.poster =
+            result.poster_url ||
+            result.poster ||
+            null;
+
+          movie.tmdbId = result.id;
+        }
+      }
+    }
+
+  } catch (error) {
+    console.error(
+      `Erro ao carregar cartaz de ${movie.title}:`,
+      error
+    );
+  }
+}
+
+// ========================================
+// DESTAQUES DA CRÍTICA PROFISSIONAL
+// ========================================
+
 async function renderHighlights() {
   const grid = document.getElementById("highlightsGrid");
+
   if (!grid) return;
 
   const manualList = typeof manualMovies !== "undefined"
@@ -77,10 +117,21 @@ async function renderHighlights() {
       Number(item.year) === Number(movie.year)
     );
 
-    return manual
+    const merged = manual
       ? { ...movie, ...manual, isManual: true }
       : { ...movie };
+
+    // ID oficial de Manas no TMDB.
+    if (
+      normalizeHighlightTitle(merged.title) === "manas"
+    ) {
+      merged.tmdbId = 1256408;
+    }
+
+    return merged;
   });
+
+  // Adicionar filmes cadastrados manualmente.
 
   manualList.forEach(manual => {
     const exists = catalog.some(movie =>
@@ -90,16 +141,26 @@ async function renderHighlights() {
     );
 
     if (!exists) {
-      catalog.push({ ...manual, isManual: true });
+      catalog.push({
+        ...manual,
+        isManual: true
+      });
     }
   });
+
+  // ========================================
+  // CALCULAR MÉDIAS
+  // ========================================
 
   const highlights = catalog
     .map(movie => ({
       ...movie,
       scoreData: getHighlightScore(movie)
     }))
-    .filter(movie => movie.scoreData !== null)
+    .filter(movie =>
+      movie.scoreData !== null &&
+      movie.scoreData.count > 0
+    )
     .sort((a, b) =>
       b.scoreData.average - a.scoreData.average
     )
@@ -108,70 +169,81 @@ async function renderHighlights() {
   grid.innerHTML = "";
 
   if (highlights.length === 0) {
-    grid.textContent = "Os destaques serão exibidos assim que houver avaliações cadastradas.";
+    grid.textContent =
+      "Os destaques serão exibidos assim que houver avaliações cadastradas.";
+
     return;
   }
 
-  await Promise.all(highlights.map(async movie => {
-    if (!movie.poster && !movie.poster_url && !movie.isManual) {
-      try {
-        const response = await fetch(
-          `${API_URL}/search?query=${encodeURIComponent(movie.title)}`
-        );
+  // ========================================
+  // CARREGAR CARTAZES DOS DESTAQUES
+  // ========================================
 
-        if (response.ok) {
-          const data = await response.json();
+  await Promise.all(
+    highlights.map(movie => loadHighlightPoster(movie))
+  );
 
-          const result = (data.results || []).find(item =>
-            normalizeHighlightTitle(item.title) ===
-              normalizeHighlightTitle(movie.title) &&
-            String(item.year) === String(movie.year)
-          );
+  // ========================================
+  // RENDERIZAR CARTÕES
+  // ========================================
 
-          if (result) {
-            movie.poster = result.poster_url;
-            movie.tmdbId = result.id;
-          }
-        }
-      } catch (error) {
-        console.error(`Erro ao carregar cartaz de ${movie.title}:`, error);
-      }
-    }
-  }));
+  grid.innerHTML = "";
 
-highlights.forEach((movie, index) => {
+  highlights.forEach((movie, index) => {
     const card = document.createElement("a");
+
     card.className = "movie-card movie-card-clickable";
 
     if (movie.isManual) {
-      card.href = `filme.html?manual=${encodeURIComponent(movie.id || movie.manualId || "")}`;
+      card.href =
+        `filme.html?manual=${encodeURIComponent(
+          movie.id || movie.manualId || ""
+        )}`;
+
     } else if (movie.tmdbId) {
       card.href = `filme.html?id=${movie.tmdbId}`;
+
     } else {
       card.href = "catalogo.html";
     }
 
+    // CARTAZ
+
     const poster = document.createElement("div");
-poster.className = "movie-poster";
+    poster.className = "movie-poster";
 
-const rank = document.createElement("span");
-rank.className = "highlight-rank";
-rank.textContent = `${index + 1}º`;
-rank.setAttribute("aria-label", `${index + 1}º lugar no ranking`);
+    const rank = document.createElement("span");
+    rank.className = "highlight-rank";
+    rank.textContent = `${index + 1}º`;
 
-poster.appendChild(rank);
+    rank.setAttribute(
+      "aria-label",
+      `${index + 1}º lugar no ranking`
+    );
 
-const posterUrl = movie.poster || movie.poster_url;
+    poster.appendChild(rank);
+
+    const posterUrl = movie.poster || movie.poster_url;
 
     if (posterUrl) {
       const image = document.createElement("img");
+
       image.src = posterUrl;
       image.alt = `Cartaz de ${movie.title}`;
       image.loading = "lazy";
+
       poster.appendChild(image);
+
     } else {
-      poster.textContent = movie.title;
+      const placeholder = document.createElement("div");
+
+      placeholder.className = "poster-placeholder";
+      placeholder.textContent = movie.title;
+
+      poster.appendChild(placeholder);
     }
+
+    // INFORMAÇÕES
 
     const info = document.createElement("div");
     info.className = "movie-info";
@@ -180,25 +252,42 @@ const posterUrl = movie.poster || movie.poster_url;
     title.textContent = movie.title;
 
     const year = document.createElement("p");
-    year.textContent = `${movie.year} · ${movie.genre}`;
+    year.textContent = `${movie.year} · ${movie.genre || "Filme brasileiro"}`;
 
     const score = document.createElement("span");
+
     score.className =
-      `movie-status review-score ${getHighlightScoreClass(movie.scoreData.average)}`;
-    score.textContent = `${Math.round(movie.scoreData.average)}/100`;
+      `movie-status review-score ${
+        getHighlightScoreClass(movie.scoreData.average)
+      }`;
+
+    score.textContent =
+      `${Math.round(movie.scoreData.average)}/100`;
 
     const count = document.createElement("p");
+
     count.className = "movie-review-count";
-    count.textContent = `${movie.scoreData.count} avaliações`;
+
+    count.textContent =
+      `${movie.scoreData.count} avaliações`;
 
     info.append(title, year, score, count);
+
     card.append(poster, info);
+
     grid.appendChild(card);
   });
 }
 
+// ========================================
+// INICIALIZAÇÃO
+// ========================================
+
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", renderHighlights);
+  document.addEventListener(
+    "DOMContentLoaded",
+    renderHighlights
+  );
 } else {
   renderHighlights();
 }

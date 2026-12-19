@@ -1084,4 +1084,132 @@ const professionalReviews = [
   weight: 3,
   reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2016/01/1735069-titulo-do-filme-deveria-ser-os-dez-mandamentos---o-pesadelo.shtml"
 },
+  // ========================================
+// MANAS (2024)
+// ========================================
+
+// ========================================
+// NOTAS PUBLICADAS — BRASIL
+// ========================================
+
+{
+  movieTitle: "Manas",
+  movieYear: 2024,
+  outlet: "Papo de Cinema",
+  critic: "Média dos críticos do veículo",
+  score: 76.6666666667,
+  scoreMax: 100,
+  originalScore: "Média aritmética: 7,67/10 (15 críticos)",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/manas/"
+},
+{
+  movieTitle: "Manas",
+  movieYear: 2024,
+  outlet: "Omelete",
+  critic: "Marcelo Forlani",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/manas-marianna-brennand-critica"
+},
+
+// ========================================
+// NOTAS EDITORIAIS — BRASIL
+// ========================================
+
+{
+  movieTitle: "Manas",
+  movieYear: 2024,
+  outlet: "Folha de S.Paulo",
+  critic: "Lúcia Monteiro",
+  editorialScore: 90,
+  weight: 3,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2025/05/manas-e-exuberante-e-triste-interpretado-por-um-elenco-muito-forte.shtml"
+},
+{
+  movieTitle: "Manas",
+  movieYear: 2024,
+  outlet: "Cineweb",
+  critic: "Neusa Barbosa",
+  editorialScore: 90,
+  weight: 2,
+  reviewUrl: "https://www.cineweb.com.br/Filmes/Ler/8935"
+},
+{
+  movieTitle: "Manas",
+  movieYear: 2024,
+  outlet: "CineFialho",
+  critic: "Marco Fialho",
+  editorialScore: 90,
+  weight: 1,
+  reviewUrl: "https://cinefialho.blogspot.com/2025/05/manas-2024-dir-marianna-brennand.html"
+},
+
+// ========================================
+// NOTAS PUBLICADAS — INTERNACIONAL
+// ========================================
+
+{
+  movieTitle: "Manas",
+  movieYear: 2024,
+  outlet: "Slant Magazine",
+  critic: "William Repass",
+  score: 50,
+  scoreMax: 100,
+  originalScore: "2/4",
+  weight: 2,
+  reviewUrl: "https://www.slantmagazine.com/film/manas-review-marianna-brennand/"
+},
+
+// ========================================
+// NOTAS EDITORIAIS — INTERNACIONAL
+// ========================================
+
+{
+  movieTitle: "Manas",
+  movieYear: 2024,
+  outlet: "The New York Times",
+  critic: "Natalia Winkelman",
+  editorialScore: 75,
+  weight: 3,
+  reviewUrl: "https://www.nytimes.com/2026/05/21/movies/manas-review.html"
+},
+{
+  movieTitle: "Manas",
+  movieYear: 2024,
+  outlet: "The New Indian Express",
+  critic: "Namrata Joshi",
+  editorialScore: 90,
+  weight: 2,
+  reviewUrl: "https://www.newindianexpress.com/amp/story/entertainment/entertainment-news/2026/May/14/internationalfeatures2026may12cinema-without-borders-children-of-a-lesser-godmanas"
+},
+{
+  movieTitle: "Manas",
+  movieYear: 2024,
+  outlet: "Rolling Stone en Español",
+  critic: "André Didyme-Dôme",
+  editorialScore: 90,
+  weight: 2,
+  reviewUrl: "https://es.rollingstone.com/critica-manas/"
+},
+{
+  movieTitle: "Manas",
+  movieYear: 2024,
+  outlet: "In Review Online",
+  critic: "Christian Craig",
+  editorialScore: 80,
+  weight: 1,
+  reviewUrl: "https://inreviewonline.com/2026/05/25/manas-review/"
+},
+{
+  movieTitle: "Manas",
+  movieYear: 2024,
+  outlet: "Cineuropa",
+  critic: "Vittoria Scarpa",
+  editorialScore: 95,
+  weight: 2,
+  reviewUrl: "https://cineuropa.org/en/newsdetail/466631/"
+},
 ];

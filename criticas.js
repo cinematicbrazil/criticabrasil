@@ -1019,4 +1019,69 @@ const professionalReviews = [
   weight: 1,
   reviewUrl: "https://clubdofilme.com.br/critica-os-farofeiros-2/"
 },
+  // ========================================
+// OS DEZ MANDAMENTOS - O FILME (2016)
+// ========================================
+
+// NOTA PUBLICADA
+
+{
+  movieTitle: "Os Dez Mandamentos - O Filme",
+  movieYear: 2016,
+  outlet: "AdoroCinema",
+  critic: "Renato Hermsdorff",
+  score: 30,
+  scoreMax: 100,
+  originalScore: "1,5/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-243091/criticas-adorocinema/"
+},
+
+// NOTAS EDITORIAIS CRÍTICABRASIL
+
+{
+  movieTitle: "Os Dez Mandamentos - O Filme",
+  movieYear: 2016,
+  outlet: "Papo de Cinema",
+  critic: "Robledo Milani",
+  editorialScore: 25,
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/os-dez-mandamentos"
+},
+{
+  movieTitle: "Os Dez Mandamentos - O Filme",
+  movieYear: 2016,
+  outlet: "Diário de Pernambuco",
+  critic: "Redação",
+  editorialScore: 65,
+  weight: 2,
+  reviewUrl: "https://www.diariodepernambuco.com.br/noticia/viver/2016/01/os-dez-mandamentos-e-mal-acabado-mas-consegue-contar-uma-historia.html"
+},
+{
+  movieTitle: "Os Dez Mandamentos - O Filme",
+  movieYear: 2016,
+  outlet: "Correio Popular",
+  critic: "João Nunes",
+  editorialScore: 55,
+  weight: 2,
+  reviewUrl: "https://correio.rac.com.br/entretenimento/os-dez-mandamentos-da-novela-para-o-cinema-1.784684"
+},
+{
+  movieTitle: "Os Dez Mandamentos - O Filme",
+  movieYear: 2016,
+  outlet: "Cinevitor",
+  critic: "Cinevitor",
+  editorialScore: 60,
+  weight: 1,
+  reviewUrl: "https://www.cinevitor.com.br/os-dez-mandamentos-o-filme/"
+},
+{
+  movieTitle: "Os Dez Mandamentos - O Filme",
+  movieYear: 2016,
+  outlet: "Folha de S.Paulo",
+  critic: "Inácio Araujo",
+  editorialScore: 30,
+  weight: 3,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2016/01/1735069-titulo-do-filme-deveria-ser-os-dez-mandamentos---o-pesadelo.shtml"
+},
 ];

@@ -1,596 +1,670 @@
-
 document.addEventListener("DOMContentLoaded", async () => {
-  const reviews =
-    typeof professionalReviews !== "undefined"
-      ? professionalReviews
-      : [];
+  try {
+    const reviews =
+      typeof professionalReviews !== "undefined" &&
+      Array.isArray(professionalReviews)
+        ? professionalReviews
+        : [];
 
-  const moviesList =
-    typeof catalog !== "undefined" && Array.isArray(catalog)
-      ? catalog
-      : [];
+    // Aceita os dois nomes utilizados pelo projeto.
+    const moviesList =
+      typeof catalog !== "undefined" && Array.isArray(catalog)
+        ? catalog
+        : typeof movies !== "undefined" && Array.isArray(movies)
+          ? movies
+          : [];
 
-  const api = typeof API_URL !== "undefined" ? API_URL : "";
+    const api = typeof API_URL !== "undefined" ? API_URL : "";
+    const MIN_MOVIES = 2;
 
-  const MIN_MOVIES = 2;
+    // Cadastro de profissionais brasileiros.
+    const BRAZILIAN_PEOPLE = {
+      actors: [
+        "Bruno Garcia", "Ghilherme Lobo", "João Bravo",
+        "Marcos Veras", "Caco Monteiro", "Júlio Machado",
+        "Rafael Raposo", "Reginaldo Myrupu",
+        "Everton Johnatan Sodré", "André Edmildo Vaz Pimentel",
+        "Wanderlei Lourinelson Wladmir", "Kayro Oliveira",
+        "Chambinho do Acordeon", "Luiz Carlos Vasconcelos",
+        "Tonico Pereira", "Joaquim Bruno", "Welinton Oliveira",
+        "Paulo Gustavo", "Rodrigo Pandolfo", "Herson Capri",
+        "Petrônio Gontijo", "Dalton Vigh", "Eduardo Galvão",
+        "César Mello", "Leonardo Franco", "Raphael Viana",
+        "Fabrício Boliveira", "Zé Mário Farias", "Julio Adrião",
+        "Michel Bercovitch", "Felipe Rocha", "Renato Prieto",
+        "Edson Celulari", "Felipe de Carolis",
+        "Mouhamed Harfouch", "Rafael Sieg", "Fábio Lago",
+        "Guilherme Winter", "Sérgio Marone", "Paulo Gorgulho",
+        "Anderson Di Rizzi", "Marcelo Mello Jr.",
+        "Charles Paraventi", "Wallie Ruy", "Rafael Portugal"
+      ],
 
-  // Cadastro de profissionais brasileiros.
-  const BRAZILIAN_PEOPLE = {
-    actors: [
-      "Bruno Garcia", "Ghilherme Lobo", "João Bravo",
-      "Marcos Veras", "Caco Monteiro", "Júlio Machado",
-      "Rafael Raposo", "Reginaldo Myrupu",
-      "Everton Johnatan Sodré", "André Edmildo Vaz Pimentel",
-      "Wanderlei Lourinelson Wladmir", "Kayro Oliveira",
-      "Chambinho do Acordeon", "Luiz Carlos Vasconcelos",
-      "Tonico Pereira", "Joaquim Bruno", "Welinton Oliveira",
-      "Paulo Gustavo", "Rodrigo Pandolfo", "Herson Capri",
-      "Petrônio Gontijo", "Dalton Vigh", "Eduardo Galvão",
-      "César Mello", "Leonardo Franco", "Raphael Viana",
-      "Fabrício Boliveira", "Zé Mário Farias", "Julio Adrião",
-      "Michel Bercovitch", "Felipe Rocha", "Renato Prieto",
-      "Edson Celulari", "Felipe de Carolis",
-      "Mouhamed Harfouch", "Rafael Sieg", "Fábio Lago",
-      "Guilherme Winter", "Sérgio Marone", "Paulo Gorgulho",
-      "Anderson Di Rizzi", "Marcelo Mello Jr.",
-      "Charles Paraventi", "Wallie Ruy", "Rafael Portugal"
-    ],
+      actresses: [
+        "Regiane Alves", "Laila Garin", "Ana Cecília Costa",
+        "Nina Medeiros", "Luciana Paes", "Rosa Peixoto",
+        "Jalmira Kaisaro", "Jussara Brito",
+        "Marta Anunciata Teles Soares", "Cláudia Ohana",
+        "Eliana Figueiredo", "Mariana Xavier", "Samantha Schmütz",
+        "Patricya Travassos", "Suely Franco", "Ilva Niño",
+        "Day Mesquita", "Beth Goulart", "Giselle Itié",
+        "Denise Del Vecchio", "Vera Zimmermann", "Glória Pires",
+        "Luciana Fregolente", "Simone Mazzer",
+        "Vanessa Gerbelli", "Fernanda Rodrigues",
+        "Camila Rodrigues", "Katiuscia Canoro", "Evelyn Castro"
+      ],
 
-    actresses: [
-      "Regiane Alves", "Laila Garin", "Ana Cecília Costa",
-      "Nina Medeiros", "Luciana Paes", "Rosa Peixoto",
-      "Jalmira Kaisaro", "Jussara Brito",
-      "Marta Anunciata Teles Soares", "Cláudia Ohana", "Eliana Figueiredo",
-      "Mariana Xavier", "Samantha Schmütz",
-      "Patricya Travassos", "Suely Franco", "Ilva Niño",
-      "Day Mesquita", "Beth Goulart", "Giselle Itié",
-      "Denise Del Vecchio", "Vera Zimmermann", "Glória Pires",
-      "Luciana Fregolente", "Simone Mazzer",
-      "Vanessa Gerbelli", "Fernanda Rodrigues",
-      "Camila Rodrigues", "Katiuscia Canoro", "Evelyn Castro"
-    ],
+      directors: [
+        "Clovis Mello", "Gabriela Amaral Almeida",
+        "Maya Da-Rin", "Roberto de Oliveira", "Jom Tob Azulay",
+        "Diogo Fontes", "Marcos Carvalho", "Susana Garcia",
+        "César Rodrigues", "Alexandre Avancini",
+        "Roberto Berliner", "Wagner de Assis", "Pedro Antônio"
+      ]
+    };
 
-    directors: [
-      "Clovis Mello", "Gabriela Amaral Almeida",
-      "Maya Da-Rin", "Roberto de Oliveira", "Jom Tob Azulay",
-      "Diogo Fontes", "Marcos Carvalho", "Susana Garcia",
-      "César Rodrigues", "Alexandre Avancini",
-      "Roberto Berliner", "Wagner de Assis", "Pedro Antônio"
-    ]
-  };
-
-  function normalize(value) {
-    return String(value || "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]/g, "");
-  }
-
-  function setText(id, value) {
-    const element = document.getElementById(id);
-    if (element) element.textContent = value;
-  }
-
-  // Médias exibidas arredondadas para números inteiros.
-  function formatScore(value) {
-    return String(Math.round(value));
-  }
-
-  function movieScore(movie) {
-    if (typeof getSharedMovieScore !== "function") return null;
-
-    const result = getSharedMovieScore(movie, reviews);
-
-    return result && Number.isFinite(result.average)
-      ? result.average
-      : null;
-  }
-
-  function reviewCount(movie) {
-    if (typeof getSharedMovieReviews !== "function") return 0;
-    return getSharedMovieReviews(movie, reviews).length;
-  }
-
-  function publicationName(review) {
-    return String(
-      review.publication ||
-      review.source ||
-      review.outlet ||
-      review.website ||
-      review.site ||
-      ""
-    ).trim();
-  }
-
-  function renderTable(id, headers, rows) {
-    const container = document.getElementById(id);
-    if (!container) return;
-
-    if (!rows.length) {
-      container.textContent = "Nenhum dado disponível.";
-      return;
+    function normalize(value) {
+      return String(value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
     }
 
-    const wrapper = document.createElement("div");
-    wrapper.className = "stats-table-wrapper";
+    function setText(id, value) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value;
+    }
 
-    const table = document.createElement("table");
-    table.className = "stats-table";
+    function formatScore(value) {
+      return String(Math.round(value));
+    }
 
-    const thead = document.createElement("thead");
-    const header = document.createElement("tr");
+    function movieScore(movie) {
+      if (typeof getSharedMovieScore !== "function") return null;
 
-    headers.forEach(label => {
-      const th = document.createElement("th");
-      th.textContent = label;
-      header.appendChild(th);
-    });
+      const result = getSharedMovieScore(movie, reviews);
 
-    thead.appendChild(header);
-    table.appendChild(thead);
+      return result && Number.isFinite(result.average)
+        ? result.average
+        : null;
+    }
 
-    const tbody = document.createElement("tbody");
+    function reviewCount(movie) {
+      if (typeof getSharedMovieReviews !== "function") return 0;
 
-    rows.forEach(row => {
-      const tr = document.createElement("tr");
+      const result = getSharedMovieReviews(movie, reviews);
+      return Array.isArray(result) ? result.length : 0;
+    }
 
-      row.forEach(value => {
-        const td = document.createElement("td");
-        td.textContent = value;
-        tr.appendChild(td);
+    function publicationName(review) {
+      return String(
+        review.publication ||
+        review.source ||
+        review.outlet ||
+        review.website ||
+        review.site ||
+        ""
+      ).trim();
+    }
+
+    function renderTable(id, headers, rows) {
+      const container = document.getElementById(id);
+      if (!container) return;
+
+      if (!rows.length) {
+        container.textContent = "Nenhum dado disponível.";
+        return;
+      }
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "stats-table-wrapper";
+
+      const table = document.createElement("table");
+      table.className = "stats-table";
+
+      const thead = document.createElement("thead");
+      const header = document.createElement("tr");
+
+      headers.forEach(label => {
+        const th = document.createElement("th");
+        th.textContent = label;
+        header.appendChild(th);
       });
 
-      tbody.appendChild(tr);
-    });
+      thead.appendChild(header);
+      table.appendChild(thead);
 
-    table.appendChild(tbody);
-    wrapper.appendChild(table);
-    container.replaceChildren(wrapper);
-  }
+      const tbody = document.createElement("tbody");
 
-  // Estilo dos cartões de profissionais.
-  const style = document.createElement("style");
+      rows.forEach(row => {
+        const tr = document.createElement("tr");
 
-  style.textContent = `
-    .professional-top-five {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 16px;
-      margin: 22px 0 30px;
+        row.forEach(value => {
+          const td = document.createElement("td");
+          td.textContent = value;
+          tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+      });
+
+      table.appendChild(tbody);
+      wrapper.appendChild(table);
+      container.replaceChildren(wrapper);
     }
 
-    .professional-card {
-      min-width: 0;
-      text-align: center;
-      border: 1px solid var(--border-color, #ddd);
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--card-bg, #fff);
-    }
+    // Estilo dos cartões de profissionais.
+    const style = document.createElement("style");
 
-    .professional-card img {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      display: block;
-      background: #eee;
-    }
-
-    .professional-card .no-photo {
-      aspect-ratio: 3 / 4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #eee;
-      color: #666;
-      font-size: 13px;
-    }
-
-    .professional-card-info {
-      padding: 12px 8px;
-    }
-
-    .professional-card-info strong {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 6px;
-    }
-
-    .professional-card-info span {
-      display: block;
-      font-size: 12px;
-      opacity: .75;
-      margin-top: 4px;
-    }
-
-    .professional-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      border-top: 1px solid var(--border-color, #ddd);
-    }
-
-    .professional-list li {
-      padding: 13px 8px;
-      border-bottom: 1px solid var(--border-color, #ddd);
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 14px;
-    }
-
-    .professional-list li:last-child {
-      border-bottom: none;
-    }
-
-    .professional-list .professional-average {
-      white-space: nowrap;
-      font-weight: 600;
-    }
-
-    @media(max-width: 700px) {
+    style.textContent = `
       .professional-top-five {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 10px;
-      }
-    }
-
-    @media(max-width: 420px) {
-      .professional-top-five {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-  `;
-
-  document.head.appendChild(style);
-
-  // Dados gerais.
-  const evaluatedMovies = moviesList
-    .map(movie => ({
-      movie,
-      score: movieScore(movie),
-      reviewCount: reviewCount(movie)
-    }))
-    .filter(item => item.score !== null);
-
-  const publicationCounts = {};
-
-  reviews.forEach(review => {
-    const name = publicationName(review);
-    if (!name) return;
-
-    const key = normalize(name);
-
-    if (!publicationCounts[key]) {
-      publicationCounts[key] = { name, count: 0 };
-    }
-
-    publicationCounts[key].count++;
-  });
-
-  const averageGeneral = evaluatedMovies.length
-    ? evaluatedMovies.reduce((sum, item) => sum + item.score, 0) /
-      evaluatedMovies.length
-    : null;
-
-  setText("total-filmes", moviesList.length);
-  setText("total-criticas", reviews.length);
-  setText("total-publicacoes", Object.keys(publicationCounts).length);
-
-  setText(
-    "media-geral",
-    averageGeneral === null ? "—" : formatScore(averageGeneral)
-  );
-
-  // Ranking dos filmes.
-  renderTable(
-    "ranking-filmes",
-    ["Posição", "Filme", "Ano", "Média", "Críticas"],
-    [...evaluatedMovies]
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 20)
-      .map((item, index) => [
-        index + 1,
-        item.movie.title || "Título não disponível",
-        item.movie.year || "—",
-        formatScore(item.score),
-        item.reviewCount
-      ])
-  );
-
-  // Ranking das publicações.
-  renderTable(
-    "ranking-publicacoes",
-    ["Posição", "Publicação", "Críticas"],
-    Object.values(publicationCounts)
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 20)
-      .map((item, index) => [
-        index + 1,
-        item.name,
-        item.count
-      ])
-  );
-
-  // Busca os créditos dos filmes.
-  async function loadCredits(movie) {
-    if (!api) return null;
-
-    try {
-      let tmdbId = movie.tmdbId;
-
-      if (!tmdbId) {
-        const searchResponse = await fetch(
-          `${api}/search?query=${encodeURIComponent(movie.title)}`
-        );
-
-        if (!searchResponse.ok) return null;
-
-        const searchData = await searchResponse.json();
-        const year = Number(movie.year || movie.release_date?.slice(0, 4));
-
-        const match = (searchData.results || []).find(result =>
-          normalize(result.title) === normalize(movie.title) &&
-          (!year || Number(result.year) === year)
-        );
-
-        if (match) tmdbId = match.id;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 16px;
+        margin: 22px 0 30px;
       }
 
-      let data = null;
-
-      if (tmdbId) {
-        const response = await fetch(`${api}/movie/${tmdbId}`);
-        if (response.ok) data = await response.json();
+      .professional-card {
+        min-width: 0;
+        text-align: center;
+        border: 1px solid var(--border-color, #ddd);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--card-bg, #fff);
       }
 
-      return {
+      .professional-card img {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        display: block;
+        background: #eee;
+      }
+
+      .professional-card .no-photo {
+        aspect-ratio: 3 / 4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eee;
+        color: #666;
+        font-size: 13px;
+      }
+
+      .professional-card-info {
+        padding: 12px 8px;
+      }
+
+      .professional-card-info strong {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 6px;
+      }
+
+      .professional-card-info span {
+        display: block;
+        font-size: 12px;
+        opacity: .75;
+        margin-top: 4px;
+      }
+
+      .professional-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        border-top: 1px solid var(--border-color, #ddd);
+      }
+
+      .professional-list li {
+        padding: 13px 8px;
+        border-bottom: 1px solid var(--border-color, #ddd);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 14px;
+      }
+
+      .professional-list li:last-child {
+        border-bottom: none;
+      }
+
+      .professional-list .professional-average {
+        white-space: nowrap;
+        font-weight: 600;
+      }
+
+      @media(max-width: 700px) {
+        .professional-top-five {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 10px;
+        }
+      }
+
+      @media(max-width: 420px) {
+        .professional-top-five {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    `;
+
+    document.head.appendChild(style);
+
+    // Dados gerais.
+    const evaluatedMovies = moviesList
+      .map(movie => ({
         movie,
         score: movieScore(movie),
-        cast: data?.castDetails || [],
-        directors: data?.directorDetails || [],
-        manualCast: movie.cast || [],
-        manualDirector: movie.director || ""
-      };
+        reviewCount: reviewCount(movie)
+      }))
+      .filter(item => item.score !== null);
 
-    } catch (error) {
-      console.warn("Erro nos créditos:", movie.title);
-      return null;
-    }
-  }
+    // Contagem de publicações.
+    const publicationCounts = {};
 
-  const credits = [];
-
-  for (let i = 0; i < moviesList.length; i += 4) {
-    const batch = moviesList.slice(i, i + 4);
-
-    const results = await Promise.all(
-      batch.map(loadCredits)
-    );
-
-    credits.push(...results.filter(Boolean));
-  }
-
-  // Constrói os rankings a partir dos profissionais cadastrados.
-  function buildRanking(category, type) {
-    const allowed = new Set(
-      BRAZILIAN_PEOPLE[category].map(normalize)
-    );
-
-    const people = new Map();
-
-    function addPerson(person, movie, score, photo, gender) {
-      const name = typeof person === "string"
-        ? person
-        : person?.name;
-
-      if (!name || !allowed.has(normalize(name))) return;
-
-      const personGender = Number(gender);
-
-      if (type === "actor" && personGender === 1) return;
-      if (type === "actress" && personGender === 2) return;
+    reviews.forEach(review => {
+      const name = publicationName(review);
+      if (!name) return;
 
       const key = normalize(name);
 
-      if (!people.has(key)) {
-        people.set(key, {
+      if (!publicationCounts[key]) {
+        publicationCounts[key] = {
           name,
-          photo: photo || null,
-          movies: new Map()
-        });
+          count: 0
+        };
       }
 
-      const entry = people.get(key);
-
-      if (!entry.photo && photo) entry.photo = photo;
-
-      // Prioriza o identificador do filme para evitar duplicidades.
-      const movieKey = String(
-        movie.tmdbId ||
-        movie.id ||
-        normalize(movie.title)
-      );
-
-      if (!entry.movies.has(movieKey)) {
-        entry.movies.set(movieKey, {
-          title: movie.title,
-          score
-        });
-      }
-    }
-
-    credits.forEach(item => {
-      if (item.score === null) return;
-
-      if (type === "director") {
-        item.directors.forEach(person => {
-          addPerson(
-            person,
-            item.movie,
-            item.score,
-            person.profile_url,
-            person.gender
-          );
-        });
-
-        const manualDirectors = String(item.manualDirector)
-          .split(/\s+e\s+/i)
-          .map(name => name.trim())
-          .filter(Boolean);
-
-        manualDirectors.forEach(name => {
-          addPerson(name, item.movie, item.score, null, null);
-        });
-
-      } else {
-        item.cast.forEach(person => {
-          addPerson(
-            person,
-            item.movie,
-            item.score,
-            person.profile_url,
-            person.gender
-          );
-        });
-
-        item.manualCast.forEach(name => {
-          addPerson(name, item.movie, item.score, null, null);
-        });
-      }
+      publicationCounts[key].count++;
     });
 
-    return [...people.values()]
-      .map(person => {
-        const associatedMovies = [...person.movies.values()];
+    // Média aritmética simples das médias dos filmes avaliados.
+    const averageGeneral = evaluatedMovies.length
+      ? evaluatedMovies.reduce(
+          (sum, item) => sum + item.score,
+          0
+        ) / evaluatedMovies.length
+      : null;
 
-        const average = associatedMovies.length
-          ? associatedMovies.reduce((sum, movie) => sum + movie.score, 0) /
-            associatedMovies.length
-          : 0;
+    setText("total-filmes", moviesList.length);
+    setText("total-criticas", reviews.length);
+    setText(
+      "total-publicacoes",
+      Object.keys(publicationCounts).length
+    );
+
+    setText(
+      "media-geral",
+      averageGeneral === null
+        ? "—"
+        : formatScore(averageGeneral)
+    );
+
+    // Ranking dos filmes.
+    renderTable(
+      "ranking-filmes",
+      ["Posição", "Filme", "Ano", "Média", "Críticas"],
+      [...evaluatedMovies]
+        .sort((a, b) =>
+          b.score - a.score ||
+          b.reviewCount - a.reviewCount
+        )
+        .slice(0, 20)
+        .map((item, index) => [
+          index + 1,
+          item.movie.title || "Título não disponível",
+          item.movie.year || "—",
+          formatScore(item.score),
+          item.reviewCount
+        ])
+    );
+
+    // Ranking das publicações.
+    renderTable(
+      "ranking-publicacoes",
+      ["Posição", "Publicação", "Críticas"],
+      Object.values(publicationCounts)
+        .sort((a, b) =>
+          b.count - a.count ||
+          a.name.localeCompare(b.name, "pt-BR")
+        )
+        .slice(0, 20)
+        .map((item, index) => [
+          index + 1,
+          item.name,
+          item.count
+        ])
+    );
+
+    // Busca os créditos dos filmes.
+    async function loadCredits(movie) {
+      if (!api) return null;
+
+      try {
+        let tmdbId = movie.tmdbId;
+
+        if (!tmdbId) {
+          const searchResponse = await fetch(
+            `${api}/search?query=${encodeURIComponent(movie.title || "")}`
+          );
+
+          if (!searchResponse.ok) return null;
+
+          const searchData = await searchResponse.json();
+
+          const year = Number(
+            movie.year ||
+            movie.release_date?.slice(0, 4)
+          );
+
+          const match = (searchData.results || []).find(result =>
+            normalize(result.title) === normalize(movie.title) &&
+            (!year || !result.year || Number(result.year) === year)
+          );
+
+          if (match) tmdbId = match.id;
+        }
+
+        let data = null;
+
+        if (tmdbId) {
+          const response = await fetch(
+            `${api}/movie/${encodeURIComponent(tmdbId)}`
+          );
+
+          if (response.ok) {
+            data = await response.json();
+          }
+        }
 
         return {
-          ...person,
-          count: associatedMovies.length,
-          average
+          movie,
+          score: movieScore(movie),
+          cast: Array.isArray(data?.castDetails)
+            ? data.castDetails
+            : [],
+          directors: Array.isArray(data?.directorDetails)
+            ? data.directorDetails
+            : [],
+          manualCast: Array.isArray(movie.cast)
+            ? movie.cast
+            : typeof movie.cast === "string"
+              ? movie.cast.split(",").map(name => name.trim())
+              : [],
+          manualDirector: movie.director || ""
         };
-      })
-      .filter(person => person.count >= MIN_MOVIES)
-      .sort((a, b) =>
-        b.count - a.count || b.average - a.average
-      );
-  }
 
-  function renderProfessionalRanking(id, ranking) {
-    const container = document.getElementById(id);
-    if (!container) return;
-
-    container.replaceChildren();
-
-    if (!ranking.length) {
-      container.textContent =
-        "Nenhum profissional confirmado com pelo menos dois filmes avaliados.";
-      return;
+      } catch (error) {
+        console.warn("Erro nos créditos:", movie.title, error);
+        return null;
+      }
     }
 
-    const topFive = ranking.slice(0, 5);
-    const remaining = ranking.slice(5);
+    const credits = [];
 
-    const cards = document.createElement("div");
-    cards.className = "professional-top-five";
+    // Requisições em lotes para reduzir a carga na API.
+    for (let i = 0; i < moviesList.length; i += 4) {
+      const batch = moviesList.slice(i, i + 4);
 
-    topFive.forEach((person, index) => {
-      const card = document.createElement("article");
-      card.className = "professional-card";
+      const results = await Promise.all(
+        batch.map(loadCredits)
+      );
 
-      if (person.photo) {
-        const img = document.createElement("img");
-        img.src = person.photo;
-        img.alt = `Fotografia de ${person.name}`;
-        img.loading = "lazy";
-        card.appendChild(img);
-      } else {
-        const noPhoto = document.createElement("div");
-        noPhoto.className = "no-photo";
-        noPhoto.textContent = "Foto indisponível";
-        card.appendChild(noPhoto);
+      credits.push(...results.filter(Boolean));
+    }
+
+    // Constrói os rankings dos profissionais cadastrados.
+    function buildRanking(category, type) {
+      const allowed = new Set(
+        BRAZILIAN_PEOPLE[category].map(normalize)
+      );
+
+      const people = new Map();
+
+      function addPerson(person, movie, score, photo, gender) {
+        const name = typeof person === "string"
+          ? person.trim()
+          : person?.name;
+
+        if (!name || !allowed.has(normalize(name))) return;
+
+        const personGender = Number(gender);
+
+        // TMDB: 1 = feminino; 2 = masculino.
+        if (type === "actor" && personGender === 1) return;
+        if (type === "actress" && personGender === 2) return;
+
+        const key = normalize(name);
+
+        if (!people.has(key)) {
+          people.set(key, {
+            name,
+            photo: photo || null,
+            movies: new Map()
+          });
+        }
+
+        const entry = people.get(key);
+
+        if (!entry.photo && photo) {
+          entry.photo = photo;
+        }
+
+        // Identifica o filme por ID ou pela combinação título + ano.
+        const movieKey = String(
+          movie.tmdbId ||
+          movie.id ||
+          `${normalize(movie.title)}-${movie.year || ""}`
+        );
+
+        if (!entry.movies.has(movieKey)) {
+          entry.movies.set(movieKey, {
+            title: movie.title,
+            year: movie.year,
+            score
+          });
+        }
       }
 
-      const info = document.createElement("div");
-      info.className = "professional-card-info";
+      credits.forEach(item => {
+        if (item.score === null) return;
 
-      const name = document.createElement("strong");
-      name.textContent = `${index + 1}. ${person.name}`;
+        if (type === "director") {
+          item.directors.forEach(person => {
+            addPerson(
+              person,
+              item.movie,
+              item.score,
+              person.profile_url,
+              person.gender
+            );
+          });
 
-      const films = document.createElement("span");
-      films.textContent =
-        `${person.count} filmes avaliados`;
+          const manualDirectors = String(item.manualDirector)
+            .split(/\s+e\s+/i)
+            .map(name => name.trim())
+            .filter(Boolean);
 
-      const average = document.createElement("span");
-      average.textContent =
-        `Média: ${formatScore(person.average)}`;
+          manualDirectors.forEach(name => {
+            addPerson(
+              name,
+              item.movie,
+              item.score,
+              null,
+              null
+            );
+          });
 
-      info.append(name, films, average);
-      card.appendChild(info);
-      cards.appendChild(card);
-    });
+        } else {
+          item.cast.forEach(person => {
+            addPerson(
+              person,
+              item.movie,
+              item.score,
+              person.profile_url,
+              person.gender
+            );
+          });
 
-    container.appendChild(cards);
-
-    if (remaining.length) {
-      const heading = document.createElement("h3");
-      heading.textContent = "Demais profissionais";
-      heading.style.margin = "25px 0 12px";
-
-      const list = document.createElement("ol");
-      list.className = "professional-list";
-      list.start = 6;
-
-      remaining.forEach(person => {
-        const li = document.createElement("li");
-
-        const name = document.createElement("span");
-        name.textContent =
-          `${person.name} — ${person.count} filmes`;
-
-        const average = document.createElement("span");
-        average.className = "professional-average";
-        average.textContent = formatScore(person.average);
-
-        li.append(name, average);
-        list.appendChild(li);
+          item.manualCast.forEach(name => {
+            addPerson(
+              name,
+              item.movie,
+              item.score,
+              null,
+              null
+            );
+          });
+        }
       });
 
-      container.append(heading, list);
+      return [...people.values()]
+        .map(person => {
+          const associatedMovies = [...person.movies.values()];
+
+          const average = associatedMovies.length
+            ? associatedMovies.reduce(
+                (sum, movie) => sum + movie.score,
+                0
+              ) / associatedMovies.length
+            : 0;
+
+          return {
+            ...person,
+            count: associatedMovies.length,
+            average
+          };
+        })
+        .filter(person => person.count >= MIN_MOVIES)
+        // Primeiro a maior média; quantidade de filmes desempata.
+        .sort((a, b) =>
+          b.average - a.average ||
+          b.count - a.count ||
+          a.name.localeCompare(b.name, "pt-BR")
+        );
     }
+
+    function renderProfessionalRanking(id, ranking) {
+      const container = document.getElementById(id);
+      if (!container) return;
+
+      container.replaceChildren();
+
+      if (!ranking.length) {
+        container.textContent =
+          "Nenhum profissional confirmado com pelo menos dois filmes avaliados.";
+        return;
+      }
+
+      const topFive = ranking.slice(0, 5);
+      const remaining = ranking.slice(5);
+
+      const cards = document.createElement("div");
+      cards.className = "professional-top-five";
+
+      topFive.forEach((person, index) => {
+        const card = document.createElement("article");
+        card.className = "professional-card";
+
+        if (person.photo) {
+          const img = document.createElement("img");
+          img.src = person.photo;
+          img.alt = `Fotografia de ${person.name}`;
+          img.loading = "lazy";
+          card.appendChild(img);
+        } else {
+          const noPhoto = document.createElement("div");
+          noPhoto.className = "no-photo";
+          noPhoto.textContent = "Foto indisponível";
+          card.appendChild(noPhoto);
+        }
+
+        const info = document.createElement("div");
+        info.className = "professional-card-info";
+
+        const name = document.createElement("strong");
+        name.textContent = `${index + 1}. ${person.name}`;
+
+        const films = document.createElement("span");
+        films.textContent =
+          `${person.count} filmes avaliados`;
+
+        const average = document.createElement("span");
+        average.textContent =
+          `Média: ${formatScore(person.average)}`;
+
+        info.append(name, films, average);
+        card.appendChild(info);
+        cards.appendChild(card);
+      });
+
+      container.appendChild(cards);
+
+      if (remaining.length) {
+        const heading = document.createElement("h3");
+        heading.textContent = "Demais profissionais";
+        heading.style.margin = "25px 0 12px";
+
+        const list = document.createElement("ol");
+        list.className = "professional-list";
+        list.start = 6;
+
+        remaining.forEach(person => {
+          const li = document.createElement("li");
+
+          const name = document.createElement("span");
+          name.textContent =
+            `${person.name} — ${person.count} filmes`;
+
+          const average = document.createElement("span");
+          average.className = "professional-average";
+          average.textContent = formatScore(person.average);
+
+          li.append(name, average);
+          list.appendChild(li);
+        });
+
+        container.append(heading, list);
+      }
+    }
+
+    renderProfessionalRanking(
+      "ranking-atores",
+      buildRanking("actors", "actor")
+    );
+
+    renderProfessionalRanking(
+      "ranking-atrizes",
+      buildRanking("actresses", "actress")
+    );
+
+    renderProfessionalRanking(
+      "ranking-diretores",
+      buildRanking("directors", "director")
+    );
+
+    window.criticabrasilStatistics = {
+      evaluatedMovies,
+      movieCredits: credits,
+      reviews,
+      publicationCounts,
+      averageGeneral
+    };
+
+    console.log("Estatísticas do CríticaBrasil carregadas.", {
+      filmes: moviesList.length,
+      filmesAvaliados: evaluatedMovies.length,
+      criticas: reviews.length,
+      publicacoes: Object.keys(publicationCounts).length,
+      creditos: credits.length
+    });
+
+  } catch (error) {
+    console.error("Erro ao carregar estatísticas:", error);
+
+    document.querySelectorAll(".stats-loading").forEach(element => {
+      element.textContent =
+        "Não foi possível carregar estas estatísticas. Tente atualizar a página.";
+      element.classList.add("stats-error");
+    });
   }
-
-  renderProfessionalRanking(
-    "ranking-atores",
-    buildRanking("actors", "actor")
-  );
-
-  renderProfessionalRanking(
-    "ranking-atrizes",
-    buildRanking("actresses", "actress")
-  );
-
-  renderProfessionalRanking(
-    "ranking-diretores",
-    buildRanking("directors", "director")
-  );
-
-  window.criticabrasilStatistics = {
-    evaluatedMovies,
-    movieCredits: credits,
-    reviews,
-    publicationCounts
-  };
-
-  console.log("Estatísticas do CríticaBrasil carregadas.", {
-    filmes: moviesList.length,
-    filmesAvaliados: evaluatedMovies.length,
-    créditos: credits.length
-  });
 });

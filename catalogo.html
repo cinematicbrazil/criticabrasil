@@ -11,7 +11,7 @@
 </head>
 
 <body>
-  
+
 <header class="header">
   <div class="container nav-container">
 
@@ -27,68 +27,73 @@
       <a href="index.html">Início</a>
       <a href="catalogo.html" class="active">Catálogo</a>
       <a href="index.html#sobre">Sobre</a>
+      <a href="metodologia.html">Metodologia</a>
     </nav>
 
   </div>
 </header>
 
-  <main>
-    <section class="catalog-section">
-      <div class="container">
+<main>
+  <section class="catalog-section">
+    <div class="container">
 
-        <div class="section-heading">
-          <h1>Catálogo de filmes</h1>
-          <p>Explore os filmes brasileiros e descubra o que a crítica especializada está dizendo.</p>
-        </div>
-
-        <div class="catalog-search">
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="Buscar filme ou diretor..."
-            aria-label="Buscar filmes"
-          >
-
-          <select id="genreFilter" aria-label="Filtrar por gênero">
-            <option value="">Todos os gêneros</option>
-          </select>
-
-          <select id="yearFilter" aria-label="Filtrar por ano">
-            <option value="">Todos os anos</option>
-          </select>
-        </div>
-
-        <div id="movieGrid" class="movie-grid"></div>
-
+      <div class="section-heading">
+        <h1>Catálogo de filmes</h1>
+        <p>Explore os filmes brasileiros e descubra o que a crítica especializada está dizendo.</p>
       </div>
-    </section>
-  </main>
 
-  <!-- RODAPÉ -->
-  <footer class="footer">
-    <div class="container footer-content">
+      <div class="catalog-search">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Buscar filme ou diretor..."
+          aria-label="Buscar filmes"
+        >
 
-      <a href="index.html" class="footer-brand">
-        CB<span>.</span> CríticaBrasil
-      </a>
+        <select id="genreFilter" aria-label="Filtrar por gênero">
+          <option value="">Todos os gêneros</option>
+        </select>
 
-      <p>O cinema brasileiro sob o olhar da crítica.</p>
+        <select id="yearFilter" aria-label="Filtrar por ano">
+          <option value="">Todos os anos</option>
+        </select>
+      </div>
 
-      <a href="politica.html" class="footer-policy">
-        Política e Direitos Autorais
-      </a>
-
-      <span>
-        © 2026 CríticaBrasil. Projeto independente e sem fins lucrativos.
-      </span>
+      <div id="movieGrid" class="movie-grid"></div>
 
     </div>
-  </footer>
+  </section>
+</main>
 
- <script src="filmes-manuais.js"></script>
+<!-- RODAPÉ -->
+<footer class="footer">
+  <div class="container footer-content">
+
+    <a href="index.html" class="footer-brand">
+      CB<span>.</span> CríticaBrasil
+    </a>
+
+    <p>O cinema brasileiro sob o olhar da crítica.</p>
+
+    <a href="politica.html" class="footer-policy">
+      Política e Direitos Autorais
+    </a>
+
+    <a href="metodologia.html" class="footer-policy">
+      Metodologia
+    </a>
+
+    <span>
+      © 2026 CríticaBrasil. Projeto independente e sem fins lucrativos.
+    </span>
+
+  </div>
+</footer>
+
+<script src="filmes-manuais.js"></script>
 <script src="criticas.js?v=5"></script>
 <script src="calculo-notas.js?v=1"></script>
 <script src="script.js?v=20261220"></script>
-  
+
 </body>
 </html>

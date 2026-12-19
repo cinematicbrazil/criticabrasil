@@ -1245,4 +1245,74 @@ reviewUrl: "https://www.omelete.com.br/filmes/criticas/manas-marianna-brennand-c
     weight: 2,
     reviewUrl: "https://www.papodecinema.com.br/filmes/fala-serio-mae/critica/"
   },
+    // ========================================
+  // A FEBRE (2020) — CRÍTICAS INTERNACIONAIS
+  // ========================================
+
+  {
+    movieTitle: "A Febre",
+    movieYear: 2020,
+    outlet: "Film Review Daily",
+    critic: "Mansel Stimpson",
+    score: 80,
+    scoreMax: 100,
+    originalScore: "4/5 estrelas",
+    weight: 1,
+    reviewUrl: "https://www.filmreviewdaily.com/all-reviews/the-fever"
+  },
+  {
+    movieTitle: "A Febre",
+    movieYear: 2020,
+    outlet: "CineVue",
+    critic: "Christopher Machell",
+    score: 100,
+    scoreMax: 100,
+    originalScore: "5/5 estrelas",
+    weight: 1,
+    reviewUrl: "https://www.newwavefilms.co.uk/films/the-fever/"
+  },
+  {
+    movieTitle: "A Febre",
+    movieYear: 2020,
+    outlet: "The Upcoming",
+    critic: "Joe Milo",
+    score: 80,
+    scoreMax: 100,
+    originalScore: "4/5 estrelas",
+    weight: 1,
+    reviewUrl: "https://www.newwavefilms.co.uk/films/the-fever/"
+  },
+  {
+movieTitle: "A Febre",
+movieYear: 2020,
+outlet: "AdoroCinema",
+critic: "Francisco Russo",
+score: 60,
+scoreMax: 100,
+originalScore: "3,0/5",
+weight: 2,
+reviewUrl: "https://www.adorocinema.com/filmes/filme-263846/criticas-adorocinema/"
+},
+{
+movieTitle: "A Febre",
+movieYear: 2020,
+outlet: "Papo de Cinema",
+critic: "Média dos críticos do veículo",
+score: 74,
+scoreMax: 100,
+originalScore: "Média: 7,4/10",
+weight: 2,
+reviewUrl: "https://www.papodecinema.com.br/filmes/a-febre/critica/null"
+},
+{
+movieTitle: "A Febre",
+movieYear: 2020,
+outlet: "Cineplayers",
+critic: "Média dos editores",
+score: 84,
+scoreMax: 100,
+originalScore: "Média: 8,4/10",
+weight: 1,
+reviewUrl: "https://alive.cineplayers.com/filmes/febre-a"
+},
 ];

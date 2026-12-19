@@ -2971,7 +2971,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
   {
     movieTitle: "A Sombra do Pai",
-    movieYear: 2018,
+    movieYear: 2019,
     outlet: "AdoroCinema",
     critic: "Bruno Carmelo",
     score: 70,
@@ -2982,7 +2982,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   },
   {
     movieTitle: "A Sombra do Pai",
-    movieYear: 2018,
+    movieYear: 2019,
     outlet: "Folha de S.Paulo",
     critic: "Naief Haddad",
     editorialScore: 90,
@@ -2993,7 +2993,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   },
   {
     movieTitle: "A Sombra do Pai",
-    movieYear: 2018,
+    movieYear: 2019,
     outlet: "Cineweb",
     critic: "Neusa Barbosa",
     editorialScore: 90,
@@ -3004,7 +3004,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   },
   {
     movieTitle: "A Sombra do Pai",
-    movieYear: 2018,
+    movieYear: 2019,
     outlet: "OQVer",
     critic: "Fátima Gigliotti",
     editorialScore: 85,
@@ -3015,7 +3015,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   },
   {
     movieTitle: "A Sombra do Pai",
-    movieYear: 2018,
+    movieYear: 2019,
     outlet: "Veja SP",
     critic: "Miguel Barbieri Jr.",
     editorialScore: 45,
@@ -3026,7 +3026,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   },
   {
     movieTitle: "A Sombra do Pai",
-    movieYear: 2018,
+    movieYear: 2019,
     outlet: "VEJA",
     critic: "Isabela Boscov",
     editorialScore: 70,
@@ -3037,7 +3037,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   },
   {
     movieTitle: "A Sombra do Pai",
-    movieYear: 2018,
+    movieYear: 2019,
     outlet: "Terra",
     critic: "Luiz Zanin Oricchio",
     editorialScore: 85,
@@ -3048,7 +3048,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   },
   {
     movieTitle: "A Sombra do Pai",
-    movieYear: 2018,
+    movieYear: 2019,
     outlet: "Papo de Cinema",
     critic: "Marcelo Müller",
     editorialScore: 85,
@@ -3063,7 +3063,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
   {
     movieTitle: "A Sombra do Pai",
-    movieYear: 2018,
+    movieYear: 2019,
     outlet: "Variety",
     critic: "Dennis Harvey",
     editorialScore: 80,
@@ -3074,7 +3074,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   },
   {
     movieTitle: "A Sombra do Pai",
-    movieYear: 2018,
+    movieYear: 2019,
     outlet: "The Hollywood Reporter",
     critic: "Clarence Tsui",
     editorialScore: 85,
@@ -3085,7 +3085,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   },
   {
     movieTitle: "A Sombra do Pai",
-    movieYear: 2018,
+    movieYear: 2019,
     outlet: "CGMagazine",
     critic: "Brendan Frye",
     score: 85,
@@ -3096,7 +3096,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   },
   {
     movieTitle: "A Sombra do Pai",
-    movieYear: 2018,
+    movieYear: 2019,
     outlet: "Horror Nonna",
     critic: "Alexandra Heller-Nicholas",
     editorialScore: 90,

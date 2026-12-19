@@ -681,4 +681,179 @@ const professionalReviews = [
   weight: 1,
   reviewUrl: "https://www.planocritico.com/critica-homem-com-h/"
 },
+  // ========================================
+// O AUTO DA COMPADECIDA 2 (2024)
+// ========================================
+
+// NOTAS PUBLICADAS
+
+{
+  movieTitle: "O Auto da Compadecida 2",
+  movieYear: 2024,
+  outlet: "Papo de Cinema",
+  critic: "Média dos críticos do veículo",
+  score: 55.4545454545,
+  scoreMax: 100,
+  originalScore: "Média calculada: 5,54545/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/o-auto-da-compadecida-2/"
+},
+{
+  movieTitle: "O Auto da Compadecida 2",
+  movieYear: 2024,
+  outlet: "AdoroCinema",
+  critic: "Aline Pereira",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "3,5/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-314577/criticas-adorocinema/"
+},
+{
+  movieTitle: "O Auto da Compadecida 2",
+  movieYear: 2024,
+  outlet: "Omelete",
+  critic: "Marcelo Hessel",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/o-auto-da-compadecida-2-critica"
+},
+{
+  movieTitle: "O Auto da Compadecida 2",
+  movieYear: 2024,
+  outlet: "CineCríticas",
+  critic: "Aldo",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 1,
+  reviewUrl: "https://cinecriticas.com.br/filme/o-auto-da-compadecida-2/"
+},
+{
+  movieTitle: "O Auto da Compadecida 2",
+  movieYear: 2024,
+  outlet: "Leitura Fílmica",
+  critic: "Eduardo Kaneco",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "3,5/5",
+  weight: 1,
+  reviewUrl: "https://leiturafilmica.com.br/o-auto-da-compadecida-2/"
+},
+{
+  movieTitle: "O Auto da Compadecida 2",
+  movieYear: 2024,
+  outlet: "Oxente Pipoca",
+  critic: "Ávila Oliveira",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 1,
+  reviewUrl: "https://www.oxentepipoca.com.br/post/cr%C3%ADtica-o-auto-da-compadecida-2"
+},
+{
+  movieTitle: "O Auto da Compadecida 2",
+  movieYear: 2024,
+  outlet: "Enlatado",
+  critic: "Igor Pinheiro",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 1,
+  reviewUrl: "https://enlatado.com.br/2024/12/"
+},
+{
+  movieTitle: "O Auto da Compadecida 2",
+  movieYear: 2024,
+  outlet: "Filmes e Filmes",
+  critic: "Victor Russo",
+  score: 50,
+  scoreMax: 100,
+  originalScore: "2,5/5",
+  weight: 1,
+  reviewUrl: "https://filmesefilmes.com/Publicacao.aspx?id=556417"
+},
+{
+  movieTitle: "O Auto da Compadecida 2",
+  movieYear: 2024,
+  outlet: "Diário dos Filmes",
+  critic: "Gabriel Santana",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 1,
+  reviewUrl: "https://www.diariodosfilmes.com/critica/o-auto-da-compadecida-2-critica"
+},
+{
+  movieTitle: "O Auto da Compadecida 2",
+  movieYear: 2024,
+  outlet: "Vertentes do Cinema",
+  critic: "Vitor Velloso",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 1,
+  reviewUrl: "https://vertentesdocinema.com/o-auto-da-compadecida-2/"
+},
+{
+  movieTitle: "O Auto da Compadecida 2",
+  movieYear: 2024,
+  outlet: "Rapsódia Boêmia",
+  critic: "Lucas Ravazzano",
+  score: 50,
+  scoreMax: 100,
+  originalScore: "5/10",
+  weight: 1,
+  reviewUrl: "https://www.rapsodiaboemia.com/2024/12/critica-o-auto-da-compadecida-2.html"
+},
+
+// NOTAS EDITORIAIS CRÍTICABRASIL
+
+{
+  movieTitle: "O Auto da Compadecida 2",
+  movieYear: 2024,
+  outlet: "VEJA",
+  critic: "Kelly Miyashiro",
+  editorialScore: 70,
+  weight: 3,
+  reviewUrl: "https://veja.abril.com.br/coluna/em-cartaz/o-auto-da-compadecida-2-encara-o-desafio-de-se-criar-sequencias-e-falha/"
+},
+{
+  movieTitle: "O Auto da Compadecida 2",
+  movieYear: 2024,
+  outlet: "Diário de Cuiabá (Folhapress)",
+  critic: "Inácio Araujo",
+  editorialScore: 45,
+  weight: 2,
+  reviewUrl: "https://www.diariodecuiaba.com.br/ilustrado/o-auto-da-compadecida-2-nao-funciona-tao-bem-quanto-a-versao-original/698368"
+},
+{
+  movieTitle: "O Auto da Compadecida 2",
+  movieYear: 2024,
+  outlet: "Jornal do Commercio",
+  critic: "Emannuel Bento",
+  editorialScore: 45,
+  weight: 2,
+  reviewUrl: "https://jc.uol.com.br/cultura/2024/12/19/o-auto-da-compadecida-2-traz-temas-interessantes-mas-nao-arranca-risadas.html"
+},
+{
+  movieTitle: "O Auto da Compadecida 2",
+  movieYear: 2024,
+  outlet: "Isabela Boscov",
+  critic: "Isabela Boscov",
+  editorialScore: 40,
+  weight: 2,
+  reviewUrl: "https://www.youtube.com/watch?v=UYo9eHVtCjE"
+},
+{
+  movieTitle: "O Auto da Compadecida 2",
+  movieYear: 2024,
+  outlet: "Revista Algomais",
+  critic: "Wanderley Andrade",
+  editorialScore: 75,
+  weight: 1,
+  reviewUrl: "https://algomais.com/o-auto-da-compadecida-2-critica/"
+},
 ];

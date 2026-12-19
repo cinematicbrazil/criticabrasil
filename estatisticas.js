@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         "Clovis Mello", "Gabriela Amaral Almeida",
         "Maya Da-Rin", "Roberto de Oliveira", "Jom Tob Azulay",
         "Diogo Fontes", "Marcos Carvalho", "Susana Garcia",
-        "César Rodrigues", "Alexandre Avancini", "Roberto Santucci"
+        "César Rodrigues", "Alexandre Avancini", "Roberto Santucci",
         "Roberto Berliner", "Wagner de Assis", "Pedro Antônio"
       ],
     };

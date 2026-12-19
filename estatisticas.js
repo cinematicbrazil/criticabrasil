@@ -16,7 +16,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const api = typeof API_URL !== "undefined" ? API_URL : "";
     const MIN_MOVIES = 2;
 
-    // Cadastro de profissionais brasileiros.
+    // Cadastro de exceções e correções manuais.
+    // Profissionais com ID no TMDB também podem ser identificados automaticamente.
     const BRAZILIAN_PEOPLE = {
       actors: [
         "Bruno Garcia", "Ghilherme Lobo", "João Bravo",
@@ -309,10 +310,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const key = normalize(name);
 
       if (!publicationCounts[key]) {
-        publicationCounts[key] = {
-          name,
-          count: 0
-        };
+        publicationCounts[key] = { name, count: 0 };
       }
 
       publicationCounts[key].count++;
@@ -328,26 +326,18 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     setText("total-filmes", moviesList.length);
     setText("total-criticas", reviews.length);
-    setText(
-      "total-publicacoes",
-      Object.keys(publicationCounts).length
-    );
-
+    setText("total-publicacoes", Object.keys(publicationCounts).length);
     setText(
       "media-geral",
-      averageGeneral === null
-        ? "—"
-        : formatScore(averageGeneral)
+      averageGeneral === null ? "—" : formatScore(averageGeneral)
     );
 
-    // Ranking dos filmes: somente os dez primeiros.
     renderTable(
       "ranking-filmes",
       ["Posição", "Filme", "Ano", "Média", "Críticas"],
       [...evaluatedMovies]
         .sort((a, b) =>
-          b.score - a.score ||
-          b.reviewCount - a.reviewCount
+          b.score - a.score || b.reviewCount - a.reviewCount
         )
         .slice(0, 10)
         .map((item, index) => [
@@ -359,7 +349,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         ])
     );
 
-    // Ranking das publicações: somente as dez primeiras.
     renderTable(
       "ranking-publicacoes",
       ["Posição", "Publicação", "Críticas"],
@@ -369,11 +358,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           a.name.localeCompare(b.name, "pt-BR")
         )
         .slice(0, 10)
-        .map((item, index) => [
-          index + 1,
-          item.name,
-          item.count
-        ])
+        .map((item, index) => [index + 1, item.name, item.count])
     );
 
     // Busca os créditos dos filmes.
@@ -391,10 +376,8 @@ document.addEventListener("DOMContentLoaded", async () => {
           if (!searchResponse.ok) return null;
 
           const searchData = await searchResponse.json();
-
           const year = Number(
-            movie.year ||
-            movie.release_date?.slice(0, 4)
+            movie.year || movie.release_date?.slice(0, 4)
           );
 
           const match = (searchData.results || []).find(result =>
@@ -412,17 +395,13 @@ document.addEventListener("DOMContentLoaded", async () => {
             `${api}/movie/${encodeURIComponent(tmdbId)}`
           );
 
-          if (response.ok) {
-            data = await response.json();
-          }
+          if (response.ok) data = await response.json();
         }
 
         return {
           movie,
           score: movieScore(movie),
-          cast: Array.isArray(data?.castDetails)
-            ? data.castDetails
-            : [],
+          cast: Array.isArray(data?.castDetails) ? data.castDetails : [],
           directors: Array.isArray(data?.directorDetails)
             ? data.directorDetails
             : [],
@@ -445,52 +424,89 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Requisições em lotes para reduzir a carga na API.
     for (let i = 0; i < moviesList.length; i += 4) {
       const batch = moviesList.slice(i, i + 4);
-
-      const results = await Promise.all(
-        batch.map(loadCredits)
-      );
-
+      const results = await Promise.all(batch.map(loadCredits));
       credits.push(...results.filter(Boolean));
     }
 
-    // Constrói os rankings dos profissionais cadastrados.
-    function buildRanking(category, type) {
-      const allowed = new Set(
+    // Cache das consultas individuais ao TMDB.
+    const personDataCache = new Map();
+
+    async function getPersonData(personId) {
+      if (!personId) return null;
+
+      if (!personDataCache.has(personId)) {
+        const promise = fetch(
+          `${api}/person/${encodeURIComponent(personId)}`
+        )
+          .then(response => {
+            if (!response.ok) return null;
+            return response.json();
+          })
+          .catch(error => {
+            console.warn("Erro ao consultar profissional:", personId, error);
+            return null;
+          });
+
+        personDataCache.set(personId, promise);
+      }
+
+      return personDataCache.get(personId);
+    }
+
+    function isBrazilianBirthplace(place) {
+      return /\b(brasil|brazil)\b/i.test(String(place || ""));
+    }
+
+    // Identifica profissionais brasileiros e monta os rankings.
+    async function buildRanking(category, type) {
+      const manualNames = new Set(
         BRAZILIAN_PEOPLE[category].map(normalize)
       );
 
       const people = new Map();
 
-      function addPerson(person, movie, score, photo, gender) {
-        const name = typeof person === "string"
-          ? person.trim()
-          : person?.name;
+      function addPerson(person, movie, score, isManual = false) {
+        const isObject = typeof person === "object" && person !== null;
+        const name = String(
+          isObject ? person.name || "" : person || ""
+        ).trim();
 
-        if (!name || !allowed.has(normalize(name))) return;
+        if (!name) return;
 
-        const personGender = Number(gender);
+        const id = isObject && person.id
+          ? String(person.id)
+          : null;
 
-        // TMDB: 1 = feminino; 2 = masculino.
-        if (type === "actor" && personGender === 1) return;
-        if (type === "actress" && personGender === 2) return;
+        // Créditos manuais sem ID precisam estar no cadastro de exceções.
+        if (!id && (!isManual || !manualNames.has(normalize(name)))) {
+          return;
+        }
 
-        const key = normalize(name);
+        const gender = Number(isObject ? person.gender : 0);
+        const isManualBrazilian = manualNames.has(normalize(name));
+
+        // O gênero dos profissionais com ID será validado após consultar
+        // os detalhes completos no endpoint /person do Worker.
+
+        const key = id ? `tmdb-${id}` : `manual-${normalize(name)}`;
 
         if (!people.has(key)) {
           people.set(key, {
+            id,
             name,
-            photo: photo || null,
+            photo: isObject ? person.profile_url || null : null,
+            gender,
+            manual: isManualBrazilian,
             movies: new Map()
           });
         }
 
         const entry = people.get(key);
 
-        if (!entry.photo && photo) {
-          entry.photo = photo;
+        if (!entry.photo && isObject && person.profile_url) {
+          entry.photo = person.profile_url;
         }
 
-        // Identifica o filme por ID ou pela combinação título + ano.
         const movieKey = String(
           movie.tmdbId ||
           movie.id ||
@@ -511,63 +527,75 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (type === "director") {
           item.directors.forEach(person => {
-            addPerson(
-              person,
-              item.movie,
-              item.score,
-              person.profile_url,
-              person.gender
-            );
+            addPerson(person, item.movie, item.score);
           });
 
-          const manualDirectors = String(item.manualDirector)
+          String(item.manualDirector)
             .split(/\s+e\s+/i)
             .map(name => name.trim())
-            .filter(Boolean);
-
-          manualDirectors.forEach(name => {
-            addPerson(
-              name,
-              item.movie,
-              item.score,
-              null,
-              null
-            );
-          });
+            .filter(Boolean)
+            .forEach(name => {
+              addPerson(name, item.movie, item.score, true);
+            });
 
         } else {
           item.cast.forEach(person => {
-            addPerson(
-              person,
-              item.movie,
-              item.score,
-              person.profile_url,
-              person.gender
-            );
+            addPerson(person, item.movie, item.score);
           });
 
           item.manualCast.forEach(name => {
-            addPerson(
-              name,
-              item.movie,
-              item.score,
-              null,
-              null
-            );
+            addPerson(name, item.movie, item.score, true);
           });
         }
       });
 
-      return [...people.values()]
+      // Só consulta a nacionalidade de quem já tem dois filmes avaliados.
+      const candidates = [...people.values()].filter(
+        person => person.movies.size >= MIN_MOVIES
+      );
+
+      const verified = [];
+
+      for (let i = 0; i < candidates.length; i += 4) {
+        const batch = candidates.slice(i, i + 4);
+
+        const results = await Promise.all(
+          batch.map(async person => {
+            // A lista existente funciona como exceção para brasileiros
+            // cujo local de nascimento não esteja registrado no TMDB.
+            if (person.manual) return person;
+            if (!person.id) return null;
+
+            const details = await getPersonData(person.id);
+            if (!details) return null;
+
+            if (!isBrazilianBirthplace(details.place_of_birth)) {
+              return null;
+            }
+
+            const gender = Number(details.gender || person.gender || 0);
+
+            if (type === "actor" && gender !== 2) return null;
+            if (type === "actress" && gender !== 1) return null;
+
+            person.gender = gender;
+            person.name = details.name || person.name;
+            person.photo = details.profile_url || person.photo;
+
+            return person;
+          })
+        );
+
+        verified.push(...results.filter(Boolean));
+      }
+
+      return verified
         .map(person => {
           const associatedMovies = [...person.movies.values()];
-
-          const average = associatedMovies.length
-            ? associatedMovies.reduce(
-                (sum, movie) => sum + movie.score,
-                0
-              ) / associatedMovies.length
-            : 0;
+          const average = associatedMovies.reduce(
+            (sum, movie) => sum + movie.score,
+            0
+          ) / associatedMovies.length;
 
           return {
             ...person,
@@ -583,7 +611,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         );
     }
 
-    // Exibe cinco cartões e uma barra de pesquisa em todos os rankings.
+    // Exibe cinco cartões e uma barra de pesquisa.
     function renderProfessionalRanking(id, ranking) {
       const container = document.getElementById(id);
       if (!container) return;
@@ -592,19 +620,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       if (!ranking.length) {
         container.textContent =
-          "Nenhum profissional confirmado com pelo menos dois filmes avaliados.";
+          "Nenhum profissional identificado com pelo menos dois filmes avaliados.";
         return;
       }
 
       const topFive = ranking.slice(0, 5);
-
-      // Quando existem mais de cinco nomes, pesquisa os restantes.
-      // Quando existem cinco ou menos, permite pesquisar todos.
       const searchablePeople = ranking.length > 5
         ? ranking.slice(5)
         : ranking;
 
-      // Cartões dos cinco primeiros.
       const cards = document.createElement("div");
       cards.className = "professional-top-five";
 
@@ -632,12 +656,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         name.textContent = `${index + 1}. ${person.name}`;
 
         const films = document.createElement("span");
-        films.textContent =
-          `${person.count} filmes avaliados`;
+        films.textContent = `${person.count} filmes avaliados`;
 
         const average = document.createElement("span");
-        average.textContent =
-          `Média: ${formatScore(person.average)}`;
+        average.textContent = `Média: ${formatScore(person.average)}`;
 
         info.append(name, films, average);
         card.appendChild(info);
@@ -646,7 +668,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       container.appendChild(cards);
 
-      // Barra de pesquisa: agora sempre aparece.
       const searchArea = document.createElement("div");
       searchArea.className = "professional-search-area";
 
@@ -657,10 +678,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       search.type = "search";
       search.className = "professional-search";
       search.placeholder = "Digite o nome do profissional...";
-      search.setAttribute(
-        "aria-label",
-        "Pesquisar profissionais"
-      );
+      search.setAttribute("aria-label", "Pesquisar profissionais");
 
       const list = document.createElement("ol");
       list.className = "professional-list";
@@ -668,7 +686,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       function showResults() {
         const query = normalize(search.value.trim());
-
         list.replaceChildren();
 
         if (!query) {
@@ -699,8 +716,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             const average = document.createElement("span");
             average.className = "professional-average";
-            average.textContent =
-              formatScore(item.person.average);
+            average.textContent = formatScore(item.person.average);
 
             li.append(name, average);
             list.appendChild(li);
@@ -711,32 +727,33 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
 
       search.addEventListener("input", showResults);
-
       searchArea.append(heading, search);
       container.append(searchArea, list);
     }
 
-    renderProfessionalRanking(
-      "ranking-atores",
-      buildRanking("actors", "actor")
-    );
+    // Aguarda os três rankings serem calculados antes de exibi-los.
+    const [actorsRanking, actressesRanking, directorsRanking] =
+      await Promise.all([
+        buildRanking("actors", "actor"),
+        buildRanking("actresses", "actress"),
+        buildRanking("directors", "director")
+      ]);
 
-    renderProfessionalRanking(
-      "ranking-atrizes",
-      buildRanking("actresses", "actress")
-    );
-
-    renderProfessionalRanking(
-      "ranking-diretores",
-      buildRanking("directors", "director")
-    );
+    renderProfessionalRanking("ranking-atores", actorsRanking);
+    renderProfessionalRanking("ranking-atrizes", actressesRanking);
+    renderProfessionalRanking("ranking-diretores", directorsRanking);
 
     window.criticabrasilStatistics = {
       evaluatedMovies,
       movieCredits: credits,
       reviews,
       publicationCounts,
-      averageGeneral
+      averageGeneral,
+      professionalRankings: {
+        actors: actorsRanking,
+        actresses: actressesRanking,
+        directors: directorsRanking
+      }
     };
 
     console.log("Estatísticas do CríticaBrasil carregadas.", {
@@ -744,7 +761,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       filmesAvaliados: evaluatedMovies.length,
       criticas: reviews.length,
       publicacoes: Object.keys(publicationCounts).length,
-      creditos: credits.length
+      creditos: credits.length,
+      atores: actorsRanking.length,
+      atrizes: actressesRanking.length,
+      diretores: directorsRanking.length
     });
 
   } catch (error) {

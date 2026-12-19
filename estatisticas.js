@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         "Diogo Fontes", "Marcos Carvalho", "Susana Garcia",
         "César Rodrigues", "Alexandre Avancini", "Roberto Santucci"
         "Roberto Berliner", "Wagner de Assis", "Pedro Antônio"
-      ]
+      ],
     };
 
     function normalize(value) {

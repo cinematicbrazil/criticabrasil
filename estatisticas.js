@@ -16,8 +16,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     const api = typeof API_URL !== "undefined" ? API_URL : "";
     const MIN_MOVIES = 2;
 
-    // Cadastro de exceções e correções manuais.
-    // Profissionais com ID no TMDB também podem ser identificados automaticamente.
     const BRAZILIAN_PEOPLE = {
       actors: [
         "Bruno Garcia", "Ghilherme Lobo", "João Bravo",
@@ -159,7 +157,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       container.replaceChildren(wrapper);
     }
 
-    // Estilo dos cartões e das barras de pesquisa.
     const style = document.createElement("style");
 
     style.textContent = `
@@ -490,18 +487,30 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const key = id ? `tmdb-${id}` : `manual-${normalize(name)}`;
 
-        if (!people.has(key)) {
-          people.set(key, {
-            id,
-            name,
-            photo: isObject ? person.profile_url || null : null,
-            gender,
-            manual: isManualBrazilian,
-            movies: new Map()
-          });
-        }
+// Usa o nome normalizado como chave para evitar duplicatas
+// entre créditos do TMDB e informações manuais do catálogo.
+const key = normalize(name);
 
-        const entry = people.get(key);
+if (!people.has(key)) {
+  people.set(key, {
+    id,
+    name,
+    photo: isObject ? person.profile_url || null : null,
+    gender,
+    manual: isManualBrazilian,
+    movies: new Map()
+  });
+}
+
+const entry = people.get(key);
+
+// Completa os dados caso a pessoa tenha sido cadastrada
+// primeiro pelo catálogo e depois identificada pelo TMDB.
+if (!entry.id && id) entry.id = id;
+if (!entry.photo && isObject && person.profile_url) {
+  entry.photo = person.profile_url;
+}
+if (isManualBrazilian) entry.manual = true;
 
         if (!entry.photo && isObject && person.profile_url) {
           entry.photo = person.profile_url;

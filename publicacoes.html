@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -253,7 +253,6 @@
 
 <body>
 
-<!-- CABEÇALHO -->
 <header class="header">
   <div class="container nav-container">
 
@@ -335,7 +334,6 @@
 
 </main>
 
-<!-- RODAPÉ -->
 <footer class="footer">
   <div class="container footer-content">
 
@@ -347,6 +345,10 @@
 
     <a href="politica.html" class="footer-policy">
       Política e Direitos Autorais
+    </a>
+
+    <a href="publicacoes.html" class="footer-policy">
+      Publicações
     </a>
 
     <a href="metodologia.html" class="footer-policy">
@@ -384,29 +386,36 @@ document.addEventListener("DOMContentLoaded", function () {
       .trim();
   }
 
-  function classifyPublication(name, url) {
+  // Classificação baseada no nome do veículo.
+  // O domínio não determina se uma publicação é brasileira ou estrangeira.
+
+  function classifyPublication(name) {
 
     const normalizedName = normalize(name);
 
-    let hostname = "";
-
-    try {
-      hostname = new URL(url).hostname.replace(/^www\./, "");
-    } catch (error) {
-      hostname = "";
-    }
-
     const newspapers = [
       "folha de s.paulo",
+      "folha de sao paulo",
       "o globo",
       "estadao",
       "estado de s. paulo",
+      "estado de sao paulo",
       "correio braziliense",
       "diario de pernambuco",
       "diario de cuiaba",
       "diario do rio",
-      "uol",
-      "the new york times"
+      "jornal do brasil",
+      "valor economico",
+      "gazeta do povo",
+      "o tempo",
+      "a tarde",
+      "zero hora",
+      "correio da bahia",
+      "diario do nordeste",
+      "meia hora",
+      "extra",
+      "agora sao paulo",
+      "uol"
     ];
 
     const magazines = [
@@ -416,7 +425,14 @@ document.addEventListener("DOMContentLoaded", function () {
       "carta capital",
       "epoca",
       "superinteressante",
-      "bravo"
+      "bravo",
+      "isto e",
+      "epoca negocios",
+      "cult",
+      "trip",
+      "claudia",
+      "exame",
+      "quatro cinco um"
     ];
 
     const specialized = [
@@ -440,38 +456,74 @@ document.addEventListener("DOMContentLoaded", function () {
       "observatorio da imprensa"
     ];
 
-    if (
-      hostname &&
-      !hostname.endsWith(".br") &&
-      !hostname.endsWith(".com.br") &&
-      !hostname.endsWith(".org.br")
-    ) {
+    const international = [
+      "the new york times",
+      "new york times",
+      "the guardian",
+      "the washington post",
+      "los angeles times",
+      "the hollywood reporter",
+      "hollywood reporter",
+      "variety",
+      "deadline",
+      "indiewire",
+      "empire",
+      "sight and sound",
+      "little white lies",
+      "the wrap",
+      "bbc",
+      "the telegraph",
+      "financial times",
+      "the new yorker",
+      "roger ebert",
+      "screen daily",
+      "le monde",
+      "cahiers du cinema",
+      "liberation",
+      "el pais",
+      "clarin",
+      "la nacion",
+      "cinemania",
+      "film comment",
+      "slant magazine",
+      "the playlist",
+      "collider",
+      "screen rant",
+      "av club",
+      "time out",
+      "screendaily"
+    ];
+
+    // Primeiro identifica publicações internacionais conhecidas.
+    if (international.some(item => normalizedName.includes(normalize(item)))) {
       return "Internacional";
+    }
+
+    // Depois identifica os veículos brasileiros por sua natureza editorial.
+    if (newspapers.some(item => normalizedName.includes(normalize(item)))) {
+      return "Jornal";
     }
 
     if (magazines.some(item => normalizedName.includes(normalize(item)))) {
       return "Revista";
     }
 
-    if (newspapers.some(item => normalizedName.includes(normalize(item)))) {
-      return "Jornal";
-    }
-
     if (specialized.some(item => normalizedName.includes(normalize(item)))) {
       return "Especializado";
     }
 
+    // O padrão é Portal, nunca Internacional.
     return "Portal";
   }
 
   function getDescription(category) {
 
     const descriptions = {
-      "Jornal": "Veículo jornalístico com cobertura cultural e cinematográfica.",
-      "Revista": "Publicação editorial com conteúdo cultural e cinematográfico.",
+      "Jornal": "Veículo jornalístico brasileiro com cobertura cultural e cinematográfica.",
+      "Revista": "Publicação editorial brasileira com conteúdo cultural e cinematográfico.",
       "Portal": "Portal ou publicação digital com conteúdo e avaliações de cinema.",
-      "Especializado": "Veículo dedicado à crítica e à cobertura cinematográfica.",
-      "Internacional": "Publicação internacional com avaliações cinematográficas."
+      "Especializado": "Veículo especializado em crítica e cobertura cinematográfica.",
+      "Internacional": "Publicação estrangeira com avaliações cinematográficas."
     };
 
     return descriptions[category] || descriptions.Portal;
@@ -509,13 +561,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return Array.from(publications.values())
       .map(publication => {
 
-        const firstUrl = publication.urls[0] || "";
-
-        publication.category = classifyPublication(
-          publication.name,
-          firstUrl
-        );
-
+        publication.category = classifyPublication(publication.name);
         publication.description = getDescription(publication.category);
 
         return publication;
@@ -645,16 +691,12 @@ document.addEventListener("DOMContentLoaded", function () {
               reviewLink.href = url.href;
               reviewLink.target = "_blank";
               reviewLink.rel = "noopener noreferrer";
-            } else {
-              reviewLink.removeAttribute("href");
             }
 
           } catch (error) {
-            reviewLink.removeAttribute("href");
+            // Mantém o título sem link quando o endereço é inválido.
           }
 
-        } else {
-          reviewLink.removeAttribute("href");
         }
 
         const critic = createElement(
@@ -672,15 +714,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (publication.urls.length > 0) {
 
-        const siteLink = document.createElement("a");
+        const reviewUrl = publication.urls[0];
 
-        siteLink.className = "publication-link";
-        siteLink.textContent = "Acessar publicação ↗";
-        siteLink.href = publication.urls[0];
-        siteLink.target = "_blank";
-        siteLink.rel = "noopener noreferrer";
+        try {
+          const url = new URL(reviewUrl);
 
-        actions.appendChild(siteLink);
+          if (url.protocol === "https:" || url.protocol === "http:") {
+
+            const siteLink = document.createElement("a");
+
+            siteLink.className = "publication-link";
+            siteLink.textContent = "Ver crítica original ↗";
+            siteLink.href = url.href;
+            siteLink.target = "_blank";
+            siteLink.rel = "noopener noreferrer";
+
+            actions.appendChild(siteLink);
+          }
+
+        } catch (error) {
+          // Não exibe link inválido.
+        }
 
       }
 
@@ -699,7 +753,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (reviews.length === 0) {
 
-    grid.innerHTML = "";
+    grid.replaceChildren();
 
     grid.appendChild(
       createElement(
@@ -719,4 +773,3 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </body>
 </html>
-```

@@ -45,7 +45,7 @@ const professionalReviews = [
     score: 60,
     scoreMax: 100,
     originalScore: "3/5 estrelas",
-    weight: 3,
+    weight: 2,
     reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/filme-minha-melhor-amiga/"
   },
   {
@@ -57,7 +57,7 @@ const professionalReviews = [
     scoreMax: null,
     editorialScore: 78,
     editorialScoreMax: 100,
-    weight: 3,
+    weight: 2,
     reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2026/09/minha-melhor-amiga-e-agradavel-e-tenta-ser-um-sex-and-the-city-brasileiro.shtml"
   },
   {
@@ -133,7 +133,7 @@ const professionalReviews = [
     score: 88,
     scoreMax: 100,
     originalScore: "4,4/5",
-    weight: 3,
+    weight: 2,
     reviewUrl: "https://www.uol.com.br/splash/filmes/critica/to-ryca-2-faz-rir-de-perrengues-e-prova-que-pobre-e-que-ajuda-pobre.htm"
   },
   {
@@ -178,7 +178,7 @@ const professionalReviews = [
     scoreMax: null,
     editorialScore: 60,
     editorialScoreMax: 100,
-    weight: 3,
+    weight: 2,
     reviewUrl: "https://vejasp.abril.com.br/coluna/filmes-e-series/to-ryca-2-continuacao/"
   },
   {
@@ -277,7 +277,7 @@ const professionalReviews = [
     scoreMax: null,
     editorialScore: 60,
     editorialScoreMax: 100,
-    weight: 3,
+    weight: 2,
     reviewUrl: "https://www.adorocinema.com/filmes/filme-234934/criticas/imprensa/"
   },
   {
@@ -346,7 +346,7 @@ const professionalReviews = [
     critic: "Inácio Araujo",
     editorialScore: 55,
     editorialScoreMax: 100,
-    weight: 3,
+    weight: 2,
     reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2026/11/filme-feito-pipa-traz-tramas-e-personagens-com-pouca-precisao.shtml"
   },
   {
@@ -444,7 +444,7 @@ const professionalReviews = [
     score: 60,
     scoreMax: 100,
     originalScore: "3/5",
-    weight: 3,
+    weight: 2,
     reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/vitoria-filme-fernanda-montenegro-critica/"
   },
   {
@@ -508,7 +508,7 @@ const professionalReviews = [
     outlet: "Folha de S.Paulo",
     critic: "Inácio Araujo",
     editorialScore: 70,
-    weight: 3,
+    weight: 2,
     reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2025/03/vitoria-mostra-salto-de-maturidade-de-andrucha-waddington-na-direcao.shtml"
   },
   {
@@ -584,7 +584,7 @@ const professionalReviews = [
     outlet: "Folha de S.Paulo",
     critic: "Bruno Ghetti",
     editorialScore: 85,
-    weight: 3,
+    weight: 2,
     reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2025/04/em-homem-com-h-jesuita-barbosa-mostra-a-amplitude-de-seu-talento.shtml"
   },
   {
@@ -593,7 +593,7 @@ const professionalReviews = [
     outlet: "VEJA São Paulo",
     critic: "Mattheus Goto",
     editorialScore: 90,
-    weight: 3,
+    weight: 2,
     reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/homem-com-h-ney-matogrosso-critica/"
   },
   {
@@ -746,7 +746,7 @@ const professionalReviews = [
     outlet: "VEJA",
     critic: "Kelly Miyashiro",
     editorialScore: 70,
-    weight: 3,
+    weight: 2,
     reviewUrl: "https://veja.abril.com.br/coluna/em-cartaz/o-auto-da-compadecida-2-encara-o-desafio-de-se-criar-sequencias-e-falha/"
   },
   {
@@ -1001,7 +1001,7 @@ const professionalReviews = [
     outlet: "Folha de S.Paulo",
     critic: "Inácio Araujo",
     editorialScore: 30,
-    weight: 3,
+    weight: 2,
     reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2016/01/1735069-titulo-do-filme-deveria-ser-os-dez-mandamentos---o-pesadelo.shtml"
   },
 
@@ -1041,7 +1041,7 @@ const professionalReviews = [
     outlet: "Folha de S.Paulo",
     critic: "Lúcia Monteiro",
     editorialScore: 90,
-    weight: 3,
+    weight: 2,
     reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2025/05/manas-e-exuberante-e-triste-interpretado-por-um-elenco-muito-forte.shtml"
   },
   {
@@ -1083,7 +1083,7 @@ const professionalReviews = [
     outlet: "The New York Times",
     critic: "Natalia Winkelman",
     editorialScore: 75,
-    weight: 3,
+    weight: 2,
     reviewUrl: "https://www.nytimes.com/2026/05/21/movies/manas-review.html"
   },
   {

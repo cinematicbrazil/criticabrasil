@@ -1,4 +1,3 @@
-```javascript
 const professionalReviews = [
   // ========================================
   // MINHA MELHOR AMIGA (2026)

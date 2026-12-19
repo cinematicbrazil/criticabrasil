@@ -186,8 +186,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   [
     "ranking-atores",
     "ranking-atrizes",
-    "ranking-diretores",
-    "ranking-diretoras"
+    "ranking-diretores"
   ].forEach(id => {
     const element = document.getElementById(id);
 

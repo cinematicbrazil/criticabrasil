@@ -1350,7 +1350,7 @@ reviewUrl: "https://www.papodecinema.com.br/filmes/a-febre/critica/null"
 },
 {
   movieTitle: "A Febre",
-  movieYear: 2019,
+  movieYear: 2020,
   outlet: "Loud and Clear Reviews",
   critic: "Myrthe Leenders",
   score: 100,
@@ -1361,7 +1361,7 @@ reviewUrl: "https://www.papodecinema.com.br/filmes/a-febre/critica/null"
 },
 {
   movieTitle: "A Febre",
-  movieYear: 2019,
+  movieYear: 2020,
   outlet: "RogerEbert.com",
   critic: "Roxana Hadadi",
   score: 75,
@@ -1372,7 +1372,7 @@ reviewUrl: "https://www.papodecinema.com.br/filmes/a-febre/critica/null"
 },
 {
   movieTitle: "A Febre",
-  movieYear: 2019,
+  movieYear: 2020,
   outlet: "Otros Cines",
   critic: "Diego Batlle",
   score: 90,
@@ -1383,7 +1383,7 @@ reviewUrl: "https://www.papodecinema.com.br/filmes/a-febre/critica/null"
 },
 {
   movieTitle: "A Febre",
-  movieYear: 2019,
+  movieYear: 2020,
   outlet: "The Film Stage",
   critic: "Leonardo Goi",
   editorialScore: 90,
@@ -1394,7 +1394,7 @@ reviewUrl: "https://www.papodecinema.com.br/filmes/a-febre/critica/null"
 },
 {
   movieTitle: "A Febre",
-  movieYear: 2019,
+  movieYear: 2020,
   outlet: "The New York Times",
   critic: "Devika Girish",
   editorialScore: 95,
@@ -1405,7 +1405,7 @@ reviewUrl: "https://www.papodecinema.com.br/filmes/a-febre/critica/null"
 },
 {
   movieTitle: "A Febre",
-  movieYear: 2019,
+  movieYear: 2020,
   outlet: "Los Angeles Times",
   critic: "Carlos Aguilar",
   editorialScore: 90,
@@ -1416,7 +1416,7 @@ reviewUrl: "https://www.papodecinema.com.br/filmes/a-febre/critica/null"
 },
 {
   movieTitle: "A Febre",
-  movieYear: 2019,
+  movieYear: 2020,
   outlet: "Slant Magazine",
   critic: "Pat Brown",
   editorialScore: 85,
@@ -1427,7 +1427,7 @@ reviewUrl: "https://www.papodecinema.com.br/filmes/a-febre/critica/null"
 },
 {
   movieTitle: "A Febre",
-  movieYear: 2019,
+  movieYear: 2020,
   outlet: "Sight and Sound",
   critic: "Laura Davis",
   editorialScore: 90,
@@ -1438,7 +1438,7 @@ reviewUrl: "https://www.papodecinema.com.br/filmes/a-febre/critica/null"
 },
 {
   movieTitle: "A Febre",
-  movieYear: 2019,
+  movieYear: 2020,
   outlet: "Cineuropa",
   critic: "Giorgia Del Don",
   editorialScore: 90,
@@ -1449,7 +1449,7 @@ reviewUrl: "https://www.papodecinema.com.br/filmes/a-febre/critica/null"
 },
 {
   movieTitle: "A Febre",
-  movieYear: 2019,
+  movieYear: 2020,
   outlet: "FIPRESCI",
   critic: "Juliette Goudot",
   editorialScore: 90,

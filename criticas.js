@@ -3100,4 +3100,179 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
     weight: 1,
     reviewUrl: "https://nightmarishconjurings.com/2020/06/23/film-review-the-fathers-shadow-2020/"
   },
+  // ========================================
+// A VIDA INVISÍVEL (2019)
+// ========================================
+
+{
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "AdoroCinema",
+  critic: "Bruno Carmelo",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "4,5/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-249383/"
+},
+
+{
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "Papo de Cinema",
+  critic: "Marcelo Müller",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "10/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/a-vida-invisivel/critica"
+},
+
+{
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "Cineplayers",
+  critic: "Francisco Carbone",
+  score: 85,
+  scoreMax: 100,
+  originalScore: "8,5/10",
+  weight: 1,
+  reviewUrl: "https://larepublica.cineplayers.com/filmes/vida-invisivel-a"
+},
+
+{
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "Cenas de Cinema",
+  critic: "Cecilia Barroso",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://cenasdecinema.com/a-vida-invisivel/"
+},
+
+{
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "CineCríticas",
+  critic: "Aldo",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 1,
+  reviewUrl: "https://cinecriticas.com.br/filme/a-vida-invisivel/"
+},
+
+{
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "Cineweb",
+  critic: "Neusa Barbosa",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://cineweb.com.br/Filmes/Detalhe/6774/Entrevistas"
+},
+
+{
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "Omelete",
+  critic: "Marcelo Hessel",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/a-vida-invisivel"
+},
+
+{
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "Nonada Jornalismo",
+  critic: "Thais Seganfredo",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://www.nonada.com.br/2019/11/a-vida-invisivel-uma-obra-sobre-o-peso-de-ser-mulher/"
+},
+
+{
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "Los Angeles Times",
+  critic: "Justin Chang",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.latimes.com/entertainment-arts/movies/story/2019-12-19/invisible-life-review-karim-ainouz"
+},
+
+{
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "RogerEbert.com",
+  critic: "Tomris Laffly",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.rogerebert.com/reviews/invisible-life-movie-review-2019"
+},
+  
+  // ========================================
+// A VIDA INVISÍVEL (2019) — INTERNACIONAIS
+// ========================================
+
+{
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "The New Yorker",
+  critic: "Anthony Lane",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.newyorker.com/goings-on-about-town/movies/invisible-life"
+},
+
+{
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "Sight and Sound",
+  critic: "Geoff Andrew",
+  editorialScore: 95,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/invisible-life-euridice-gusmao-first-look-odyssey-fractured-family-from-brazil"
+},
+
+{
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "Cineuropa",
+  critic: "Kaleem Aftab",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://cineuropa.org/en/newsdetail/373189/rl/1/"
+},
+
+{
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "NPR",
+  critic: "Ella Taylor",
+  editorialScore: 80,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.nprillinois.org/generationlisten/2019-12-19/two-sisters-separated-by-hardship-long-to-reconnect-in-invisible-life"
+},
 ];

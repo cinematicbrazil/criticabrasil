@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       ],
 
       actresses: [
-        "Regiane Alves", "Laila Garin", "Ana Cecília Costa",
+        "Regiane Alves", "Sonia Braga", " Maeve Jinkings", "Laila Garin", "Ana Cecília Costa",
         "Nina Medeiros", "Ingrid Guimarães", "Luciana Paes", "Rosa Peixoto",
         "Jalmira Kaisaro", "Jussara Brito",
         "Marta Anunciata Teles Soares", "Cláudia Ohana",
@@ -56,11 +56,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       ],
 
       directors: [
-        "Clovis Mello", "Gabriela Amaral Almeida",
+        "Clovis Mello", "Kleber Mendonça Filho", "Gabriela Amaral Almeida",
         "Maya Da-Rin", "Roberto de Oliveira", "Jom Tob Azulay",
         "Diogo Fontes", "Marcos Carvalho", "Susana Garcia",
         "César Rodrigues", "Alexandre Avancini", "Roberto Santucci",
-        "Roberto Berliner", "Wagner de Assis", "Pedro Antônio"
+        "Roberto Berliner", "Juliano Dornelles" "Wagner de Assis", "Pedro Antônio"
       ],
     };
 

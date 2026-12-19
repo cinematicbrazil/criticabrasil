@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176B43">
+  <meta name="description" content="Estatísticas do CríticaBrasil: filmes, avaliações profissionais, atores, atrizes e diretores.">
+
+  <title>Estatísticas | CríticaBrasil</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .stats-container {
+      width: min(1100px, 92%);
+      margin: 40px auto;
+    }
+
+    .stats-intro {
+      margin-bottom: 32px;
+    }
+
+    .stats-intro h1 {
+      margin-bottom: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 18px;
+      margin: 25px 0 45px;
+    }
+
+    .stats-card {
+      background: var(--card-bg, #fff);
+      border: 1px solid var(--border-color, #ddd);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .stats-card span {
+      display: block;
+      font-size: 14px;
+      opacity: .75;
+      margin-bottom: 10px;
+    }
+
+    .stats-card strong {
+      display: block;
+      font-size: 30px;
+      color: #176B43;
+    }
+
+    .stats-section {
+      margin: 45px 0;
+    }
+
+    .stats-section h2 {
+      margin-bottom: 8px;
+    }
+
+    .stats-description {
+      opacity: .75;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .stats-table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border-color, #ddd);
+    }
+
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 550px;
+      background: var(--card-bg, #fff);
+    }
+
+    .stats-table th,
+    .stats-table td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color, #ddd);
+    }
+
+    .stats-table th {
+      background: #176B43;
+      color: white;
+      font-weight: 600;
+    }
+
+    .stats-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .stats-table td:first-child {
+      font-weight: 600;
+    }
+
+    .stats-loading,
+    .stats-empty {
+      padding: 25px;
+      text-align: center;
+      opacity: .75;
+    }
+
+    .stats-note {
+      font-size: 13px;
+      opacity: .75;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    .stats-error {
+      color: #b42318;
+      padding: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .stats-container {
+        margin: 25px auto;
+      }
+
+      .stats-card {
+        padding: 18px;
+      }
+
+      .stats-card strong {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">CríticaBrasil</a>
+
+      <nav>
+        <a href="index.html">Início</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="publicacoes.html">Publicações</a>
+        <a href="metodologia.html">Metodologia</a>
+        <a href="estatisticas.html">Estatísticas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="stats-container">
+
+    <section class="stats-intro">
+      <h1>Estatísticas</h1>
+      <p>
+        Um panorama do cinema brasileiro a partir das avaliações
+        da crítica profissional reunidas pelo CríticaBrasil.
+      </p>
+    </section>
+
+    <section class="stats-section">
+      <h2>Visão geral</h2>
+      <p class="stats-description">
+        Indicadores gerais do catálogo e das avaliações profissionais.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stats-card">
+          <span>Filmes cadastrados</span>
+          <strong id="total-filmes">—</strong>
+        </div>
+
+        <div class="stats-card">
+          <span>Críticas profissionais</span>
+          <strong id="total-criticas">—</strong>
+        </div>
+
+        <div class="stats-card">
+          <span>Publicações</span>
+          <strong id="total-publicacoes">—</strong>
+        </div>
+
+        <div class="stats-card">
+          <span>Média geral dos filmes</span>
+          <strong id="media-geral">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <h2>Filmes mais bem avaliados</h2>
+      <p class="stats-description">
+        Classificação pela média ponderada das avaliações profissionais.
+      </p>
+
+      <div id="ranking-filmes" class="stats-loading">
+        Carregando estatísticas...
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <h2>Atores brasileiros</h2>
+      <p class="stats-description">
+        Média das avaliações dos filmes em que cada ator participou.
+      </p>
+
+      <div id="ranking-atores" class="stats-loading">
+        Carregando estatísticas...
+      </div>
+
+      <p class="stats-note">
+        O ranking considera profissionais brasileiros identificados
+        e pelo menos dois filmes avaliados. A média representa os filmes
+        associados ao profissional, não uma avaliação individual de sua atuação.
+      </p>
+    </section>
+
+    <section class="stats-section">
+      <h2>Atrizes brasileiras</h2>
+      <p class="stats-description">
+        Média das avaliações dos filmes em que cada atriz participou.
+      </p>
+
+      <div id="ranking-atrizes" class="stats-loading">
+        Carregando estatísticas...
+      </div>
+
+      <p class="stats-note">
+        A média representa os filmes associados à profissional,
+        não uma avaliação individual de sua atuação.
+      </p>
+    </section>
+
+    <section class="stats-section">
+      <h2>Diretores brasileiros</h2>
+      <p class="stats-description">
+        Média das avaliações dos filmes dirigidos por cada profissional.
+      </p>
+
+      <div id="ranking-diretores" class="stats-loading">
+        Carregando estatísticas...
+      </div>
+
+      <p class="stats-note">
+        São considerados profissionais brasileiros com pelo menos
+        dois filmes avaliados. A média não representa uma avaliação
+        individual da qualidade da direção.
+      </p>
+    </section>
+
+    <section class="stats-section">
+      <h2>Diretoras brasileiras</h2>
+      <p class="stats-description">
+        Média das avaliações dos filmes dirigidos por cada profissional.
+      </p>
+
+      <div id="ranking-diretoras" class="stats-loading">
+        Carregando estatísticas...
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <h2>Publicações em destaque</h2>
+      <p class="stats-description">
+        Veículos com maior número de críticas cadastradas no CríticaBrasil.
+      </p>
+
+      <div id="ranking-publicacoes" class="stats-loading">
+        Carregando estatísticas...
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© CríticaBrasil — O cinema brasileiro sob o olhar da crítica.</p>
+    </div>
+  </footer>
+
+  <script src="filmes-manuais.js"></script>
+  <script src="criticas.js?v=5"></script>
+  <script src="calculo-notas.js?v=1"></script>
+  <script src="script.js?v=20261220"></script>
+  <script src="estatisticas.js?v=1"></script>
+
+</body>
+</html>

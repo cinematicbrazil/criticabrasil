@@ -1,4 +1,3 @@
-
 const API_URL = "https://criticabrasil-api.criticabrasilcb.workers.dev";
 
 // ========================================
@@ -80,8 +79,8 @@ const manualList = typeof manualMovies !== "undefined"
 
 let catalog = movies.map(movie => {
   const manual = manualList.find(item =>
-    item.title.toLocaleLowerCase("pt-BR") ===
-      movie.title.toLocaleLowerCase("pt-BR") &&
+    String(item.title || "").toLocaleLowerCase("pt-BR") ===
+      String(movie.title || "").toLocaleLowerCase("pt-BR") &&
     Number(item.year) === Number(movie.year)
   );
 
@@ -99,8 +98,8 @@ let catalog = movies.map(movie => {
 
 manualList.forEach(manual => {
   const alreadyExists = catalog.some(movie =>
-    movie.title.toLocaleLowerCase("pt-BR") ===
-      manual.title.toLocaleLowerCase("pt-BR") &&
+    String(movie.title || "").toLocaleLowerCase("pt-BR") ===
+      String(manual.title || "").toLocaleLowerCase("pt-BR") &&
     Number(movie.year) === Number(manual.year)
   );
 
@@ -141,9 +140,14 @@ function populateFilters() {
   if (genreFilter) {
     const genres = [...new Set(
       catalog.flatMap(movie =>
-        movie.genre.split("/").map(genre => genre.trim())
+        String(movie.genre || "")
+          .split("/")
+          .map(genre => genre.trim())
+          .filter(Boolean)
       )
     )].sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+    genreFilter.innerHTML = '<option value="">Todos os gêneros</option>';
 
     genres.forEach(genre => {
       const option = document.createElement("option");
@@ -155,8 +159,10 @@ function populateFilters() {
 
   if (yearFilter) {
     const years = [...new Set(
-      catalog.map(movie => movie.year)
+      catalog.map(movie => Number(movie.year)).filter(Boolean)
     )].sort((a, b) => b - a);
+
+    yearFilter.innerHTML = '<option value="">Todos os anos</option>';
 
     years.forEach(year => {
       const option = document.createElement("option");
@@ -177,7 +183,6 @@ async function loadMovieData() {
       if (movie.isManual) return;
 
       try {
-        // FILMES COM ID TMDB DEFINIDO
         if (movie.tmdbId) {
           const response = await fetch(
             `${API_URL}/movie/${encodeURIComponent(movie.tmdbId)}`
@@ -198,7 +203,6 @@ async function loadMovieData() {
           return;
         }
 
-        // BUSCAR FILMES SEM ID DEFINIDO
         const response = await fetch(
           `${API_URL}/search?query=${encodeURIComponent(movie.title)}`
         );
@@ -211,8 +215,8 @@ async function loadMovieData() {
         const data = await response.json();
 
         const result = (data.results || []).find(item =>
-          item.title?.toLocaleLowerCase("pt-BR") ===
-            movie.title.toLocaleLowerCase("pt-BR") &&
+          String(item.title || "").toLocaleLowerCase("pt-BR") ===
+            String(movie.title || "").toLocaleLowerCase("pt-BR") &&
           String(item.year) === String(movie.year)
         );
 
@@ -249,27 +253,34 @@ function getFilteredMovies() {
 
   return catalog
     .filter(movie => {
-      const matchesSearch =
-        movie.title.toLocaleLowerCase("pt-BR").includes(query) ||
-        movie.director.toLocaleLowerCase("pt-BR").includes(query) ||
-        String(movie.year).includes(query);
+      const title = String(movie.title || "");
+      const director = String(movie.director || "");
+      const year = String(movie.year || "");
+      const genre = String(movie.genre || "");
 
-      const genres = movie.genre
+      const matchesSearch =
+        title.toLocaleLowerCase("pt-BR").includes(query) ||
+        director.toLocaleLowerCase("pt-BR").includes(query) ||
+        year.includes(query);
+
+      const genres = genre
         .split("/")
-        .map(genre => genre.trim());
+        .map(item => item.trim());
 
       const matchesGenre =
         !selectedGenre || genres.includes(selectedGenre);
 
       const matchesYear =
-        !selectedYear || String(movie.year) === selectedYear;
+        !selectedYear || year === selectedYear;
 
       return matchesSearch && matchesGenre && matchesYear;
     })
     .sort((a, b) =>
-      a.title.localeCompare(b.title, "pt-BR", {
-        sensitivity: "base"
-      })
+      String(a.title || "").localeCompare(
+        String(b.title || ""),
+        "pt-BR",
+        { sensitivity: "base" }
+      )
     );
 }
 
@@ -331,10 +342,10 @@ function renderMovies(items) {
     title.textContent = movie.title;
 
     const year = document.createElement("p");
-    year.textContent = `${movie.year} · ${movie.genre}`;
+    year.textContent = `${movie.year} · ${movie.genre || "Gênero não informado"}`;
 
     const director = document.createElement("p");
-    director.textContent = `Direção: ${movie.director}`;
+    director.textContent = `Direção: ${movie.director || "Não informada"}`;
 
     const scoreData = getCatalogScore(movie);
 

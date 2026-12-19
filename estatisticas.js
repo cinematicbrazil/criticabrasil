@@ -17,102 +17,47 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Cadastro de profissionais brasileiros.
   const BRAZILIAN_PEOPLE = {
     actors: [
-      "Bruno Garcia",
-      "Ghilherme Lobo",
-      "João Bravo",
-      "Marcos Veras",
-      "Caco Monteiro",
-      "Júlio Machado",
-      "Rafael Raposo",
-      "Reginaldo Myrupu",
-      "Everton Johnatan Sodré",
-      "André Edmildo Vaz Pimentel",
-      "Wanderlei Lourinelson Wladmir",
-      "Tom Jobim",
-      "César Camargo Mariano",
-      "Kayro Oliveira",
-      "Chambinho do Acordeon",
-      "Luiz Carlos Vasconcelos",
-      "Tonico Pereira",
-      "Joaquim Bruno",
-      "Welinton Oliveira",
-      "Paulo Gustavo",
-      "Rodrigo Pandolfo",
-      "Herson Capri",
-      "Petrônio Gontijo",
-      "Dalton Vigh",
-      "Eduardo Galvão",
-      "César Mello",
-      "Leonardo Franco",
-      "Raphael Viana",
-      "Fabrício Boliveira",
-      "Zé Mário Farias",
-      "Julio Adrião",
-      "Michel Bercovitch",
-      "Felipe Rocha",
-      "Renato Prieto",
-      "Edson Celulari",
-      "Felipe de Carolis",
-      "Mouhamed Harfouch",
-      "Rafael Sieg",
-      "Fábio Lago",
-      "Guilherme Winter",
-      "Sérgio Marone",
-      "Paulo Gorgulho",
-      "Anderson Di Rizzi",
-      "Marcelo Mello Jr.",
-      "Charles Paraventi",
-      "Wallie Ruy",
-      "Rafael Portugal"
+      "Bruno Garcia", "Ghilherme Lobo", "João Bravo",
+      "Marcos Veras", "Caco Monteiro", "Júlio Machado",
+      "Rafael Raposo", "Reginaldo Myrupu",
+      "Everton Johnatan Sodré", "André Edmildo Vaz Pimentel",
+      "Wanderlei Lourinelson Wladmir", "Tom Jobim",
+      "César Camargo Mariano", "Kayro Oliveira",
+      "Chambinho do Acordeon", "Luiz Carlos Vasconcelos",
+      "Tonico Pereira", "Joaquim Bruno", "Welinton Oliveira",
+      "Paulo Gustavo", "Rodrigo Pandolfo", "Herson Capri",
+      "Petrônio Gontijo", "Dalton Vigh", "Eduardo Galvão",
+      "César Mello", "Leonardo Franco", "Raphael Viana",
+      "Fabrício Boliveira", "Zé Mário Farias", "Julio Adrião",
+      "Michel Bercovitch", "Felipe Rocha", "Renato Prieto",
+      "Edson Celulari", "Felipe de Carolis",
+      "Mouhamed Harfouch", "Rafael Sieg", "Fábio Lago",
+      "Guilherme Winter", "Sérgio Marone", "Paulo Gorgulho",
+      "Anderson Di Rizzi", "Marcelo Mello Jr.",
+      "Charles Paraventi", "Wallie Ruy", "Rafael Portugal"
     ],
 
     actresses: [
-      "Regiane Alves",
-      "Laila Garin",
-      "Ana Cecília Costa",
-      "Nina Medeiros",
-      "Luciana Paes",
-      "Rosa Peixoto",
-      "Jalmira Kaisaro",
-      "Jussara Brito",
-      "Marta Anunciata Teles Soares",
-      "Elis Regina",
-      "Cláudia Ohana",
-      "Eliana Figueiredo",
-      "Mariana Xavier",
-      "Samantha Schmütz",
-      "Patricya Travassos",
-      "Suely Franco",
-      "Ilva Niño",
-      "Day Mesquita",
-      "Beth Goulart",
-      "Giselle Itié",
-      "Denise Del Vecchio",
-      "Vera Zimmermann",
-      "Glória Pires",
-      "Luciana Fregolente",
-      "Simone Mazzer",
-      "Vanessa Gerbelli",
-      "Fernanda Rodrigues",
-      "Camila Rodrigues",
-      "Katiuscia Canoro",
-      "Evelyn Castro"
+      "Regiane Alves", "Laila Garin", "Ana Cecília Costa",
+      "Nina Medeiros", "Luciana Paes", "Rosa Peixoto",
+      "Jalmira Kaisaro", "Jussara Brito",
+      "Marta Anunciata Teles Soares", "Elis Regina",
+      "Cláudia Ohana", "Eliana Figueiredo",
+      "Mariana Xavier", "Samantha Schmütz",
+      "Patricya Travassos", "Suely Franco", "Ilva Niño",
+      "Day Mesquita", "Beth Goulart", "Giselle Itié",
+      "Denise Del Vecchio", "Vera Zimmermann", "Glória Pires",
+      "Luciana Fregolente", "Simone Mazzer",
+      "Vanessa Gerbelli", "Fernanda Rodrigues",
+      "Camila Rodrigues", "Katiuscia Canoro", "Evelyn Castro"
     ],
 
     directors: [
-      "Clovis Mello",
-      "Gabriela Amaral Almeida",
-      "Maya Da-Rin",
-      "Roberto de Oliveira",
-      "Jom Tob Azulay",
-      "Diogo Fontes",
-      "Marcos Carvalho",
-      "Susana Garcia",
-      "César Rodrigues",
-      "Alexandre Avancini",
-      "Roberto Berliner",
-      "Wagner de Assis",
-      "Pedro Antônio"
+      "Clovis Mello", "Gabriela Amaral Almeida",
+      "Maya Da-Rin", "Roberto de Oliveira", "Jom Tob Azulay",
+      "Diogo Fontes", "Marcos Carvalho", "Susana Garcia",
+      "César Rodrigues", "Alexandre Avancini",
+      "Roberto Berliner", "Wagner de Assis", "Pedro Antônio"
     ]
   };
 
@@ -130,7 +75,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   // Médias exibidas arredondadas para números inteiros.
-  // Os cálculos internos continuam utilizando os valores originais.
   function formatScore(value) {
     return String(Math.round(value));
   }
@@ -464,7 +408,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       if (!entry.photo && photo) entry.photo = photo;
 
-      const movieKey = normalize(movie.title);
+      // Prioriza o identificador do filme para evitar duplicidades.
+      const movieKey = String(
+        movie.tmdbId ||
+        movie.id ||
+        normalize(movie.title)
+      );
 
       if (!entry.movies.has(movieKey)) {
         entry.movies.set(movieKey, {
@@ -488,7 +437,6 @@ document.addEventListener("DOMContentLoaded", async () => {
           );
         });
 
-        // Fallback para os filmes cadastrados manualmente.
         const manualDirectors = String(item.manualDirector)
           .split(/\s+e\s+/i)
           .map(name => name.trim())

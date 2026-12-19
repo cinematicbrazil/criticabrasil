@@ -3298,4 +3298,51 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www.theguardian.com/film/2021/oct/12/the-invisible-life-of-euridice-gusmao-review-sisters-fight-the-pain-of-patriarchy"
 },
+  {
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "TheWrap",
+  critic: "Monica Castillo",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "100/100",
+  weight: 2,
+  reviewUrl: "https://www.thewrap.com/invisible-life-film-review-brazil-cannes/"
+},
+
+{
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "Original-Cin",
+  critic: "Liam Lacey",
+  score: 83,
+  scoreMax: 100,
+  originalScore: "B+",
+  weight: 1,
+  reviewUrl: "https://www.original-cin.ca/posts/2019/12/20/the-invisible-life-of-eurydice-gusmao-brazils-oscar-nom-is-a-feminist-lament-about-sisters-separated-by-patriarchy"
+},
+
+{
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "The A.V. Club",
+  critic: "Lawrence Garcia",
+  score: 67,
+  scoreMax: 100,
+  originalScore: "B-",
+  weight: 1,
+  reviewUrl: "https://www.avclub.com/oscar-hopeful-invisible-life-is-a-slog-of-misfortune-u-1840473789"
+},
+
+{
+  movieTitle: "A Vida Invisível",
+  movieYear: 2019,
+  outlet: "Slant Magazine",
+  critic: "Diego Semerene",
+  score: 50,
+  scoreMax: 100,
+  originalScore: "50/100",
+  weight: 1,
+  reviewUrl: "https://www.slantmagazine.com/film/invisible-life-review-karim-ainouz/"
+},
 ];

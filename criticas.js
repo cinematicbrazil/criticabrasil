@@ -147,17 +147,17 @@ const professionalReviews = [
     weight: 2,
     reviewUrl: "https://www.papodecinema.com.br/filmes/to-ryca-2/"
   },
-  {
-    movieTitle: "Tô Ryca! 2",
-    movieYear: 2022,
-    outlet: "Cineplayers",
-    critic: "Alexandre Koball",
-    score: 100,
-    scoreMax: 100,
-    originalScore: "5/5",
-    weight: 1,
-    reviewUrl: "https://iprofesional.apple.cineplayers.com/filmes/to-ryca-2"
-  },
+{
+movieTitle: "Tô Ryca! 2",
+movieYear: 2022,
+outlet: "Cineplayers",
+critic: "Alexandre Koball",
+score: 50,
+scoreMax: 100,
+originalScore: "5,0/10",
+weight: 1,
+reviewUrl: "https://iprofesional.apple.cineplayers.com/filmes/to-ryca-2"
+},
   {
     movieTitle: "Tô Ryca! 2",
     movieYear: 2022,
@@ -309,16 +309,17 @@ const professionalReviews = [
   // FEITO PIPA (2026)
   // ========================================
 
-  {
-    movieTitle: "Feito Pipa",
-    movieYear: 2026,
-    outlet: "AdoroCinema",
-    critic: "Aline Pereira",
-    score: 4.5,
-    scoreMax: 5,
-    weight: 2,
-    reviewUrl: "https://www.adorocinema.com/filmes/filme-1000015851/criticas-adorocinema/"
-  },
+{
+  movieTitle: "Feito Pipa",
+  movieYear: 2026,
+  outlet: "AdoroCinema",
+  critic: "Aline Pereira",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "4,5/5 (Ótimo)",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-1000015851/criticas-adorocinema/"
+},
   {
     movieTitle: "Feito Pipa",
     movieYear: 2026,
@@ -906,7 +907,7 @@ const professionalReviews = [
     critic: "Redação",
     editorialScore: 35,
     editorialScoreMax: 100,
-    weight: 1,
+    weight: 2,
     reviewUrl: "https://www.terra.com.br/diversao/entre-telas/critica-os-farofeiros-3-nao-reinventa-formula-e-perde-humor,dc9a4293a033949191f0404d7ffab626vblb3f0r.html"
   },
 
@@ -1042,18 +1043,18 @@ const professionalReviews = [
     weight: 2,
     reviewUrl: "https://www.papodecinema.com.br/filmes/manas/"
   },
-  {
-    movieTitle: "Manas",
-    movieYear: 2024,
-    tmdbId: 1256408,
-    outlet: "Omelete",
-    critic: "Marcelo Forlani",
-    score: 80,
-    scoreMax: 100,
-    originalScore: "4/5",
-    weight: 2,
-    reviewUrl: "https://www.omelete.com.br/filmes/criticas/manas-marianna-brennand-critica"
-  },
+{
+movieTitle: "Manas",
+movieYear: 2024,
+tmdbId: 1256408,
+outlet: "Omelete",
+critic: "Marcelo Forlani",
+editorialScore: 80,
+editorialScoreMax: 100,
+originalScore: "Ótimo",
+weight: 2,
+reviewUrl: "https://www.omelete.com.br/filmes/criticas/manas-marianna-brennand-critica"
+},
   {
     movieTitle: "Manas",
     movieYear: 2024,

@@ -174,9 +174,31 @@ function populateFilters() {
 async function loadMovieData() {
   await Promise.all(
     catalog.map(async movie => {
-      if (movie.isManual || movie.tmdbId) return;
+      if (movie.isManual) return;
 
       try {
+        // FILMES COM ID TMDB DEFINIDO
+        if (movie.tmdbId) {
+          const response = await fetch(
+            `${API_URL}/movie/${encodeURIComponent(movie.tmdbId)}`
+          );
+
+          if (response.ok) {
+            const data = await response.json();
+
+            movie.poster =
+              data.poster_url ||
+              data.poster ||
+              movie.poster ||
+              null;
+
+            movie.overview = data.overview || movie.overview;
+          }
+
+          return;
+        }
+
+        // BUSCAR FILMES SEM ID DEFINIDO
         const response = await fetch(
           `${API_URL}/search?query=${encodeURIComponent(movie.title)}`
         );
@@ -195,7 +217,11 @@ async function loadMovieData() {
         );
 
         if (result) {
-          movie.poster = result.poster_url;
+          movie.poster =
+            result.poster_url ||
+            result.poster ||
+            null;
+
           movie.overview = result.overview;
           movie.tmdbId = result.id;
         }

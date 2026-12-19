@@ -35,33 +35,37 @@ document.addEventListener("DOMContentLoaded", async () => {
         "Edson Celulari", "Felipe de Carolis",
         "Mouhamed Harfouch", "Rafael Sieg", "Fábio Lago",
         "Guilherme Winter", "Sérgio Marone", "Paulo Gorgulho",
-        "Anderson Di Rizzi", "Marcelo Mello Jr.","Maurício Manfrini",
+        "Anderson Di Rizzi", "Marcelo Mello Jr.", "Maurício Manfrini",
         "Antônio Fragoso", "Nilton Bicudo",
-        "Charles Paraventi", "Wallie Ruy", "Rafael Portugal",
+        "Charles Paraventi", "Wallie Ruy", "Rafael Portugal"
       ],
 
       actresses: [
-        "Regiane Alves", "Sonia Braga", " Maeve Jinkings", "Laila Garin", "Ana Cecília Costa",
-        "Nina Medeiros", "Ingrid Guimarães", "Luciana Paes", "Rosa Peixoto",
-        "Jalmira Kaisaro", "Jussara Brito",
+        "Regiane Alves", "Sonia Braga", "Maeve Jinkings",
+        "Laila Garin", "Ana Cecília Costa",
+        "Nina Medeiros", "Ingrid Guimarães", "Luciana Paes",
+        "Rosa Peixoto", "Jalmira Kaisaro", "Jussara Brito",
         "Marta Anunciata Teles Soares", "Cláudia Ohana",
-        "Eliana Figueiredo", "Mônica Martelli", "Mariana Xavier", "Samantha Schmütz",
-        "Patricya Travassos", "Suely Franco", "Ilva Niño",
-        "Day Mesquita", "Beth Goulart", "Giselle Itié",
+        "Eliana Figueiredo", "Mônica Martelli", "Mariana Xavier",
+        "Samantha Schmütz", "Patricya Travassos", "Suely Franco",
+        "Ilva Niño", "Day Mesquita", "Beth Goulart", "Giselle Itié",
         "Denise Del Vecchio", "Vera Zimmermann", "Glória Pires",
         "Luciana Fregolente", "Simone Mazzer",
         "Vanessa Gerbelli", "Fernanda Rodrigues",
-        "Cacau Protásio", "Danielle Winits", "Elisa Pinheiro", "Aline Campos",
-        "Camila Rodrigues", "Katiuscia Canoro", "Evelyn Castro",
+        "Cacau Protásio", "Danielle Winits", "Elisa Pinheiro",
+        "Aline Campos", "Camila Rodrigues", "Katiuscia Canoro",
+        "Evelyn Castro"
       ],
 
       directors: [
-        "Clovis Mello", "Kleber Mendonça Filho", "Gabriela Amaral Almeida",
-        "Maya Da-Rin", "Roberto de Oliveira", "Jom Tob Azulay",
+        "Clovis Mello", "Kleber Mendonça Filho",
+        "Gabriela Amaral Almeida", "Maya Da-Rin",
+        "Roberto de Oliveira", "Jom Tob Azulay",
         "Diogo Fontes", "Marcos Carvalho", "Susana Garcia",
-        "César Rodrigues", "Alexandre Avancini", "Roberto Santucci",
-        "Roberto Berliner", "Juliano Dornelles" , "Wagner de Assis", "Pedro Antônio",
-      ],
+        "César Rodrigues", "Alexandre Avancini",
+        "Roberto Santucci", "Roberto Berliner",
+        "Juliano Dornelles", "Wagner de Assis", "Pedro Antônio"
+      ]
     };
 
     function normalize(value) {
@@ -155,7 +159,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       container.replaceChildren(wrapper);
     }
 
-    // Estilo dos cartões de profissionais.
+    // Estilo dos cartões e das barras de pesquisa.
     const style = document.createElement("style");
 
     style.textContent = `
@@ -210,10 +214,36 @@ document.addEventListener("DOMContentLoaded", async () => {
         margin-top: 4px;
       }
 
+      .professional-search-area {
+        margin: 25px 0 10px;
+      }
+
+      .professional-search-area h3 {
+        margin: 0 0 12px;
+        font-size: 16px;
+      }
+
+      .professional-search {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px 15px;
+        border: 1px solid var(--border-color, #ccc);
+        border-radius: 8px;
+        background: var(--card-bg, #fff);
+        color: inherit;
+        font: inherit;
+        outline: none;
+      }
+
+      .professional-search:focus {
+        border-color: #176B43;
+        box-shadow: 0 0 0 2px rgba(23, 107, 67, 0.12);
+      }
+
       .professional-list {
         list-style: none;
         padding: 0;
-        margin: 0;
+        margin: 12px 0 0;
         border-top: 1px solid var(--border-color, #ddd);
       }
 
@@ -233,6 +263,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       .professional-list .professional-average {
         white-space: nowrap;
         font-weight: 600;
+      }
+
+      .professional-list[hidden] {
+        display: none;
       }
 
       @media(max-width: 700px) {
@@ -301,7 +335,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         : formatScore(averageGeneral)
     );
 
-    // Ranking dos filmes.
+    // Ranking dos filmes: somente os dez primeiros.
     renderTable(
       "ranking-filmes",
       ["Posição", "Filme", "Ano", "Média", "Críticas"],
@@ -320,7 +354,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         ])
     );
 
-    // Ranking das publicações.
+    // Ranking das publicações: somente as dez primeiras.
     renderTable(
       "ranking-publicacoes",
       ["Posição", "Publicação", "Críticas"],
@@ -545,6 +579,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         );
     }
 
+    // Exibe cinco cartões e pesquisa os demais profissionais.
     function renderProfessionalRanking(id, ranking) {
       const container = document.getElementById(id);
       if (!container) return;
@@ -602,30 +637,73 @@ document.addEventListener("DOMContentLoaded", async () => {
       container.appendChild(cards);
 
       if (remaining.length) {
+        const searchArea = document.createElement("div");
+        searchArea.className = "professional-search-area";
+
         const heading = document.createElement("h3");
-        heading.textContent = "Demais profissionais";
-        heading.style.margin = "25px 0 12px";
+        heading.textContent = "Pesquisar outros profissionais";
+
+        const search = document.createElement("input");
+        search.type = "search";
+        search.className = "professional-search";
+        search.placeholder = "Digite o nome do profissional...";
+        search.setAttribute(
+          "aria-label",
+          "Pesquisar demais profissionais"
+        );
 
         const list = document.createElement("ol");
         list.className = "professional-list";
-        list.start = 6;
+        list.hidden = true;
 
-        remaining.forEach(person => {
-          const li = document.createElement("li");
+        function showResults() {
+          const query = normalize(search.value.trim());
 
-          const name = document.createElement("span");
-          name.textContent =
-            `${person.name} — ${person.count} filmes`;
+          list.replaceChildren();
 
-          const average = document.createElement("span");
-          average.className = "professional-average";
-          average.textContent = formatScore(person.average);
+          if (!query) {
+            list.hidden = true;
+            return;
+          }
 
-          li.append(name, average);
-          list.appendChild(li);
-        });
+          const matches = remaining
+            .map((person, index) => ({
+              person,
+              position: index + 6
+            }))
+            .filter(item =>
+              normalize(item.person.name).includes(query)
+            );
 
-        container.append(heading, list);
+          if (!matches.length) {
+            const li = document.createElement("li");
+            li.textContent = "Nenhum profissional encontrado.";
+            list.appendChild(li);
+          } else {
+            matches.forEach(item => {
+              const li = document.createElement("li");
+
+              const name = document.createElement("span");
+              name.textContent =
+                `${item.position}. ${item.person.name} — ${item.person.count} filmes`;
+
+              const average = document.createElement("span");
+              average.className = "professional-average";
+              average.textContent =
+                formatScore(item.person.average);
+
+              li.append(name, average);
+              list.appendChild(li);
+            });
+          }
+
+          list.hidden = false;
+        }
+
+        search.addEventListener("input", showResults);
+
+        searchArea.append(heading, search, list);
+        container.appendChild(searchArea);
       }
     }
 

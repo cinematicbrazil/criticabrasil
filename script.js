@@ -37,7 +37,7 @@ const movies = [
   { title: "Nada a Perder 2", year: 2019, genre: "Drama", director: "Alexandre Avancini" },
   { title: "Divaldo - O Mensageiro da Paz", year: 2019, genre: "Drama", director: "Clovis Mello" },
   { title: "Os Farofeiros 3", year: 2026, genre: "Comédia", director: "Roberto Santucci" },
-  { title: "Pacarrete", year: 2020, genre: "Drama", director: "Allan Deberton" },
+  { title: "Pacarrete", year: 2019, genre: "Drama", director: "Allan Deberton" },
   { title: "A Febre", year: 2020, genre: "Drama", director: "Maya Da-Rin" },
   { title: "A Sombra do Pai", year: 2019, genre: "Drama / Terror", director: "Gabriela Amaral Almeida" },
   { title: "Marighella", year: 2021, genre: "Drama / Ação", director: "Wagner Moura" },

@@ -1,0 +1,722 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176B43">
+  <meta name="description" content="Conheça jornais, revistas, portais e publicações especializadas que integram o CríticaBrasil.">
+  <title>Publicações | CríticaBrasil</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .publications-section {
+      padding: 65px 0 90px;
+    }
+
+    .publications-heading {
+      margin-bottom: 35px;
+    }
+
+    .publications-heading h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 12px;
+    }
+
+    .publications-heading p {
+      color: var(--muted);
+      max-width: 680px;
+      line-height: 1.7;
+    }
+
+    .publication-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .publication-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .publication-stat strong {
+      display: block;
+      color: var(--green);
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .publication-stat span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .publications-filters {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .publications-filters input,
+    .publications-filters select {
+      width: 100%;
+      min-width: 0;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .publications-filters input:focus,
+    .publications-filters select:focus {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+
+    .publications-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .publication-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 23px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .publication-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(20, 50, 30, 0.08);
+    }
+
+    .publication-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .publication-card h2 {
+      font-size: 1.15rem;
+      line-height: 1.4;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .publication-category {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green-dark);
+      border-radius: 20px;
+      padding: 6px 10px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .publication-description {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      margin-bottom: 17px;
+    }
+
+    .publication-count {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .publication-count strong {
+      color: var(--green);
+    }
+
+    .publication-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .publication-link {
+      color: var(--green);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .publication-link:hover {
+      text-decoration: underline;
+    }
+
+    .publication-reviews {
+      margin-top: 18px;
+      border-top: 1px solid var(--border);
+      padding-top: 15px;
+    }
+
+    .publication-reviews summary {
+      cursor: pointer;
+      color: var(--green);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .publication-review-list {
+      list-style: none;
+      padding: 0;
+      margin: 15px 0 0;
+    }
+
+    .publication-review-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .publication-review-list li:last-child {
+      border-bottom: none;
+    }
+
+    .publication-review-list a {
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .publication-review-list a:hover {
+      color: var(--green);
+      text-decoration: underline;
+    }
+
+    .publication-review-list span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.76rem;
+      margin-top: 5px;
+    }
+
+    .publications-empty {
+      grid-column: 1 / -1;
+      padding: 45px 20px;
+      text-align: center;
+      background: var(--surface);
+      border-radius: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 700px) {
+      .publications-section {
+        padding: 45px 0 65px;
+      }
+
+      .publications-filters {
+        grid-template-columns: 1fr;
+      }
+
+      .publications-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .publication-card-top {
+        flex-direction: column;
+      }
+
+      .publication-stats {
+        gap: 10px;
+      }
+
+      .publication-stat {
+        padding: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- CABEÇALHO -->
+<header class="header">
+  <div class="container nav-container">
+
+    <a href="index.html" class="brand" aria-label="CríticaBrasil - Início">
+      <img
+        src="criticabrasil-logo.png"
+        alt="CríticaBrasil"
+        class="brand-logo"
+      >
+    </a>
+
+    <nav class="navigation">
+      <a href="index.html">Início</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="publicacoes.html" class="active">Publicações</a>
+      <a href="index.html#sobre">Sobre</a>
+      <a href="metodologia.html">Metodologia</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+  <section class="publications-section">
+    <div class="container">
+
+      <div class="publications-heading">
+        <span class="section-kicker">CRÍTICA CINEMATOGRÁFICA</span>
+        <h1>Publicações</h1>
+
+        <p>
+          Conheça os jornais, revistas, portais e veículos especializados
+          que publicam as avaliações profissionais reunidas pelo
+          CríticaBrasil.
+        </p>
+      </div>
+
+      <div class="publication-stats">
+
+        <div class="publication-stat">
+          <strong id="publicationTotal">0</strong>
+          <span>Publicações cadastradas</span>
+        </div>
+
+        <div class="publication-stat">
+          <strong id="reviewTotal">0</strong>
+          <span>Críticas cadastradas</span>
+        </div>
+
+      </div>
+
+      <div class="publications-filters">
+
+        <input
+          type="search"
+          id="publicationSearch"
+          placeholder="Buscar publicação..."
+          aria-label="Buscar publicação"
+        >
+
+        <select id="publicationCategory" aria-label="Filtrar por categoria">
+          <option value="">Todas as categorias</option>
+          <option value="Jornal">Jornais</option>
+          <option value="Revista">Revistas</option>
+          <option value="Portal">Portais e sites</option>
+          <option value="Especializado">Especializados em cinema</option>
+          <option value="Internacional">Internacionais</option>
+        </select>
+
+      </div>
+
+      <div id="publicationsGrid" class="publications-grid">
+        <p class="publications-empty">Carregando publicações...</p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- RODAPÉ -->
+<footer class="footer">
+  <div class="container footer-content">
+
+    <a href="index.html" class="footer-brand">
+      CB<span>.</span> CríticaBrasil
+    </a>
+
+    <p>O cinema brasileiro sob o olhar da crítica.</p>
+
+    <a href="politica.html" class="footer-policy">
+      Política e Direitos Autorais
+    </a>
+
+    <a href="metodologia.html" class="footer-policy">
+      Metodologia
+    </a>
+
+    <span>
+      © 2026 CríticaBrasil. Projeto independente e sem fins lucrativos.
+    </span>
+
+  </div>
+</footer>
+
+<script src="criticas.js?v=5"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const grid = document.getElementById("publicationsGrid");
+  const searchInput = document.getElementById("publicationSearch");
+  const categoryFilter = document.getElementById("publicationCategory");
+
+  const publicationTotal = document.getElementById("publicationTotal");
+  const reviewTotal = document.getElementById("reviewTotal");
+
+  const reviews = typeof professionalReviews !== "undefined"
+    ? professionalReviews
+    : [];
+
+  function normalize(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  }
+
+  function classifyPublication(name, url) {
+
+    const normalizedName = normalize(name);
+
+    let hostname = "";
+
+    try {
+      hostname = new URL(url).hostname.replace(/^www\./, "");
+    } catch (error) {
+      hostname = "";
+    }
+
+    const newspapers = [
+      "folha de s.paulo",
+      "o globo",
+      "estadao",
+      "estado de s. paulo",
+      "correio braziliense",
+      "diario de pernambuco",
+      "diario de cuiaba",
+      "diario do rio",
+      "uol",
+      "the new york times"
+    ];
+
+    const magazines = [
+      "veja",
+      "veja sao paulo",
+      "piaui",
+      "carta capital",
+      "epoca",
+      "superinteressante",
+      "bravo"
+    ];
+
+    const specialized = [
+      "omelete",
+      "adorocinema",
+      "papo de cinema",
+      "plano critico",
+      "cineplayers",
+      "cinemacao",
+      "cinecriticas",
+      "vertentes do cinema",
+      "pipocas club",
+      "leitura filmica",
+      "oxente pipoca",
+      "rapsodia boemia",
+      "filmes e filmes",
+      "diario dos filmes",
+      "enlatado",
+      "vivente andante",
+      "a toupeira",
+      "observatorio da imprensa"
+    ];
+
+    if (
+      hostname &&
+      !hostname.endsWith(".br") &&
+      !hostname.endsWith(".com.br") &&
+      !hostname.endsWith(".org.br")
+    ) {
+      return "Internacional";
+    }
+
+    if (magazines.some(item => normalizedName.includes(normalize(item)))) {
+      return "Revista";
+    }
+
+    if (newspapers.some(item => normalizedName.includes(normalize(item)))) {
+      return "Jornal";
+    }
+
+    if (specialized.some(item => normalizedName.includes(normalize(item)))) {
+      return "Especializado";
+    }
+
+    return "Portal";
+  }
+
+  function getDescription(category) {
+
+    const descriptions = {
+      "Jornal": "Veículo jornalístico com cobertura cultural e cinematográfica.",
+      "Revista": "Publicação editorial com conteúdo cultural e cinematográfico.",
+      "Portal": "Portal ou publicação digital com conteúdo e avaliações de cinema.",
+      "Especializado": "Veículo dedicado à crítica e à cobertura cinematográfica.",
+      "Internacional": "Publicação internacional com avaliações cinematográficas."
+    };
+
+    return descriptions[category] || descriptions.Portal;
+  }
+
+  function getPublications() {
+
+    const publications = new Map();
+
+    reviews.forEach(review => {
+
+      if (!review.outlet) return;
+
+      const name = String(review.outlet).trim();
+      const key = normalize(name);
+
+      if (!publications.has(key)) {
+        publications.set(key, {
+          name: name,
+          reviews: [],
+          urls: []
+        });
+      }
+
+      const publication = publications.get(key);
+
+      publication.reviews.push(review);
+
+      if (review.reviewUrl && !publication.urls.includes(review.reviewUrl)) {
+        publication.urls.push(review.reviewUrl);
+      }
+
+    });
+
+    return Array.from(publications.values())
+      .map(publication => {
+
+        const firstUrl = publication.urls[0] || "";
+
+        publication.category = classifyPublication(
+          publication.name,
+          firstUrl
+        );
+
+        publication.description = getDescription(publication.category);
+
+        return publication;
+
+      })
+      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+
+  }
+
+  const publications = getPublications();
+
+  publicationTotal.textContent = publications.length;
+  reviewTotal.textContent = reviews.length;
+
+  function createElement(tag, className, text) {
+
+    const element = document.createElement(tag);
+
+    if (className) {
+      element.className = className;
+    }
+
+    if (text !== undefined) {
+      element.textContent = text;
+    }
+
+    return element;
+  }
+
+  function renderPublications() {
+
+    const search = normalize(searchInput.value);
+    const category = categoryFilter.value;
+
+    const filtered = publications.filter(publication => {
+
+      const matchesSearch = normalize(publication.name).includes(search);
+
+      const matchesCategory =
+        !category || publication.category === category;
+
+      return matchesSearch && matchesCategory;
+
+    });
+
+    grid.replaceChildren();
+
+    if (filtered.length === 0) {
+
+      grid.appendChild(
+        createElement(
+          "p",
+          "publications-empty",
+          "Nenhuma publicação encontrada. Tente outra busca ou categoria."
+        )
+      );
+
+      return;
+    }
+
+    filtered.forEach(publication => {
+
+      const card = createElement("article", "publication-card");
+
+      const top = createElement("div", "publication-card-top");
+
+      const title = createElement("h2", "", publication.name);
+
+      const categoryBadge = createElement(
+        "span",
+        "publication-category",
+        publication.category
+      );
+
+      top.append(title, categoryBadge);
+
+      const description = createElement(
+        "p",
+        "publication-description",
+        publication.description
+      );
+
+      const count = createElement("p", "publication-count");
+
+      const countStrong = createElement(
+        "strong",
+        "",
+        publication.reviews.length + " "
+      );
+
+      count.append(
+        countStrong,
+        document.createTextNode(
+          publication.reviews.length === 1
+            ? "crítica cadastrada"
+            : "críticas cadastradas"
+        )
+      );
+
+      const actions = createElement("div", "publication-actions");
+
+      const reviewsDetails = document.createElement("details");
+      reviewsDetails.className = "publication-reviews";
+
+      const summary = createElement(
+        "summary",
+        "",
+        "Consultar críticas (" + publication.reviews.length + ")"
+      );
+
+      const list = createElement("ul", "publication-review-list");
+
+      publication.reviews.forEach(review => {
+
+        const item = document.createElement("li");
+
+        const reviewLink = document.createElement("a");
+
+        reviewLink.textContent = review.movieTitle || "Filme não identificado";
+
+        if (review.reviewUrl) {
+
+          try {
+            const url = new URL(review.reviewUrl);
+
+            if (url.protocol === "https:" || url.protocol === "http:") {
+              reviewLink.href = url.href;
+              reviewLink.target = "_blank";
+              reviewLink.rel = "noopener noreferrer";
+            } else {
+              reviewLink.removeAttribute("href");
+            }
+
+          } catch (error) {
+            reviewLink.removeAttribute("href");
+          }
+
+        } else {
+          reviewLink.removeAttribute("href");
+        }
+
+        const critic = createElement(
+          "span",
+          "",
+          "Crítica: " + (review.critic || "Profissional não identificado")
+        );
+
+        item.append(reviewLink, critic);
+        list.appendChild(item);
+
+      });
+
+      reviewsDetails.append(summary, list);
+
+      if (publication.urls.length > 0) {
+
+        const siteLink = document.createElement("a");
+
+        siteLink.className = "publication-link";
+        siteLink.textContent = "Acessar publicação ↗";
+        siteLink.href = publication.urls[0];
+        siteLink.target = "_blank";
+        siteLink.rel = "noopener noreferrer";
+
+        actions.appendChild(siteLink);
+
+      }
+
+      actions.appendChild(reviewsDetails);
+
+      card.append(top, description, count, actions);
+
+      grid.appendChild(card);
+
+    });
+
+  }
+
+  searchInput.addEventListener("input", renderPublications);
+  categoryFilter.addEventListener("change", renderPublications);
+
+  if (reviews.length === 0) {
+
+    grid.innerHTML = "";
+
+    grid.appendChild(
+      createElement(
+        "p",
+        "publications-empty",
+        "Não foi possível carregar as avaliações. Verifique se criticas.js está carregando corretamente."
+      )
+    );
+
+    return;
+  }
+
+  renderPublications();
+
+});
+</script>
+
+</body>
+</html>
+```

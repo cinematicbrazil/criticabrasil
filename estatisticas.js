@@ -6,7 +6,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         ? professionalReviews
         : [];
 
-    // Aceita os dois nomes utilizados pelo projeto.
     const moviesList =
       typeof catalog !== "undefined" && Array.isArray(catalog)
         ? catalog
@@ -173,10 +172,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       .professional-card {
         min-width: 0;
         text-align: center;
-        border: 1px solid var(--border-color, #ddd);
+        border: 1px solid var(--border, #E4EAE5);
         border-radius: 12px;
         overflow: hidden;
-        background: var(--card-bg, #fff);
+        background: var(--white, #fff);
       }
 
       .professional-card img {
@@ -192,8 +191,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         display: flex;
         align-items: center;
         justify-content: center;
-        background: #eee;
-        color: #666;
+        background: var(--green-light, #EAF3ED);
+        color: var(--muted, #68756C);
         font-size: 13px;
       }
 
@@ -227,11 +226,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         width: 100%;
         box-sizing: border-box;
         padding: 13px 15px;
-        border: 1px solid var(--border-color, #ccc);
+        border: 1px solid var(--border, #E4EAE5);
         border-radius: 8px;
-        background: var(--card-bg, #fff);
-        color: inherit;
-        font: inherit;
+        background: var(--white, #fff);
+        color: var(--ink, #17251C);
+        font-family: inherit;
+        font-size: 13px;
         outline: none;
       }
 
@@ -244,12 +244,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         list-style: none;
         padding: 0;
         margin: 12px 0 0;
-        border-top: 1px solid var(--border-color, #ddd);
+        border-top: 1px solid var(--border, #E4EAE5);
       }
 
       .professional-list li {
         padding: 13px 8px;
-        border-bottom: 1px solid var(--border-color, #ddd);
+        border-bottom: 1px solid var(--border, #E4EAE5);
         display: flex;
         justify-content: space-between;
         gap: 12px;
@@ -262,7 +262,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       .professional-list .professional-average {
         white-space: nowrap;
-        font-weight: 600;
+        font-weight: 700;
+        color: var(--green, #176B43);
       }
 
       .professional-list[hidden] {
@@ -279,6 +280,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       @media(max-width: 420px) {
         .professional-top-five {
           grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .professional-list li {
+          font-size: 12px;
         }
       }
     `;
@@ -571,7 +576,6 @@ document.addEventListener("DOMContentLoaded", async () => {
           };
         })
         .filter(person => person.count >= MIN_MOVIES)
-        // Primeiro a maior média; quantidade de filmes desempata.
         .sort((a, b) =>
           b.average - a.average ||
           b.count - a.count ||
@@ -579,7 +583,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         );
     }
 
-    // Exibe cinco cartões e pesquisa os demais profissionais.
+    // Exibe cinco cartões e uma barra de pesquisa em todos os rankings.
     function renderProfessionalRanking(id, ranking) {
       const container = document.getElementById(id);
       if (!container) return;
@@ -593,8 +597,14 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
 
       const topFive = ranking.slice(0, 5);
-      const remaining = ranking.slice(5);
 
+      // Quando existem mais de cinco nomes, pesquisa os restantes.
+      // Quando existem cinco ou menos, permite pesquisar todos.
+      const searchablePeople = ranking.length > 5
+        ? ranking.slice(5)
+        : ranking;
+
+      // Cartões dos cinco primeiros.
       const cards = document.createElement("div");
       cards.className = "professional-top-five";
 
@@ -636,75 +646,74 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       container.appendChild(cards);
 
-      if (remaining.length) {
-        const searchArea = document.createElement("div");
-        searchArea.className = "professional-search-area";
+      // Barra de pesquisa: agora sempre aparece.
+      const searchArea = document.createElement("div");
+      searchArea.className = "professional-search-area";
 
-        const heading = document.createElement("h3");
-        heading.textContent = "Pesquisar outros profissionais";
+      const heading = document.createElement("h3");
+      heading.textContent = "Pesquisar profissionais";
 
-        const search = document.createElement("input");
-        search.type = "search";
-        search.className = "professional-search";
-        search.placeholder = "Digite o nome do profissional...";
-        search.setAttribute(
-          "aria-label",
-          "Pesquisar demais profissionais"
-        );
+      const search = document.createElement("input");
+      search.type = "search";
+      search.className = "professional-search";
+      search.placeholder = "Digite o nome do profissional...";
+      search.setAttribute(
+        "aria-label",
+        "Pesquisar profissionais"
+      );
 
-        const list = document.createElement("ol");
-        list.className = "professional-list";
-        list.hidden = true;
+      const list = document.createElement("ol");
+      list.className = "professional-list";
+      list.hidden = true;
 
-        function showResults() {
-          const query = normalize(search.value.trim());
+      function showResults() {
+        const query = normalize(search.value.trim());
 
-          list.replaceChildren();
+        list.replaceChildren();
 
-          if (!query) {
-            list.hidden = true;
-            return;
-          }
-
-          const matches = remaining
-            .map((person, index) => ({
-              person,
-              position: index + 6
-            }))
-            .filter(item =>
-              normalize(item.person.name).includes(query)
-            );
-
-          if (!matches.length) {
-            const li = document.createElement("li");
-            li.textContent = "Nenhum profissional encontrado.";
-            list.appendChild(li);
-          } else {
-            matches.forEach(item => {
-              const li = document.createElement("li");
-
-              const name = document.createElement("span");
-              name.textContent =
-                `${item.position}. ${item.person.name} — ${item.person.count} filmes`;
-
-              const average = document.createElement("span");
-              average.className = "professional-average";
-              average.textContent =
-                formatScore(item.person.average);
-
-              li.append(name, average);
-              list.appendChild(li);
-            });
-          }
-
-          list.hidden = false;
+        if (!query) {
+          list.hidden = true;
+          return;
         }
 
-        search.addEventListener("input", showResults);
+        const matches = searchablePeople
+          .map(person => ({
+            person,
+            position: ranking.indexOf(person) + 1
+          }))
+          .filter(item =>
+            normalize(item.person.name).includes(query)
+          );
 
-        searchArea.append(heading, search, list);
-        container.appendChild(searchArea);
+        if (!matches.length) {
+          const li = document.createElement("li");
+          li.textContent = "Nenhum profissional encontrado.";
+          list.appendChild(li);
+        } else {
+          matches.forEach(item => {
+            const li = document.createElement("li");
+
+            const name = document.createElement("span");
+            name.textContent =
+              `${item.position}. ${item.person.name} — ${item.person.count} filmes`;
+
+            const average = document.createElement("span");
+            average.className = "professional-average";
+            average.textContent =
+              formatScore(item.person.average);
+
+            li.append(name, average);
+            list.appendChild(li);
+          });
+        }
+
+        list.hidden = false;
       }
+
+      search.addEventListener("input", showResults);
+
+      searchArea.append(heading, search);
+      container.append(searchArea, list);
     }
 
     renderProfessionalRanking(

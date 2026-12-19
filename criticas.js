@@ -1193,4 +1193,30 @@ reviewUrl: "https://www.omelete.com.br/filmes/criticas/manas-marianna-brennand-c
     weight: 1,
     reviewUrl: "https://meioamargo.com/critica-minha-irma-e-eu-2013/"
   },
+    // ========================================
+  // MINHA VIDA EM MARTE (2018)
+  // ========================================
+
+  {
+    movieTitle: "Minha Vida em Marte",
+    movieYear: 2018,
+    outlet: "AdoroCinema",
+    critic: "Francisco Russo",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "3,0/5",
+    weight: 2,
+    reviewUrl: "https://www.adorocinema.com/filmes/filme-261157/criticas-adorocinema/"
+  },
+  {
+    movieTitle: "Minha Vida em Marte",
+    movieYear: 2018,
+    outlet: "Papo de Cinema",
+    critic: "Média dos críticos do veículo",
+    score: 45,
+    scoreMax: 100,
+    originalScore: "Média: 4,5/10",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/minha-vida-em-marte/"
+  },
 ];

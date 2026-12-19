@@ -1157,4 +1157,3 @@ reviewUrl: "https://www.omelete.com.br/filmes/criticas/manas-marianna-brennand-c
     reviewUrl: "https://cineuropa.org/en/newsdetail/466631/"
   }
 ];
-```

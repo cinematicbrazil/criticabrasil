@@ -1155,5 +1155,42 @@ reviewUrl: "https://www.omelete.com.br/filmes/criticas/manas-marianna-brennand-c
     editorialScoreMax: 100,
     weight: 2,
     reviewUrl: "https://cineuropa.org/en/newsdetail/466631/"
-  }
+  },
+    // ========================================
+  // MINHA IRMÃ E EU (2023)
+  // ========================================
+
+  {
+    movieTitle: "Minha Irmã e Eu",
+    movieYear: 2023,
+    outlet: "Papo de Cinema",
+    critic: "Média dos críticos do veículo",
+    score: 63,
+    scoreMax: 100,
+    originalScore: "Média: 6,3/10",
+    weight: 2,
+    reviewUrl: "https://www.papodecinema.com.br/filmes/minha-irma-e-eu/critica"
+  },
+  {
+    movieTitle: "Minha Irmã e Eu",
+    movieYear: 2023,
+    outlet: "AdoroCinema",
+    critic: "Katiúscia Vianna",
+    score: 70,
+    scoreMax: 100,
+    originalScore: "3,5/5",
+    weight: 2,
+    reviewUrl: "https://www.adorocinema.com/filmes/filme-271467/"
+  },
+  {
+    movieTitle: "Minha Irmã e Eu",
+    movieYear: 2023,
+    outlet: "Meio Amargo",
+    critic: "Bruno Carmelo",
+    score: 60,
+    scoreMax: 100,
+    originalScore: "6/10",
+    weight: 1,
+    reviewUrl: "https://meioamargo.com/critica-minha-irma-e-eu-2013/"
+  },
 ];

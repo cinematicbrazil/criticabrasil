@@ -1304,6 +1304,160 @@ originalScore: "Média: 7,4/10",
 weight: 2,
 reviewUrl: "https://www.papodecinema.com.br/filmes/a-febre/critica/null"
 },
+  {
+  movieTitle: "A Febre",
+  movieYear: 2019,
+  outlet: "The Guardian",
+  critic: "Peter Bradshaw",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5 estrelas",
+  weight: 1,
+  reviewUrl: "https://www.theguardian.com/film/2021/aug/03/the-fever-review-indigenous-brazilians-maya-da-rin"
+},
+{
+  movieTitle: "A Febre",
+  movieYear: 2019,
+  outlet: "Little White Lies",
+  critic: "Matt Turner",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5 estrelas",
+  weight: 1,
+  reviewUrl: "https://lwlies.com/reviews/the-fever/"
+},
+{
+  movieTitle: "A Febre",
+  movieYear: 2019,
+  outlet: "CineVue",
+  critic: "Christopher Machell",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "5/5 estrelas",
+  weight: 1,
+  reviewUrl: "https://www.cine-vue.com/"
+},
+{
+  movieTitle: "A Febre",
+  movieYear: 2019,
+  outlet: "The Upcoming",
+  critic: "Joe Milo",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5 estrelas",
+  weight: 1,
+  reviewUrl: "https://www.theupcoming.co.uk/"
+},
+{
+  movieTitle: "A Febre",
+  movieYear: 2019,
+  outlet: "Loud and Clear Reviews",
+  critic: "Myrthe Leenders",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "5/5 estrelas",
+  weight: 1,
+  reviewUrl: "https://loudandclearreviews.com/"
+},
+{
+  movieTitle: "A Febre",
+  movieYear: 2019,
+  outlet: "RogerEbert.com",
+  critic: "Roxana Hadadi",
+  score: 75,
+  scoreMax: 100,
+  originalScore: "3/4 estrelas",
+  weight: 1,
+  reviewUrl: "https://www.rogerebert.com/reviews/the-fever-movie-review-2021"
+},
+{
+  movieTitle: "A Febre",
+  movieYear: 2019,
+  outlet: "Otros Cines",
+  critic: "Diego Batlle",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "4,5/5 estrelas",
+  weight: 1,
+  reviewUrl: "https://www.otroscines.com/nota-14904-critica-de-a-febre-de-maya-da-rin-ganadora-del-premio-a"
+},
+{
+  movieTitle: "A Febre",
+  movieYear: 2019,
+  outlet: "The Film Stage",
+  critic: "Leonardo Goi",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Nota A- (avaliação editorial convertida internamente)",
+  weight: 1,
+  reviewUrl: "https://thefilmstage.com/locarno-review-the-fever-is-a-quiet-heart-breaking-story-of-resilience-in-brazil/"
+},
+{
+  movieTitle: "A Febre",
+  movieYear: 2019,
+  outlet: "The New York Times",
+  critic: "Devika Girish",
+  editorialScore: 95,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://www.nytimes.com/"
+},
+{
+  movieTitle: "A Febre",
+  movieYear: 2019,
+  outlet: "Los Angeles Times",
+  critic: "Carlos Aguilar",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://www.latimes.com/entertainment-arts/movies/story/2021-03-18/review-the-fever-brazil-indigenous"
+},
+{
+  movieTitle: "A Febre",
+  movieYear: 2019,
+  outlet: "Slant Magazine",
+  critic: "Pat Brown",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://www.slantmagazine.com/film/the-fever-review-maya-da-rin/"
+},
+{
+  movieTitle: "A Febre",
+  movieYear: 2019,
+  outlet: "Sight and Sound",
+  critic: "Laura Davis",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/fever-review-maya-da-rin-dreams-migrant-amazonians-heartache"
+},
+{
+  movieTitle: "A Febre",
+  movieYear: 2019,
+  outlet: "Cineuropa",
+  critic: "Giorgia Del Don",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://cineuropa.org/en/newsdetail/376368/"
+},
+{
+  movieTitle: "A Febre",
+  movieYear: 2019,
+  outlet: "FIPRESCI",
+  critic: "Juliette Goudot",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://fipresci.org/report/the-fever/"
+},
 {
 movieTitle: "A Febre",
 movieYear: 2020,
@@ -1605,5 +1759,323 @@ editorialScoreMax: 100,
 originalScore: "Crítica qualitativa, sem nota numérica",
 weight: 1,
 reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-review"
+},
+
+// ========================================
+// BACURAU (2019) — CRÍTICAS INTERNACIONAIS
+// ========================================
+
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "The Guardian",
+  critic: "Peter Bradshaw",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5 estrelas",
+  weight: 1,
+  reviewUrl: "https://www.theguardian.com/film/2019/may/15/bacurau-review-brazil-outback-western-cannes"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "The Film Stage",
+  critic: "Giovanni Marchini Camia",
+  score: 91,
+  scoreMax: 100,
+  originalScore: "91/100 — pontuação normalizada pelo agregador",
+  weight: 1,
+  reviewUrl: "https://thefilmstage.com/cannes-review-bacurau-is-a-john-carpenter-inspired-politically-fueled-revenge-fantasy/"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Boston Globe",
+  critic: "Ty Burr",
+  score: 88,
+  scoreMax: 100,
+  originalScore: "88/100 — pontuação normalizada pelo agregador",
+  weight: 1,
+  reviewUrl: "https://www.bostonglobe.com/2020/03/26/arts/brazilian-hit-bacurau-tells-weird-wonderful-tale-perseverance/"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "The New York Times",
+  critic: "Manohla Dargis",
+  editorialScore: 95,
+  editorialScoreMax: 100,
+  originalScore: "Critic's Pick — crítica sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://www.nytimes.com/2020/03/05/movies/bacurau-review.html"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Screen Daily",
+  critic: "Wendy Ide",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://www.screendaily.com/reviews/bacurau-cannes-review/5139446.article"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "RogerEbert.com",
+  critic: "Monica Castillo",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://www.rogerebert.com/reviews/bacurau-movie-review-2020"
+},
+  {
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Cineplayers",
+  critic: "Francisco Carbone",
+  score: 95,
+  scoreMax: 100,
+  originalScore: "9,5/10",
+  weight: 1,
+  reviewUrl: "https://variety.cineplayers.com/criticas/bacurau"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Cinema em Cena",
+  critic: "Pablo Villaça",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "5/5",
+  weight: 2,
+  reviewUrl: "https://cinemaemcena.com.br/criticas/bacurau"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "AdoroCinema",
+  critic: "Bruno Carmelo",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "3,5/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-247818/criticas-adorocinema/"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Papo de Cinema",
+  critic: "Média de 14 críticos",
+  score: 86,
+  scoreMax: 100,
+  originalScore: "Média: 8,6/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/bacurau/"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Maxiverso",
+  critic: "Crítica do veículo",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "5/5",
+  weight: 1,
+  reviewUrl: "https://maxiverso.com.br/blog/2019/08/29/critica-bacurau/"
+},
+// ========================================
+// BACURAU (2019) — CRÍTICAS BRASILEIRAS
+// AVALIAÇÕES EDITORIAIS INTERNAS
+// ========================================
+
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Cineweb",
+  critic: "Neusa Barbosa",
+  editorialScore: 95,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://www.cineweb.com.br/filmes/filme.php?id_filme=6740"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Folha de S.Paulo",
+  critic: "Inácio Araujo",
+  editorialScore: 75,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2019/08/bacurau-e-feito-com-raiva-e-troca-a-sutileza-pelo-ataque-direto.shtml"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Diário de Pernambuco",
+  critic: "Emmanuel Bento",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.diariodepernambuco.com.br/noticia/viver/2019/08/critica-bacurau-e-o-nordeste-que-resiste-a-barbarie-fascista.html"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Veja",
+  critic: "Isabela Boscov",
+  editorialScore: 55,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://veja.abril.com.br/coluna/isabela-boscov/bacurau/"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Críticos.com.br",
+  critic: "Maria Caú",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://criticos.com.br/?p=11659&cat=1"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Críticos.com.br",
+  critic: "Luiz Fernando Gallego",
+  editorialScore: 45,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://criticos.com.br/?p=11599&cat=1"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Carmattos",
+  critic: "Carlos Alberto Mattos",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://carmattos.com/2019/08/25/alegoria-do-pequeno-que-resiste/"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Portal Correio",
+  critic: "Renato Félix",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://portalcorreio.com.br/supremacismo-branco-e-pano-de-fundo-em-bacurau/"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Canaltech",
+  critic: "Sihan Felix",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://canaltech.com.br/cinema/critica-bacurau-a-historia-cobra-148369/"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Estado da Arte",
+  critic: "Miguel Forlin",
+  editorialScore: 55,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://estadodaarte.estadao.com.br/a-baixeza-de-bacurau/"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Observatório do Cinema",
+  critic: "Caio Lopes",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://observatoriodocinema.uol.com.br/criticas/criticas-de-filmes/2019/08/critica-bacurau"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "CineClick",
+  critic: "Daniel Reininger",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://cineclick.uol.com.br/criticas/bacurau"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Cinepop",
+  critic: "Pedro Sobreiro",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://cinepop.com.br/critica-bacurau-a-grande-chance-do-brasil-no-oscar-2020-220585/"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "G1",
+  critic: "Cesar Soto",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://g1.globo.com/pop-arte/cinema/noticia/2019/08/22/bacurau-brinca-com-generos-e-expectativas-em-cronica-violenta-e-sarcastica-g1-ja-viu"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Cinema com Rapadura",
+  critic: "Vinícius Volcof",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://cinemacomrapadura.com.br/criticas/557452/critica-bacurau-2019-um-filme-e-um-passaro-que-nao-se-apequena/"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Continente",
+  critic: "Mariane Morisawa",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://revistacontinente.com.br/edicoes/223/-bacurau---e-um-brasil-distopico"
+},
+{
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Correio",
+  critic: "Roberto Harfush Midlej",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://www.correio24horas.com.br/noticia/nid/muito-violento-e-com-historia-inusitada-bacurau-e-thriller-e-western/"
 },
 ];

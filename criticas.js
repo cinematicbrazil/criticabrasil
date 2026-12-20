@@ -3525,4 +3525,239 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www.papodecinema.com.br/filmes/alemao-2/critica/"
 },
+  // ========================================
+// BOI NEON (2015)
+// ========================================
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "AdoroCinema",
+  critic: "Renato Hermsdorff",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "4,5/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-227756/criticas-adorocinema/"
+},
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "Papo de Cinema",
+  critic: "Marcelo Müller",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/boi-neon-2/critica/"
+},
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "Cineplayers",
+  critic: "Rafael W. Oliveira",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://variety.cineplayers.com/criticas/boi-neon"
+},
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "Cinema em Cena",
+  critic: "Pablo Villaça",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "5/5",
+  weight: 2,
+  reviewUrl: "https://cinemaemcena.com.br/criticas/boi-neon"
+},
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "Folha de S.Paulo",
+  critic: "Guilherme Genestreti",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2015/09/1677350-boi-neon-exibe-em-veneza-um-nordeste-sem-cliches.shtml"
+},
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "Cineweb",
+  critic: "Alysson Oliveira",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://www.cineweb.com.br/"
+},
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "Cinética",
+  critic: "Fabian Cantierri",
+  editorialScore: 65,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://revistacinetica.com.br/"
+},
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "Revista Interlúdio",
+  critic: "Calac Nogueira",
+  editorialScore: 65,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://www.revistainterludio.com.br/"
+},
+
+// ========================================
+// BOI NEON — CRÍTICAS INTERNACIONAIS
+// ========================================
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "The New York Times",
+  critic: "Stephen Holden",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "100/100",
+  weight: 2,
+  reviewUrl: "https://www.nytimes.com/2016/04/08/movies/neon-bull-review.html"
+},
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "The Village Voice",
+  critic: "Alan Scherstuhl",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "100/100",
+  weight: 2,
+  reviewUrl: "https://www.villagevoice.com/film/brazil-s-neon-bull-is-frank-and-gorgeous-8474891"
+},
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "IndieWire",
+  critic: "Eric Kohn",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "100/100",
+  weight: 2,
+  reviewUrl: "https://www.indiewire.com/criticism/culture/toronto-review-neon-bull-is-the-great-discovery-of-this-years-festival-57790/"
+},
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "Slant Magazine",
+  critic: "Chuck Bowen",
+  score: 88,
+  scoreMax: 100,
+  originalScore: "88/100",
+  weight: 1,
+  reviewUrl: "https://www.slantmagazine.com/film/review/neon-bull"
+},
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "The Playlist",
+  critic: "Katie Walsh",
+  score: 83,
+  scoreMax: 100,
+  originalScore: "83/100",
+  weight: 1,
+  reviewUrl: "https://theplaylist.net/marrakech-review-gabriel-mascaros-remarkable-arresting-neon-bull-20151217/"
+},
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "The Globe and Mail",
+  critic: "Barry Hertz",
+  score: 88,
+  scoreMax: 100,
+  originalScore: "88/100",
+  weight: 2,
+  reviewUrl: "http://www.theglobeandmail.com/arts/film/film-reviews/neon-bull-is-an-arresting-work-of-visual-ambition/article29996322/"
+},
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "Variety",
+  critic: "Peter Debruge",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "80/100",
+  weight: 2,
+  reviewUrl: "http://variety.com/2015/film/reviews/neon-bull-venice-film-review-1201584981/"
+},
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "The Hollywood Reporter",
+  critic: "Boyd van Hoeij",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "80/100",
+  weight: 2,
+  reviewUrl: "http://www.hollywoodreporter.com/review/neon-bull-boi-neon-venice-820017"
+},
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "The A.V. Club",
+  critic: "Mike D'Angelo",
+  score: 67,
+  scoreMax: 100,
+  originalScore: "67/100",
+  weight: 1,
+  reviewUrl: "http://www.avclub.com/review/brazilian-rodeo-drama-neon-bull-gets-style-and-sha-234821"
+},
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "RogerEbert.com",
+  critic: "Godfrey Cheshire",
+  score: 63,
+  scoreMax: 100,
+  originalScore: "2,5/4",
+  weight: 2,
+  reviewUrl: "https://www.rogerebert.com/reviews/neon-bull-2016"
+},
+
+{
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "Screen Daily",
+  critic: "Lee Marshall",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.screendaily.com/reviews/neon-bull-review/5092465.article"
+},
 ];

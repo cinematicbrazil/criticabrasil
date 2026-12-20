@@ -9702,4 +9702,114 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://screamyell.com.br/site/2026/11/10/cinema-vicentina-pede-desculpas-de-gabriel-martins-e-uma-epopeia-sobre-a-complexidade-do-luto-humano/"
 },
+  {
+  movieTitle: "Bingo: O Rei das Manhãs",
+  movieYear: 2017,
+  outlet: "AdoroCinema",
+  critic: "Lucas Salgado",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "4.5/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-240642/criticas-adorocinema/"
+},
+{
+  movieTitle: "Bingo: O Rei das Manhãs",
+  movieYear: 2017,
+  outlet: "Cinema em Cena",
+  critic: "Pablo Villaça",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 2,
+  reviewUrl: "https://cinemaemcena.com.br/criticas/bingo-o-rei-das-manhas"
+},
+{
+  movieTitle: "Bingo: O Rei das Manhãs",
+  movieYear: 2017,
+  outlet: "Papo de Cinema",
+  critic: "Robledo Milani",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/bingo-o-rei-das-manhas/critica/"
+},
+{
+  movieTitle: "Bingo: O Rei das Manhãs",
+  movieYear: 2017,
+  outlet: "Papo de Cinema",
+  critic: "Yuri Correa",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/bingo-o-rei-das-manhas/critica/"
+},
+{
+  movieTitle: "Bingo: O Rei das Manhãs",
+  movieYear: 2017,
+  outlet: "Papo de Cinema",
+  critic: "Matheus Bonez",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/bingo-o-rei-das-manhas/critica/"
+},
+{
+  movieTitle: "Bingo: O Rei das Manhãs",
+  movieYear: 2017,
+  outlet: "Papo de Cinema",
+  critic: "Marcelo Müller",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/bingo-o-rei-das-manhas/critica/"
+},
+{
+  movieTitle: "Bingo: O Rei das Manhãs",
+  movieYear: 2017,
+  outlet: "Papo de Cinema",
+  critic: "Leonardo Ribeiro",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "7/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/bingo-o-rei-das-manhas/critica/"
+},
+{
+  movieTitle: "Bingo: O Rei das Manhãs",
+  movieYear: 2017,
+  outlet: "Papo de Cinema",
+  critic: "Bianca Zasso",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/bingo-o-rei-das-manhas/critica/"
+},
+{
+  movieTitle: "Bingo: O Rei das Manhãs",
+  movieYear: 2017,
+  outlet: "Papo de Cinema",
+  critic: "Rodrigo de Oliveira",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/bingo-o-rei-das-manhas/critica/"
+},
+  {
+  movieTitle: "Bingo: O Rei das Manhãs",
+  movieYear: 2017,
+  outlet: "Omelete",
+  critic: "Marcelo Forlani",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/bingo-o-rei-das-manhas-critica"
+},
 ];

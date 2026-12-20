@@ -17,6 +17,7 @@ const movies = [
   { title: "O Agente Secreto", year: 2025, genre: "Drama / Suspense", director: "Kleber Mendonça Filho" },
   { title: "Marte Um", year: 2022, genre: "Drama", director: "Gabriel Martins" },
   { title: "Pedágio", year: 2023, genre: "Drama", director: "Carolina Markowicz" },
+  { title: "Se Eu Fosse Você 3", year: 2026, genre: "Comédia", director: "Anita Barbosa"}, 
   { title: "Retrato de um Certo Oriente", year: 2024, genre: "Drama", director: "Marcelo Gomes" },
   { title: "Motel Destino", year: 2024, genre: "Suspense", director: "Karim Aïnouz" },
   { title: "Que Horas Ela Volta?", year: 2015, genre: "Drama", director: "Anna Muylaert" },

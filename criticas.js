@@ -6498,7 +6498,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
   {
   movieTitle: "As Boas Maneiras",
-  movieYear: 2017,
+  movieYear: 2018,
   outlet: "Papo de Cinema",
   critic: "Marcelo Müller",
   score: 80,
@@ -6509,7 +6509,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "As Boas Maneiras",
-  movieYear: 2017,
+  movieYear: 2018,
   outlet: "AdoroCinema",
   critic: "Rodrigo Torres",
   score: 70,
@@ -6520,7 +6520,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "As Boas Maneiras",
-  movieYear: 2017,
+  movieYear: 2018,
   outlet: "Cineplayers",
   critic: "Francisco Carbone",
   score: 75,
@@ -6531,7 +6531,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "As Boas Maneiras",
-  movieYear: 2017,
+  movieYear: 2018,
   outlet: "Omelete",
   critic: "Marcelo Hessel",
   originalScore: "Crítica qualitativa, sem nota numérica",
@@ -6542,7 +6542,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "As Boas Maneiras",
-  movieYear: 2017,
+  movieYear: 2018,
   outlet: "Cineweb",
   critic: "Neusa Barbosa",
   originalScore: "Crítica qualitativa, sem nota numérica",
@@ -6553,7 +6553,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "As Boas Maneiras",
-  movieYear: 2017,
+  movieYear: 2018,
   outlet: "Screen Daily",
   critic: "Wendy Ide",
   originalScore: "Crítica qualitativa, sem nota numérica",
@@ -6564,7 +6564,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "As Boas Maneiras",
-  movieYear: 2017,
+  movieYear: 2018,
   outlet: "Los Angeles Times",
   critic: "Noel Murray",
   originalScore: "Crítica qualitativa, sem nota numérica",
@@ -6575,7 +6575,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
   {
   movieTitle: "Arábia",
-  movieYear: 2017,
+  movieYear: 2018,
   outlet: "Papo de Cinema",
   critic: "Marcelo Müller",
   score: 90,
@@ -6586,7 +6586,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "Arábia",
-  movieYear: 2017,
+  movieYear: 2018,
   outlet: "AdoroCinema",
   critic: "Lucas Salgado",
   score: 90,
@@ -6597,7 +6597,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "Arábia",
-  movieYear: 2017,
+  movieYear: 2018,
   outlet: "Cineplayers",
   critic: "Francisco Carbone",
   score: 90,
@@ -6608,7 +6608,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "Arábia",
-  movieYear: 2017,
+  movieYear: 2018,
   outlet: "Omelete",
   critic: "Marcelo Hessel",
   originalScore: "Crítica qualitativa, sem nota numérica",
@@ -6619,7 +6619,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "Arábia",
-  movieYear: 2017,
+  movieYear: 2018,
   outlet: "Cineweb",
   critic: "Neusa Barbosa",
   originalScore: "Crítica qualitativa, sem nota numérica",
@@ -6630,7 +6630,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "Arábia",
-  movieYear: 2017,
+  movieYear: 2018,
   outlet: "The Playlist",
   critic: "Bradley Warren",
   originalScore: "Crítica qualitativa, sem nota numérica",
@@ -6641,7 +6641,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "Arábia",
-  movieYear: 2017,
+  movieYear: 2018,
   outlet: "MHD",
   critic: "Cláudio Alves",
   score: 87,

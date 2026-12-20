@@ -91,7 +91,8 @@ function getRecentReviewEntries(catalog) {
       ? professionalReviews
       : [];
 
-  return reviews
+  return [...reviews]
+    .reverse()
     .map(review => {
       const movie = findRecentMovie(review, catalog);
 
@@ -105,7 +106,6 @@ function getRecentReviewEntries(catalog) {
     .filter(Boolean)
     .slice(0, 10);
 }
-
 // ========================================
 // LINK PARA A PÁGINA DO FILME
 // ========================================

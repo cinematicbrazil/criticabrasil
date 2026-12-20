@@ -6,6 +6,8 @@ const API_URL = "https://criticabrasil-api.criticabrasilcb.workers.dev";
 
 const movies = [
   { title: "Ainda Estou Aqui", year: 2024, genre: "Drama", director: "Walter Salles" },
+  { title: "A Sogra Perfeita 2", year: 2025, genre: "Comédia", director: "Bianca Paranhos e Cris D'amato"},
+  { title: "Fogaréu", year: 2026, genre: "Drama", director: "Flávia Neves"},
   { title: "O Agente Secreto", year: 2025, genre: "Drama / Suspense", director: "Kleber Mendonça Filho" },
   { title: "Marte Um", year: 2022, genre: "Drama", director: "Gabriel Martins" },
   { title: "Pedágio", year: 2023, genre: "Drama", director: "Carolina Markowicz" },

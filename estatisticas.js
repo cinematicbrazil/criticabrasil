@@ -157,6 +157,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       container.replaceChildren(wrapper);
     }
 
+    // Estilo dos cartões e das barras de pesquisa.
     const style = document.createElement("style");
 
     style.textContent = `
@@ -324,6 +325,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     setText("total-filmes", moviesList.length);
     setText("total-criticas", reviews.length);
     setText("total-publicacoes", Object.keys(publicationCounts).length);
+
     setText(
       "media-geral",
       averageGeneral === null ? "—" : formatScore(averageGeneral)
@@ -373,6 +375,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           if (!searchResponse.ok) return null;
 
           const searchData = await searchResponse.json();
+
           const year = Number(
             movie.year || movie.release_date?.slice(0, 4)
           );
@@ -398,7 +401,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         return {
           movie,
           score: movieScore(movie),
-          cast: Array.isArray(data?.castDetails) ? data.castDetails : [],
+          cast: Array.isArray(data?.castDetails)
+            ? data.castDetails
+            : [],
           directors: Array.isArray(data?.directorDetails)
             ? data.directorDetails
             : [],
@@ -440,7 +445,11 @@ document.addEventListener("DOMContentLoaded", async () => {
             return response.json();
           })
           .catch(error => {
-            console.warn("Erro ao consultar profissional:", personId, error);
+            console.warn(
+              "Erro ao consultar profissional:",
+              personId,
+              error
+            );
             return null;
           });
 
@@ -463,7 +472,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       const people = new Map();
 
       function addPerson(person, movie, score, isManual = false) {
-        const isObject = typeof person === "object" && person !== null;
+        const isObject =
+          typeof person === "object" && person !== null;
+
         const name = String(
           isObject ? person.name || "" : person || ""
         ).trim();
@@ -475,47 +486,50 @@ document.addEventListener("DOMContentLoaded", async () => {
           : null;
 
         // Créditos manuais sem ID precisam estar no cadastro de exceções.
-        if (!id && (!isManual || !manualNames.has(normalize(name)))) {
+        if (
+          !id &&
+          (!isManual || !manualNames.has(normalize(name)))
+        ) {
           return;
         }
 
         const gender = Number(isObject ? person.gender : 0);
         const isManualBrazilian = manualNames.has(normalize(name));
 
-        // O gênero dos profissionais com ID será validado após consultar
-        // os detalhes completos no endpoint /person do Worker.
+        // Unifica os registros manuais e do TMDB pelo nome normalizado.
+        const key = normalize(name);
 
-        const key = id ? `tmdb-${id}` : `manual-${normalize(name)}`;
+        if (!people.has(key)) {
+          people.set(key, {
+            id,
+            name,
+            photo: isObject ? person.profile_url || null : null,
+            gender,
+            manual: isManualBrazilian,
+            movies: new Map()
+          });
+        }
 
-// Usa o nome normalizado como chave para evitar duplicatas
-// entre créditos do TMDB e informações manuais do catálogo.
-const key = normalize(name);
+        const entry = people.get(key);
 
-if (!people.has(key)) {
-  people.set(key, {
-    id,
-    name,
-    photo: isObject ? person.profile_url || null : null,
-    gender,
-    manual: isManualBrazilian,
-    movies: new Map()
-  });
-}
-
-const entry = people.get(key);
-
-// Completa os dados caso a pessoa tenha sido cadastrada
-// primeiro pelo catálogo e depois identificada pelo TMDB.
-if (!entry.id && id) entry.id = id;
-if (!entry.photo && isObject && person.profile_url) {
-  entry.photo = person.profile_url;
-}
-if (isManualBrazilian) entry.manual = true;
+        // Completa os dados sem criar uma segunda pessoa.
+        if (!entry.id && id) {
+          entry.id = id;
+        }
 
         if (!entry.photo && isObject && person.profile_url) {
           entry.photo = person.profile_url;
         }
 
+        if (!entry.gender && gender) {
+          entry.gender = gender;
+        }
+
+        if (isManualBrazilian) {
+          entry.manual = true;
+        }
+
+        // Evita contar o mesmo filme duas vezes para a mesma pessoa.
         const movieKey = String(
           movie.tmdbId ||
           movie.id ||
@@ -558,7 +572,7 @@ if (isManualBrazilian) entry.manual = true;
         }
       });
 
-      // Só consulta a nacionalidade de quem já tem dois filmes avaliados.
+      // Só consulta os profissionais que já têm dois filmes avaliados.
       const candidates = [...people.values()].filter(
         person => person.movies.size >= MIN_MOVIES
       );
@@ -570,8 +584,7 @@ if (isManualBrazilian) entry.manual = true;
 
         const results = await Promise.all(
           batch.map(async person => {
-            // A lista existente funciona como exceção para brasileiros
-            // cujo local de nascimento não esteja registrado no TMDB.
+            // A lista manual funciona como exceção de nacionalidade.
             if (person.manual) return person;
             if (!person.id) return null;
 
@@ -582,7 +595,9 @@ if (isManualBrazilian) entry.manual = true;
               return null;
             }
 
-            const gender = Number(details.gender || person.gender || 0);
+            const gender = Number(
+              details.gender || person.gender || 0
+            );
 
             if (type === "actor" && gender !== 2) return null;
             if (type === "actress" && gender !== 1) return null;
@@ -601,6 +616,7 @@ if (isManualBrazilian) entry.manual = true;
       return verified
         .map(person => {
           const associatedMovies = [...person.movies.values()];
+
           const average = associatedMovies.reduce(
             (sum, movie) => sum + movie.score,
             0
@@ -634,6 +650,7 @@ if (isManualBrazilian) entry.manual = true;
       }
 
       const topFive = ranking.slice(0, 5);
+
       const searchablePeople = ranking.length > 5
         ? ranking.slice(5)
         : ranking;
@@ -687,7 +704,10 @@ if (isManualBrazilian) entry.manual = true;
       search.type = "search";
       search.className = "professional-search";
       search.placeholder = "Digite o nome do profissional...";
-      search.setAttribute("aria-label", "Pesquisar profissionais");
+      search.setAttribute(
+        "aria-label",
+        "Pesquisar profissionais"
+      );
 
       const list = document.createElement("ol");
       list.className = "professional-list";
@@ -736,21 +756,36 @@ if (isManualBrazilian) entry.manual = true;
       }
 
       search.addEventListener("input", showResults);
+
       searchArea.append(heading, search);
       container.append(searchArea, list);
     }
 
-    // Aguarda os três rankings serem calculados antes de exibi-los.
-    const [actorsRanking, actressesRanking, directorsRanking] =
-      await Promise.all([
-        buildRanking("actors", "actor"),
-        buildRanking("actresses", "actress"),
-        buildRanking("directors", "director")
-      ]);
+    // Calcula os três rankings.
+    const [
+      actorsRanking,
+      actressesRanking,
+      directorsRanking
+    ] = await Promise.all([
+      buildRanking("actors", "actor"),
+      buildRanking("actresses", "actress"),
+      buildRanking("directors", "director")
+    ]);
 
-    renderProfessionalRanking("ranking-atores", actorsRanking);
-    renderProfessionalRanking("ranking-atrizes", actressesRanking);
-    renderProfessionalRanking("ranking-diretores", directorsRanking);
+    renderProfessionalRanking(
+      "ranking-atores",
+      actorsRanking
+    );
+
+    renderProfessionalRanking(
+      "ranking-atrizes",
+      actressesRanking
+    );
+
+    renderProfessionalRanking(
+      "ranking-diretores",
+      directorsRanking
+    );
 
     window.criticabrasilStatistics = {
       evaluatedMovies,
@@ -782,6 +817,7 @@ if (isManualBrazilian) entry.manual = true;
     document.querySelectorAll(".stats-loading").forEach(element => {
       element.textContent =
         "Não foi possível carregar estas estatísticas. Tente atualizar a página.";
+
       element.classList.add("stats-error");
     });
   }

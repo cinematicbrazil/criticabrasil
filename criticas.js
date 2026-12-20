@@ -4265,4 +4265,91 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www.omelete.com.br/filmes/criticas/o-roubo-da-taca-critica"
 },
+  // ========================================
+// NADA A PERDER (2018)
+// ========================================
+
+// FOLHA DE S.PAULO
+
+{
+  movieTitle: "Nada a Perder",
+  movieYear: 2018,
+  outlet: "Folha de S.Paulo",
+  critic: "Crítica da redação",
+  editorialScore: 20,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2018/04/nada-a-perder-e-chapa-branca-como-um-comercial-de-alvejante.shtml"
+},
+
+// ADOROCINEMA
+
+{
+  movieTitle: "Nada a Perder",
+  movieYear: 2018,
+  outlet: "AdoroCinema",
+  critic: "Bruno Carmelo",
+  score: 40,
+  scoreMax: 100,
+  originalScore: "2/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-251860/criticas-adorocinema/"
+},
+
+// PAPO DE CINEMA
+
+{
+  movieTitle: "Nada a Perder",
+  movieYear: 2018,
+  outlet: "Papo de Cinema",
+  critic: "Robledo Milani",
+  editorialScore: 20,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/nada-a-perder/critica/"
+},
+
+// OBSERVATÓRIO DO CINEMA
+
+{
+  movieTitle: "Nada a Perder",
+  movieYear: 2018,
+  outlet: "Observatório do Cinema",
+  critic: "Rodrigo Oliveira",
+  editorialScore: 25,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://observatoriodocinema.com.br/criticas/critica-nada-a-perder-contra-tudo-por-todos/"
+},
+
+// REVISTA DE CINEMA
+
+{
+  movieTitle: "Nada a Perder",
+  movieYear: 2018,
+  outlet: "Revista de Cinema",
+  critic: "Maria do Rosário Caetano",
+  editorialScore: 15,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://revistadecinema.com.br/2018/03/nada-a-perder/"
+},
+
+// VERTENTES DO CINEMA
+
+{
+  movieTitle: "Nada a Perder",
+  movieYear: 2018,
+  outlet: "Vertentes do Cinema",
+  critic: "Jorge Cruz",
+  score: 40,
+  scoreMax: 100,
+  originalScore: "2/5",
+  weight: 1,
+  reviewUrl: "https://vertentesdocinema.com/nada-a-perder-contra-tudo-por-todos/"
+},
 ];

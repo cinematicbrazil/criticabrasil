@@ -1,8 +1,12 @@
 
 /* ========================================
    CRÍTICABRASIL — ADICIONADOS RECENTEMENTE
-   Sistema automático
+   Carrosséis automáticos
 ======================================== */
+
+// ========================================
+// NORMALIZAR TÍTULOS
+// ========================================
 
 function normalizeRecentTitle(title) {
   return String(title || "")
@@ -17,10 +21,15 @@ function normalizeRecentTitle(title) {
 // ========================================
 
 function getRecentCatalog() {
-  const mainList = Array.isArray(movies) ? movies : [];
-  const manualList = Array.isArray(manualMovies)
-    ? manualMovies
-    : [];
+  const mainList =
+    typeof movies !== "undefined" && Array.isArray(movies)
+      ? movies
+      : [];
+
+  const manualList =
+    typeof manualMovies !== "undefined" && Array.isArray(manualMovies)
+      ? manualMovies
+      : [];
 
   const catalog = mainList.map(movie => {
     const manual = manualList.find(item =>
@@ -57,9 +66,11 @@ function getRecentCatalog() {
 // ========================================
 
 function getRecentReviewedMovies(catalog) {
-  const reviews = Array.isArray(professionalReviews)
-    ? professionalReviews
-    : [];
+  const reviews =
+    typeof professionalReviews !== "undefined" &&
+    Array.isArray(professionalReviews)
+      ? professionalReviews
+      : [];
 
   const recent = [];
   const seen = new Set();
@@ -91,7 +102,56 @@ function getRecentReviewedMovies(catalog) {
     }
   });
 
-  return recent.slice(0, 6);
+  return recent.slice(0, 10);
+}
+
+// ========================================
+// OBTER CRÍTICAS DO FILME
+// ========================================
+
+function getRecentMovieReviews(movie) {
+  if (
+    typeof getSharedMovieReviews === "function" &&
+    typeof professionalReviews !== "undefined"
+  ) {
+    return getSharedMovieReviews(movie, professionalReviews) || [];
+  }
+
+  return [];
+}
+
+// ========================================
+// OBTER NOTA DO FILME
+// ========================================
+
+function getRecentMovieScore(movie) {
+  if (typeof getHighlightScore === "function") {
+    return getHighlightScore(movie);
+  }
+
+  if (
+    typeof getSharedMovieScore === "function" &&
+    typeof professionalReviews !== "undefined"
+  ) {
+    return getSharedMovieScore(movie, professionalReviews);
+  }
+
+  return null;
+}
+
+function getRecentMovieScoreClass(score) {
+  if (typeof getHighlightScoreClass === "function") {
+    return getHighlightScoreClass(score);
+  }
+
+  if (typeof getSharedScoreClass === "function") {
+    return getSharedScoreClass(score);
+  }
+
+  if (score <= 48) return "score-red";
+  if (score <= 60) return "score-yellow";
+
+  return "score-green";
 }
 
 // ========================================
@@ -100,8 +160,10 @@ function getRecentReviewedMovies(catalog) {
 
 function createRecentCard(movie, type) {
   const card = document.createElement("a");
+
   card.className = "movie-card movie-card-clickable";
 
+  // LINK PARA A PÁGINA DO FILME
   if (movie.isManual) {
     const manualId = movie.manualId || movie.id;
 
@@ -124,14 +186,18 @@ function createRecentCard(movie, type) {
 
   if (posterUrl) {
     const img = document.createElement("img");
+
     img.src = posterUrl;
     img.alt = `Cartaz de ${movie.title}`;
     img.loading = "lazy";
+
     poster.appendChild(img);
   } else {
     const placeholder = document.createElement("div");
+
     placeholder.className = "poster-placeholder";
     placeholder.textContent = movie.title;
+
     poster.appendChild(placeholder);
   }
 
@@ -148,23 +214,18 @@ function createRecentCard(movie, type) {
 
   info.append(title, year);
 
-  // CRÍTICAS DO FILME
-  const movieReviews =
-    typeof getSharedMovieReviews === "function"
-      ? getSharedMovieReviews(movie, professionalReviews)
-      : [];
+  // CRÍTICAS CADASTRADAS
+  const movieReviews = getRecentMovieReviews(movie);
 
-  const scoreData =
-    typeof getHighlightScore === "function"
-      ? getHighlightScore(movie)
-      : null;
+  // NOTA DO FILME
+  const scoreData = getRecentMovieScore(movie);
 
-  if (scoreData) {
+  if (scoreData && Number.isFinite(Number(scoreData.average))) {
     const score = document.createElement("span");
 
     score.className =
       `movie-status review-score ${
-        getHighlightScoreClass(scoreData.average)
+        getRecentMovieScoreClass(scoreData.average)
       }`;
 
     score.textContent =
@@ -173,29 +234,211 @@ function createRecentCard(movie, type) {
     info.appendChild(score);
   }
 
-  const count = document.createElement("p");
-  count.className = "movie-review-count";
+  // QUANTIDADE DE CRÍTICAS
+  if (movieReviews.length > 0) {
+    const count = document.createElement("p");
 
-  if (type === "reviews") {
+    count.className = "movie-review-count";
     count.textContent =
       `${movieReviews.length} críticas cadastradas`;
-  } else if (movieReviews.length > 0) {
-    count.textContent =
-      `${movieReviews.length} críticas cadastradas`;
-  } else {
+
+    info.appendChild(count);
+  } else if (type === "movies") {
     const status = document.createElement("span");
+
     status.className = "movie-status";
     status.textContent = "Novo no catálogo";
-    info.appendChild(status);
-  }
 
-  if (type === "reviews" || movieReviews.length > 0) {
-    info.appendChild(count);
+    info.appendChild(status);
   }
 
   card.append(poster, info);
 
   return card;
+}
+
+// ========================================
+// CONFIGURAR CARROSSEL
+// ========================================
+
+function setupRecentCarousel(grid) {
+  if (!grid || grid.dataset.carouselReady === "true") {
+    return;
+  }
+
+  grid.dataset.carouselReady = "true";
+
+  const carousel = document.createElement("div");
+  carousel.className = "recent-carousel";
+
+  const viewport = document.createElement("div");
+  viewport.className = "recent-carousel-viewport";
+
+  const previous = document.createElement("button");
+  previous.className = "recent-arrow recent-arrow-prev";
+  previous.type = "button";
+  previous.textContent = "‹";
+  previous.setAttribute("aria-label", "Filmes anteriores");
+
+  const next = document.createElement("button");
+  next.className = "recent-arrow recent-arrow-next";
+  next.type = "button";
+  next.textContent = "›";
+  next.setAttribute("aria-label", "Próximos filmes");
+
+  grid.classList.remove("movie-grid");
+  grid.classList.add("recent-track");
+
+  grid.parentNode.insertBefore(carousel, grid);
+
+  carousel.append(previous, viewport, next);
+  viewport.appendChild(grid);
+
+  let timer = null;
+  let isDragging = false;
+  let startX = 0;
+  let scrollStart = 0;
+  let moved = false;
+
+  function getStep() {
+    const card = grid.querySelector(".movie-card");
+
+    if (!card) return 200;
+
+    const styles = getComputedStyle(grid);
+    const gap = parseFloat(styles.columnGap) || 20;
+
+    return card.getBoundingClientRect().width + gap;
+  }
+
+  function moveNext() {
+    const maxScroll =
+      viewport.scrollWidth - viewport.clientWidth;
+
+    if (maxScroll <= 5) return;
+
+    if (viewport.scrollLeft >= maxScroll - 10) {
+      viewport.scrollTo({
+        left: 0,
+        behavior: "smooth"
+      });
+    } else {
+      viewport.scrollBy({
+        left: getStep(),
+        behavior: "smooth"
+      });
+    }
+  }
+
+  function movePrevious() {
+    const maxScroll =
+      viewport.scrollWidth - viewport.clientWidth;
+
+    if (maxScroll <= 5) return;
+
+    if (viewport.scrollLeft <= 5) {
+      viewport.scrollTo({
+        left: maxScroll,
+        behavior: "smooth"
+      });
+    } else {
+      viewport.scrollBy({
+        left: -getStep(),
+        behavior: "smooth"
+      });
+    }
+  }
+
+  function stopAutoplay() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function startAutoplay() {
+    stopAutoplay();
+
+    timer = setInterval(moveNext, 3500);
+  }
+
+  previous.addEventListener("click", () => {
+    movePrevious();
+    startAutoplay();
+  });
+
+  next.addEventListener("click", () => {
+    moveNext();
+    startAutoplay();
+  });
+
+  // PAUSAR AO PASSAR O MOUSE
+  carousel.addEventListener("mouseenter", stopAutoplay);
+  carousel.addEventListener("mouseleave", startAutoplay);
+
+  // PAUSAR AO USAR O TECLADO
+  carousel.addEventListener("focusin", stopAutoplay);
+  carousel.addEventListener("focusout", startAutoplay);
+
+  // ARRASTAR COM O MOUSE
+  viewport.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "mouse" || event.button !== 0) {
+      return;
+    }
+
+    isDragging = true;
+    moved = false;
+    startX = event.clientX;
+    scrollStart = viewport.scrollLeft;
+
+    viewport.classList.add("is-dragging");
+    viewport.setPointerCapture(event.pointerId);
+
+    stopAutoplay();
+  });
+
+  viewport.addEventListener("pointermove", event => {
+    if (!isDragging) return;
+
+    const distance = event.clientX - startX;
+
+    if (Math.abs(distance) > 5) {
+      moved = true;
+    }
+
+    viewport.scrollLeft = scrollStart - distance;
+  });
+
+  function finishDragging() {
+    if (!isDragging) return;
+
+    isDragging = false;
+    viewport.classList.remove("is-dragging");
+
+    if (moved) {
+      viewport.dataset.dragged = "true";
+
+      setTimeout(() => {
+        delete viewport.dataset.dragged;
+      }, 100);
+    }
+
+    startAutoplay();
+  }
+
+  viewport.addEventListener("pointerup", finishDragging);
+  viewport.addEventListener("pointercancel", finishDragging);
+
+  // IMPEDIR CLIQUE ACIDENTAL DEPOIS DO ARRASTE
+  viewport.addEventListener("click", event => {
+    if (viewport.dataset.dragged === "true") {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, true);
+
+  // INICIAR MOVIMENTO AUTOMÁTICO
+  startAutoplay();
 }
 
 // ========================================
@@ -221,13 +464,13 @@ async function renderRecentSections() {
 
   const catalog = getRecentCatalog();
 
-  // A ordem do catálogo determina os filmes recentes.
-  const recentMovies = catalog.slice(0, 6);
+  // FILMES MAIS RECENTES DO CATÁLOGO
+  const recentMovies = catalog.slice(0, 10);
 
-  // A ordem de cadastro das críticas determina os filmes recentes.
+  // FILMES COM CRÍTICAS MAIS RECENTES
   const recentReviews = getRecentReviewedMovies(catalog);
 
-  // Reaproveitar o carregador de cartazes dos destaques.
+  // CARREGAR CARTAZES
   if (typeof loadHighlightPoster === "function") {
     await Promise.all([
       ...recentMovies.map(movie => loadHighlightPoster(movie)),
@@ -235,10 +478,12 @@ async function renderRecentSections() {
     ]);
   }
 
+  // LIMPAR CONTEÚDO ANTERIOR
   moviesGrid.innerHTML = "";
   reviewsGrid.innerHTML = "";
 
-  if (recentMovies.length) {
+  // RENDERIZAR FILMES
+  if (recentMovies.length > 0) {
     recentMovies.forEach(movie => {
       moviesGrid.appendChild(
         createRecentCard(movie, "movies")
@@ -249,7 +494,8 @@ async function renderRecentSections() {
       "Nenhum filme cadastrado ainda.";
   }
 
-  if (recentReviews.length) {
+  // RENDERIZAR CRÍTICAS
+  if (recentReviews.length > 0) {
     recentReviews.forEach(movie => {
       reviewsGrid.appendChild(
         createRecentCard(movie, "reviews")
@@ -259,6 +505,10 @@ async function renderRecentSections() {
     reviewsGrid.textContent =
       "Nenhuma crítica cadastrada ainda.";
   }
+
+  // ATIVAR CARROSSÉIS
+  setupRecentCarousel(moviesGrid);
+  setupRecentCarousel(reviewsGrid);
 }
 
 // ========================================

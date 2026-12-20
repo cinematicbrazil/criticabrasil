@@ -9421,4 +9421,119 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www1.folha.uol.com.br/amp/ilustrada/2026/04/barba-ensopada-de-sangue-tem-dialogos-que-nao-levam-a-lugar-algum.shtml"
 },
+  {
+  movieTitle: "Precisamos Falar",
+  movieYear: 2026,
+  outlet: "AdoroCinema",
+  critic: "Nathalia Jesus",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-1000011295/criticas-adorocinema/"
+},
+{
+  movieTitle: "Precisamos Falar",
+  movieYear: 2026,
+  outlet: "VEJA São Paulo",
+  critic: "Mattheus Goto",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 2,
+  reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/precisamos-falar-filme-critica/"
+},
+{
+  movieTitle: "Precisamos Falar",
+  movieYear: 2026,
+  outlet: "Citou Filmes",
+  critic: "Julie Tavares",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "5/5",
+  weight: 1,
+  reviewUrl: "https://citoufilmes.com/precisamos-falar-critica/"
+},
+{
+  movieTitle: "Precisamos Falar",
+  movieYear: 2026,
+  outlet: "Folha de S.Paulo",
+  critic: "Inácio Araujo",
+  editorialScore: 30,
+  editorialScoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2026/09/conformismo-formal-limita-drama-etico-do-filme-precisamos-falar.shtml"
+},
+{
+  movieTitle: "Precisamos Falar",
+  movieYear: 2026,
+  outlet: "Vivente Andante",
+  critic: "André Quental Sanchez",
+  editorialScore: 80,
+  editorialScoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://viventeandante.com/critica-precisamos-falar-espectador-cumplice/"
+},
+  {
+  movieTitle: "Marido de Aluguel",
+  movieYear: 2026,
+  outlet: "Cineweb",
+  critic: "Alysson Oliveira",
+  editorialScore: 30,
+  editorialScoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.cineweb.com.br/Filmes/Ler/9501/Noticias"
+},
+{
+  movieTitle: "Marido de Aluguel",
+  movieYear: 2026,
+  outlet: "R7",
+  critic: "Guilherme Lins",
+  editorialScore: 65,
+  editorialScoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://entretenimento.r7.com/prisma/cine-r7/marido-de-aluguel-faz-mauricio-manfini-um-heroi-trapalhao-em-comedia-com-formula-batida-26092026/"
+},
+{
+  movieTitle: "Marido de Aluguel",
+  movieYear: 2026,
+  outlet: "Quadro por Quadro",
+  critic: "Felipe Fornari",
+  editorialScore: 40,
+  editorialScoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://www.quadroporquadro.com.br/marido-de-aluguel/"
+},
+{
+  movieTitle: "Marido de Aluguel",
+  movieYear: 2026,
+  outlet: "ArteCineBR",
+  critic: "Caio Felipe",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 1,
+  reviewUrl: "https://artecinebr.com/2026/09/23/critica-marido-de-aluguel/"
+},
+{
+  movieTitle: "Marido de Aluguel",
+  movieYear: 2026,
+  outlet: "Cinesia Geek",
+  critic: "Danilo de Oliveira",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 1,
+  reviewUrl: "https://cinesiageek.com.br/marido-de-aluguel-entrega-humor-despretensioso-e-resgata-o-charme-das-comedias-estilo-sessao-da-tarde/"
+},
+{
+  movieTitle: "Marido de Aluguel",
+  movieYear: 2026,
+  outlet: "Miss TV",
+  critic: "Gabriella Siggia",
+  editorialScore: 80,
+  editorialScoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://misstv.com.br/2026/09/24/critica-marido-de-aluguel-aposta-no-caos-e-no-carisma/"
+},
 ];

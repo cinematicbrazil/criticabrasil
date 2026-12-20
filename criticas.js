@@ -3531,7 +3531,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "AdoroCinema",
   critic: "Renato Hermsdorff",
   score: 90,
@@ -3543,7 +3543,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "Papo de Cinema",
   critic: "Marcelo Müller",
   score: 80,
@@ -3555,7 +3555,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "Cineplayers",
   critic: "Rafael W. Oliveira",
   score: 80,
@@ -3567,7 +3567,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "Cinema em Cena",
   critic: "Pablo Villaça",
   score: 100,
@@ -3579,7 +3579,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "Folha de S.Paulo",
   critic: "Guilherme Genestreti",
   editorialScore: 85,
@@ -3591,7 +3591,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "Cineweb",
   critic: "Alysson Oliveira",
   editorialScore: 85,
@@ -3603,7 +3603,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "Cinética",
   critic: "Fabian Cantierri",
   editorialScore: 65,
@@ -3615,7 +3615,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "Revista Interlúdio",
   critic: "Calac Nogueira",
   editorialScore: 65,
@@ -3631,7 +3631,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "The New York Times",
   critic: "Stephen Holden",
   score: 100,
@@ -3643,7 +3643,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "The Village Voice",
   critic: "Alan Scherstuhl",
   score: 100,
@@ -3655,7 +3655,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "IndieWire",
   critic: "Eric Kohn",
   score: 100,
@@ -3667,7 +3667,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "Slant Magazine",
   critic: "Chuck Bowen",
   score: 88,
@@ -3679,7 +3679,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "The Playlist",
   critic: "Katie Walsh",
   score: 83,
@@ -3691,7 +3691,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "The Globe and Mail",
   critic: "Barry Hertz",
   score: 88,
@@ -3703,7 +3703,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "Variety",
   critic: "Peter Debruge",
   score: 80,
@@ -3715,7 +3715,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "The Hollywood Reporter",
   critic: "Boyd van Hoeij",
   score: 80,
@@ -3727,7 +3727,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "The A.V. Club",
   critic: "Mike D'Angelo",
   score: 67,
@@ -3739,7 +3739,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "RogerEbert.com",
   critic: "Godfrey Cheshire",
   score: 63,
@@ -3751,7 +3751,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "Screen Daily",
   critic: "Lee Marshall",
   editorialScore: 90,

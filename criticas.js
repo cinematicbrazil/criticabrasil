@@ -9536,4 +9536,89 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://misstv.com.br/2026/09/24/critica-marido-de-aluguel-aposta-no-caos-e-no-carisma/"
 },
+  {
+  movieTitle: "Se Eu Fosse Você 3",
+  movieYear: 2026,
+  outlet: "AdoroCinema",
+  critic: "Júlia Barbosa",
+  score: 50,
+  scoreMax: 100,
+  originalScore: "2.5/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-1000028650/criticas-adorocinema/"
+},
+{
+  movieTitle: "Se Eu Fosse Você 3",
+  movieYear: 2026,
+  outlet: "VEJA São Paulo",
+  critic: "Mattheus Goto",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 2,
+  reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/se-eu-fosse-voce-3-aposta-na-nostalgia-e-evita-estereotipos-de-genero/"
+},
+{
+  movieTitle: "Se Eu Fosse Você 3",
+  movieYear: 2026,
+  outlet: "Observatório do Cinema",
+  critic: "João Micheloni",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 1,
+  reviewUrl: "https://observatoriodocinema.com.br/criticas/se-eu-fosse-voce-3-filme-critica/"
+},
+{
+  movieTitle: "Se Eu Fosse Você 3",
+  movieYear: 2026,
+  outlet: "Vi nos Filmes",
+  critic: "Pedro Gomes",
+  score: 50,
+  scoreMax: 100,
+  originalScore: "2.5/5",
+  weight: 1,
+  reviewUrl: "https://vinosfilmes.com.br/critica-se-eu-fosse-voce-3-28o-festival-do-rio/"
+},
+{
+  movieTitle: "Se Eu Fosse Você 3",
+  movieYear: 2026,
+  outlet: "JWave",
+  critic: "Giuliano Peccilli",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 1,
+  reviewUrl: "https://www.jwave.com.br/2026/10/critica-se-eu-fosse-voce-3/"
+},
+{
+  movieTitle: "Se Eu Fosse Você 3",
+  movieYear: 2026,
+  outlet: "Omelete",
+  critic: "Alexandre Almeida",
+  editorialScore: 75,
+  editorialScoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/se-eu-fosse-voce-3-critica"
+},
+{
+  movieTitle: "Se Eu Fosse Você 3",
+  movieYear: 2026,
+  outlet: "Quadro por Quadro",
+  critic: "Felipe Fornari",
+  editorialScore: 40,
+  editorialScoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://www.quadroporquadro.com.br/se-eu-fosse-voce-3/"
+},
+{
+  movieTitle: "Se Eu Fosse Você 3",
+  movieYear: 2026,
+  outlet: "cinematório",
+  critic: "Karina Amélia",
+  editorialScore: 20,
+  editorialScoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://www.cinematorio.com.br/2026/10/critica-filme-se-eu-fosse-voce-3-um-raio-nao-cai-tres-vezes-no-mesmo-lugar/"
+},
 ];

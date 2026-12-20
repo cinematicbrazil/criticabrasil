@@ -3742,7 +3742,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   movieYear: 2016,
   outlet: "RogerEbert.com",
   critic: "Godfrey Cheshire",
-  score: 63,
+  score: 50,
   scoreMax: 100,
   originalScore: "2,5/4",
   weight: 2,
@@ -3759,5 +3759,16 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   originalScore: "Crítica qualitativa, sem nota numérica",
   weight: 2,
   reviewUrl: "https://www.screendaily.com/reviews/neon-bull-review/5092465.article"
+},
+  {
+  movieTitle: "Boi Neon",
+  movieYear: 2015,
+  outlet: "SFGATE / San Francisco Chronicle",
+  critic: "Walter Addiego",
+  editorialScore: 60,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.sfgate.com/movies/article/Neon-Bull-a-blast-of-disillusionment-in-a-7390773.php"
 },
 ];

@@ -1245,6 +1245,73 @@ reviewUrl: "https://www.omelete.com.br/filmes/criticas/manas-marianna-brennand-c
     weight: 2,
     reviewUrl: "https://www.papodecinema.com.br/filmes/fala-serio-mae/critica/"
   },
+  {
+  movieTitle: "Fala Sério, Mãe!",
+  movieYear: 2017,
+  outlet: "Folha de S.Paulo",
+  critic: "Alexandre Agabiti Fernandez",
+  editorialScore: 35,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2017/12/1946367-fala-serio-mae-com-ingrid-guimaraes-e-larissa-manoela-e-repetitivo.shtml"
+},
+{
+  movieTitle: "Fala Sério, Mãe!",
+  movieYear: 2017,
+  outlet: "Cineweb",
+  critic: "Neusa Barbosa",
+  editorialScore: 35,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://www.cineweb.com.br/Filmes/Detalhe/6041/Noticias"
+},
+{
+  movieTitle: "Fala Sério, Mãe!",
+  movieYear: 2017,
+  outlet: "Cineplayers",
+  critic: "Bernardo D.I. Brum",
+  score: 40,
+  scoreMax: 100,
+  originalScore: "4/10",
+  weight: 1,
+  reviewUrl: "https://iprofesional.apple.cineplayers.com/criticas/fala-serio-mae"
+},
+  {
+  movieTitle: "Fala Sério, Mãe!",
+  movieYear: 2017,
+  outlet: "Veja São Paulo",
+  critic: "Miguel Barbieri Jr.",
+  editorialScore: 55,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://vejasp.abril.com.br/atracao/fala-serio-mae/"
+},
+  {
+  movieTitle: "Fala Sério, Mãe!",
+  movieYear: 2017,
+  outlet: "Papo de Cinema",
+  critic: "Francisco Carbone",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/fala-serio-mae/critica/"
+},
+
+{
+  movieTitle: "Fala Sério, Mãe!",
+  movieYear: 2017,
+  outlet: "Papo de Cinema",
+  critic: "Chico Fireman",
+  score: 30,
+  scoreMax: 100,
+  originalScore: "3/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/fala-serio-mae/critica/"
+},
     // ========================================
   // A FEBRE (2020) — CRÍTICAS INTERNACIONAIS
   // ========================================

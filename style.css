@@ -1599,15 +1599,8 @@ text-align: center;
 ======================================== */
 
 .recent-section {
-  background: #FFFFFF;
-  padding: 75px 0;
-  min-height: auto;
+  background: var(--surface);
   border-top: 1px solid var(--border);
-}
-
-.recent-section .section-heading {
-  display: block;
-  margin-bottom: 35px;
 }
 
 .recent-group {
@@ -1615,7 +1608,7 @@ text-align: center;
 }
 
 .recent-subtitle {
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
   color: var(--ink);
   margin-bottom: 22px;
@@ -1623,40 +1616,6 @@ text-align: center;
   border-left: 4px solid var(--green);
 }
 
-.recent-section .movie-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 25px;
-}
-
-.recent-section .movie-card {
-  height: 100%;
-}
-
-.recent-section .movie-poster {
-  height: 300px;
-}
-
 .recent-section .movie-review-count {
-  margin-top: 9px;
-}
-
-@media (max-width: 760px) {
-  .recent-section .movie-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-  }
-}
-
-@media (max-width: 480px) {
-  .recent-section {
-    padding: 50px 0;
-  }
-
-  .recent-section .movie-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .recent-section .movie-poster {
-    height: 280px;
-  }
+  margin-top: 8px;
 }

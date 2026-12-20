@@ -1,53 +1,26 @@
 
-// ========================================
-// CRÍTICABRASIL — ADICIONADOS RECENTEMENTE
-// ========================================
+/* ========================================
+   CRÍTICABRASIL — ADICIONADOS RECENTEMENTE
+   Sistema automático
+======================================== */
 
 function normalizeRecentTitle(title) {
   return String(title || "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .trim();
+    .replace(/[^a-z0-9]/g, "");
 }
 
-// Filmes que entraram recentemente no catálogo.
-// A ordem desta lista determina a ordem de exibição.
-const recentMovieTitles = [
-  "Tia Virgínia",
-  "Loucas pra Casar",
-  "Dona Lurdes: O Filme",
-  "Perrengue Fashion",
-  "O Shaolin do Sertão",
-  "Bem-Vinda a Quixeramobim"
-];
-
-// Filmes que receberam novas críticas recentemente.
-// Um filme só aparece se houver críticas cadastradas.
-const recentReviewTitles = [
-  "Tia Virgínia",
-  "Bem-Vinda a Quixeramobim",
-  "Bingo: O Rei das Manhãs",
-  "Loucas pra Casar",
-  "Dona Lurdes: O Filme",
-  "Perrengue Fashion",
-  "O Shaolin do Sertão"
-];
-
 // ========================================
-// MONTAR CATÁLOGO
+// MONTAR CATÁLOGO COMPLETO
 // ========================================
 
 function getRecentCatalog() {
-  const mainList =
-    typeof movies !== "undefined" && Array.isArray(movies)
-      ? movies
-      : [];
-
-  const manualList =
-    typeof manualMovies !== "undefined" && Array.isArray(manualMovies)
-      ? manualMovies
-      : [];
+  const mainList = Array.isArray(movies) ? movies : [];
+  const manualList = Array.isArray(manualMovies)
+    ? manualMovies
+    : [];
 
   const catalog = mainList.map(movie => {
     const manual = manualList.find(item =>
@@ -69,7 +42,10 @@ function getRecentCatalog() {
     );
 
     if (!exists) {
-      catalog.push({ ...manual, isManual: true });
+      catalog.push({
+        ...manual,
+        isManual: true
+      });
     }
   });
 
@@ -77,93 +53,45 @@ function getRecentCatalog() {
 }
 
 // ========================================
-// BUSCAR CARTAZES
+// DESCOBRIR FILMES COM CRÍTICAS RECENTES
 // ========================================
 
-async function loadRecentPoster(movie) {
-  if (movie.poster || movie.poster_url) return;
+function getRecentReviewedMovies(catalog) {
+  const reviews = Array.isArray(professionalReviews)
+    ? professionalReviews
+    : [];
 
-  try {
-    if (movie.tmdbId) {
-      const response = await fetch(
-        `${API_URL}/movie/${encodeURIComponent(movie.tmdbId)}`
-      );
+  const recent = [];
+  const seen = new Set();
 
-      if (response.ok) {
-        const data = await response.json();
+  reviews.forEach(review => {
+    const title = normalizeRecentTitle(review.movieTitle);
+    const year = Number(review.movieYear || 0);
 
-        movie.poster =
-          data.poster_url ||
-          data.poster ||
-          null;
+    if (!title) return;
 
-        if (movie.poster) return;
-      }
+    const key = `${title}-${year}`;
+
+    if (seen.has(key)) return;
+
+    seen.add(key);
+
+    const movie = catalog.find(item => {
+      const sameTitle =
+        normalizeRecentTitle(item.title) === title;
+
+      const sameYear =
+        !year || Number(item.year) === year;
+
+      return sameTitle && sameYear;
+    });
+
+    if (movie) {
+      recent.push(movie);
     }
+  });
 
-    if (!movie.isManual) {
-      const response = await fetch(
-        `${API_URL}/search?query=${encodeURIComponent(movie.title)}`
-      );
-
-      if (response.ok) {
-        const data = await response.json();
-
-        const result = (data.results || []).find(item =>
-          normalizeRecentTitle(item.title) ===
-            normalizeRecentTitle(movie.title) &&
-          (
-            !item.year ||
-            !movie.year ||
-            String(item.year) === String(movie.year)
-          )
-        );
-
-        if (result) {
-          movie.poster =
-            result.poster_url ||
-            result.poster ||
-            null;
-
-          if (result.id) {
-            movie.tmdbId = result.id;
-          }
-        }
-      }
-    }
-  } catch (error) {
-    console.error(
-      `Erro ao carregar cartaz de ${movie.title}:`,
-      error
-    );
-  }
-}
-
-// ========================================
-// NOTAS DA CRÍTICA
-// ========================================
-
-function getRecentScore(movie) {
-  const reviews =
-    typeof professionalReviews !== "undefined"
-      ? professionalReviews
-      : [];
-
-  if (typeof getSharedMovieScore !== "function") {
-    return null;
-  }
-
-  return getSharedMovieScore(movie, reviews);
-}
-
-function getRecentScoreClass(score) {
-  if (typeof getSharedScoreClass === "function") {
-    return getSharedScoreClass(score);
-  }
-
-  if (score <= 48) return "score-red";
-  if (score <= 60) return "score-yellow";
-  return "score-green";
+  return recent.slice(0, 6);
 }
 
 // ========================================
@@ -188,17 +116,18 @@ function createRecentCard(movie, type) {
     card.href = "catalogo.html";
   }
 
+  // CARTAZ
   const poster = document.createElement("div");
   poster.className = "movie-poster";
 
   const posterUrl = movie.poster || movie.poster_url;
 
   if (posterUrl) {
-    const image = document.createElement("img");
-    image.src = posterUrl;
-    image.alt = `Cartaz de ${movie.title}`;
-    image.loading = "lazy";
-    poster.appendChild(image);
+    const img = document.createElement("img");
+    img.src = posterUrl;
+    img.alt = `Cartaz de ${movie.title}`;
+    img.loading = "lazy";
+    poster.appendChild(img);
   } else {
     const placeholder = document.createElement("div");
     placeholder.className = "poster-placeholder";
@@ -206,6 +135,7 @@ function createRecentCard(movie, type) {
     poster.appendChild(placeholder);
   }
 
+  // INFORMAÇÕES
   const info = document.createElement("div");
   info.className = "movie-info";
 
@@ -218,33 +148,49 @@ function createRecentCard(movie, type) {
 
   info.append(title, year);
 
-  const scoreData = getRecentScore(movie);
+  // CRÍTICAS DO FILME
+  const movieReviews =
+    typeof getSharedMovieReviews === "function"
+      ? getSharedMovieReviews(movie, professionalReviews)
+      : [];
 
-  if (scoreData && scoreData.count > 0) {
+  const scoreData =
+    typeof getHighlightScore === "function"
+      ? getHighlightScore(movie)
+      : null;
+
+  if (scoreData) {
     const score = document.createElement("span");
 
     score.className =
       `movie-status review-score ${
-        getRecentScoreClass(scoreData.average)
+        getHighlightScoreClass(scoreData.average)
       }`;
 
     score.textContent =
       `${Math.round(scoreData.average)}/100`;
 
-    const count = document.createElement("p");
-    count.className = "movie-review-count";
+    info.appendChild(score);
+  }
 
+  const count = document.createElement("p");
+  count.className = "movie-review-count";
+
+  if (type === "reviews") {
     count.textContent =
-      type === "reviews"
-        ? `${scoreData.count} críticas cadastradas`
-        : `${scoreData.count} avaliações`;
-
-    info.append(score, count);
-  } else if (type === "movies") {
+      `${movieReviews.length} críticas cadastradas`;
+  } else if (movieReviews.length > 0) {
+    count.textContent =
+      `${movieReviews.length} críticas cadastradas`;
+  } else {
     const status = document.createElement("span");
     status.className = "movie-status";
     status.textContent = "Novo no catálogo";
     info.appendChild(status);
+  }
+
+  if (type === "reviews" || movieReviews.length > 0) {
+    info.appendChild(count);
   }
 
   card.append(poster, info);
@@ -253,65 +199,65 @@ function createRecentCard(movie, type) {
 }
 
 // ========================================
-// RENDERIZAR SEÇÕES
+// RENDERIZAR AS DUAS SEÇÕES
 // ========================================
 
 async function renderRecentSections() {
-  const moviesGrid = document.getElementById("recentMoviesGrid");
-  const reviewsGrid = document.getElementById("recentReviewsGrid");
+  const moviesGrid =
+    document.getElementById("recentMoviesGrid");
+
+  const reviewsGrid =
+    document.getElementById("recentReviewsGrid");
 
   if (!moviesGrid || !reviewsGrid) return;
 
+  if (
+    typeof movies === "undefined" ||
+    typeof professionalReviews === "undefined"
+  ) {
+    console.error("Dados do CríticaBrasil não carregados.");
+    return;
+  }
+
   const catalog = getRecentCatalog();
 
-  const recentMovies = recentMovieTitles
-    .map(title =>
-      catalog.find(movie =>
-        normalizeRecentTitle(movie.title) ===
-        normalizeRecentTitle(title)
-      )
-    )
-    .filter(Boolean)
-    .slice(0, 6);
+  // A ordem do catálogo determina os filmes recentes.
+  const recentMovies = catalog.slice(0, 6);
 
-  const recentReviews = recentReviewTitles
-    .map(title =>
-      catalog.find(movie =>
-        normalizeRecentTitle(movie.title) ===
-        normalizeRecentTitle(title)
-      )
-    )
-    .filter(Boolean)
-    .filter(movie => {
-      const scoreData = getRecentScore(movie);
-      return scoreData && scoreData.count > 0;
-    })
-    .slice(0, 6);
+  // A ordem de cadastro das críticas determina os filmes recentes.
+  const recentReviews = getRecentReviewedMovies(catalog);
 
-  await Promise.all([
-    ...recentMovies.map(loadRecentPoster),
-    ...recentReviews.map(loadRecentPoster)
-  ]);
+  // Reaproveitar o carregador de cartazes dos destaques.
+  if (typeof loadHighlightPoster === "function") {
+    await Promise.all([
+      ...recentMovies.map(movie => loadHighlightPoster(movie)),
+      ...recentReviews.map(movie => loadHighlightPoster(movie))
+    ]);
+  }
 
   moviesGrid.innerHTML = "";
   reviewsGrid.innerHTML = "";
 
-  if (recentMovies.length === 0) {
-    moviesGrid.textContent =
-      "Os filmes adicionados recentemente aparecerão aqui.";
-  } else {
+  if (recentMovies.length) {
     recentMovies.forEach(movie => {
-      moviesGrid.appendChild(createRecentCard(movie, "movies"));
+      moviesGrid.appendChild(
+        createRecentCard(movie, "movies")
+      );
     });
+  } else {
+    moviesGrid.textContent =
+      "Nenhum filme cadastrado ainda.";
   }
 
-  if (recentReviews.length === 0) {
-    reviewsGrid.textContent =
-      "As novas críticas cadastradas aparecerão aqui.";
-  } else {
+  if (recentReviews.length) {
     recentReviews.forEach(movie => {
-      reviewsGrid.appendChild(createRecentCard(movie, "reviews"));
+      reviewsGrid.appendChild(
+        createRecentCard(movie, "reviews")
+      );
     });
+  } else {
+    reviewsGrid.textContent =
+      "Nenhuma crítica cadastrada ainda.";
   }
 }
 
@@ -326,4 +272,4 @@ if (document.readyState === "loading") {
   );
 } else {
   renderRecentSections();
-},
+}

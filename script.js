@@ -8,6 +8,7 @@ const movies = [
   { title: "Ainda Estou Aqui", year: 2024, genre: "Drama", director: "Walter Salles" },
   { title: "Verão da Lata", year: 2026, genre: "Comédia / Crime", director: "Santiago Dellape"},
   { title: "Yellow Cake", year: 2026, genre: "Ficção Cientifíca/ Drama / Comédia", director: "Tiago Melo"},
+  { title: "Barba Ensopada de Sangue", year: 2026, genre: "Thriller", director: " Aly Muritiba"}, 
   { title: "Antártida", year: 2026, genre: "Crime / Drama / Mistério", director: "Bruno Safadi"}, 
   { title: "A Sogra Perfeita 2", year: 2025, genre: "Comédia", director: "Bianca Paranhos e Cris D'amato"},
   { title: "Fogaréu", year: 2026, genre: "Drama", director: "Flávia Neves"},

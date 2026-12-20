@@ -4119,4 +4119,150 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://icsfilm.org/reviews/iffr-2024-review-portrait-of-a-certain-orient-marcelo-gomes/"
 },
+  // ========================================
+// O ROUBO DA TAÇA (2016)
+// ========================================
+
+{
+  movieTitle: "O Roubo da Taça",
+  movieYear: 2016,
+  outlet: "AdoroCinema",
+  critic: "Bruno Carmelo",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-240978/criticas-adorocinema/"
+},
+
+{
+  movieTitle: "O Roubo da Taça",
+  movieYear: 2016,
+  outlet: "Folha de S.Paulo",
+  critic: "Alexandre Agabiti Fernandez",
+  editorialScore: 80,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2016/09/1811161-o-roubo-da-taca-revela-vida-inteligente-no-humor-nacional.shtml"
+},
+
+{
+  movieTitle: "O Roubo da Taça",
+  movieYear: 2016,
+  outlet: "Cineweb",
+  critic: "Alysson Oliveira",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://cineweb.com.br/Filmes/Detalhe/5439/Estreias"
+},
+
+{
+  movieTitle: "O Roubo da Taça",
+  movieYear: 2016,
+  outlet: "Papo de Cinema",
+  critic: "Willian Silveira",
+  score: 50,
+  scoreMax: 100,
+  originalScore: "5/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/o-roubo-da-taca/critica/"
+},
+
+{
+  movieTitle: "O Roubo da Taça",
+  movieYear: 2016,
+  outlet: "Papo de Cinema",
+  critic: "Ailton Monteiro",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/o-roubo-da-taca/critica/"
+},
+
+{
+  movieTitle: "O Roubo da Taça",
+  movieYear: 2016,
+  outlet: "Papo de Cinema",
+  critic: "Edu Fernandes",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "7/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/o-roubo-da-taca/critica/"
+},
+
+{
+  movieTitle: "O Roubo da Taça",
+  movieYear: 2016,
+  outlet: "Papo de Cinema",
+  critic: "Francisco Carbone",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/o-roubo-da-taca/critica/"
+},
+
+{
+  movieTitle: "O Roubo da Taça",
+  movieYear: 2016,
+  outlet: "Papo de Cinema",
+  critic: "Cecilia Barroso",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/o-roubo-da-taca/critica/"
+},
+
+{
+  movieTitle: "O Roubo da Taça",
+  movieYear: 2016,
+  outlet: "Cenas de Cinema",
+  critic: "Cecilia Barroso",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 1,
+  reviewUrl: "https://cenasdecinema.com/o-roubo-da-taca/"
+},
+
+{
+  movieTitle: "O Roubo da Taça",
+  movieYear: 2016,
+  outlet: "Cinem(ação)",
+  critic: "Lucas Albuquerque",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3 claquetes em 5",
+  weight: 1,
+  reviewUrl: "https://cinemacao.com/2016/09/06/critica-o-roubo-da-taca-2016/"
+},
+
+{
+  movieTitle: "O Roubo da Taça",
+  movieYear: 2016,
+  outlet: "VEJA",
+  critic: "Tiago Faria",
+  editorialScore: 70,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://vejasp.abril.com.br/atracao/o-roubo-da-taca/"
+},
+  {
+  movieTitle: "O Roubo da Taça",
+  movieYear: 2016,
+  outlet: "Omelete",
+  critic: "Marcelo Hessel",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/o-roubo-da-taca-critica"
+},
 ];

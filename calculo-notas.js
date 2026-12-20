@@ -128,6 +128,9 @@ function getSharedMovieScore(movie, reviews) {
 // ========================================
 
 function getSharedScoreClass(score) {
+
+  const roundedScore = Math.round(score);
+
   if (score <= 48) return "score-red";
   if (score <= 60) return "score-yellow";
   return "score-green";

@@ -3762,7 +3762,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
   {
   movieTitle: "Boi Neon",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "SFGATE / San Francisco Chronicle",
   critic: "Walter Addiego",
   editorialScore: 60,

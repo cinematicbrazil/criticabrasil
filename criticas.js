@@ -6046,4 +6046,399 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://cinemacomcritica.com.br/2022/01/eduardo-e-monica-2022-romance-adaptado-da-cancao-de-renato-russo-e-iluminado-por-alice-braga/"
 },
+  // MARTE UM (2022)
+
+// Papo de Cinema — avaliações individuais
+
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Robledo Milani",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Alysson Oliveira",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Ticiano Osorio",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Victor Hugo Furtado",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Lucas Salgado",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Francisco Carbone",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Chico Fireman",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Ailton Monteiro",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Leonardo Ribeiro",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Marcelo Müller",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Bianca Zasso",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Alex Gonçalves",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "7/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Carlos Helí de Almeida",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Celso Sabadin",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Rodrigo Passolargo",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "7/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Isabel Wittmann",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Maria Caú",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Miguel Barbieri",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Monica Kanitz",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Papo de Cinema",
+  critic: "Arthur Gadelha",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/marte-um/critica/"
+},
+
+// Outros veículos brasileiros
+
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "AdoroCinema",
+  critic: "Aline Pereira",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "4,5/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-299472/criticas-adorocinema/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Cineplayers",
+  critic: "Igor Guimarães Vasconcellos",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://variety.cineplayers.com/criticas/marte-um"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Omelete",
+  critic: "Eduardo Pereira",
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/marte-um-critica"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Plano Crítico",
+  critic: "Roberto Honorato",
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://www.planocritico.com/critica-marte-um/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Revista Continente",
+  critic: "Luciana Veras",
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.revistacontinente.com.br/secoes/critica/marte-um"
+},
+
+// Críticas internacionais — notas publicadas
+
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "IndieWire",
+  critic: "Jude Dry",
+  score: 91,
+  scoreMax: 100,
+  originalScore: "91/100",
+  weight: 2,
+  reviewUrl: "https://www.indiewire.com/2023/01/mars-one-review-brazilian-1234796627/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Paste Magazine",
+  critic: "Shayna Maci Warner",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "90/100",
+  weight: 2,
+  reviewUrl: "https://www.pastemagazine.com/movies/sundance-2022/marte-un-mars-one-review/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "The New York Times",
+  critic: "Amy Nicholson",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "90/100",
+  weight: 2,
+  reviewUrl: "https://www.nytimes.com/2023/01/05/movies/mars-one-review.html"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "TheWrap",
+  critic: "Carlos Aguilar",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "90/100",
+  weight: 2,
+  reviewUrl: "https://www.thewrap.com/mars-one-review-netflix-array-brazil/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "The Film Stage",
+  critic: "John Fink",
+  score: 83,
+  scoreMax: 100,
+  originalScore: "83/100",
+  weight: 1,
+  reviewUrl: "https://thefilmstage.com/sundance-review-mars-one-is-an-impactful-work-of-social-realism/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Los Angeles Times",
+  critic: "Robert Abele",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "80/100",
+  weight: 2,
+  reviewUrl: "https://www.latimes.com/entertainment-arts/movies/story/2023-01-05/mars-one-review-brazilian-drama"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "The Hollywood Reporter",
+  critic: "Lovia Gyarkye",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "80/100",
+  weight: 2,
+  reviewUrl: "https://www.hollywoodreporter.com/movies/movie-reviews/mars-one-review-netflix-array-1235292413/"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "The Wall Street Journal",
+  critic: "Kyle Smith",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "80/100",
+  weight: 2,
+  reviewUrl: "https://www.wsj.com/articles/mars-one-review-brazil-netflix-gabriel-martins-bolsonaro-best-international-feature-film-11672954709"
+},
+{
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Variety",
+  critic: "Jessica Kiang",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "70/100",
+  weight: 2,
+  reviewUrl: "https://variety.com/2022/film/reviews/mars-one-review-marte-um-1235154101/"
+},
+  {
+  movieTitle: "Marte Um",
+  movieYear: 2022,
+  outlet: "Movie Nation",
+  critic: "Roger Moore",
+  score: 50,
+  scoreMax: 100,
+  originalScore: "2,5/5",
+  weight: 1,
+  reviewUrl: "https://rogersmovienation.com/2022/11/02/movie-review-brazils-oscar-contender-the-domestic-melodrama-mars-one/"
+},
 ];

@@ -62,6 +62,7 @@ const movies = [
   { title: "O Auto da Compadecida 2", year: 2024, genre: "Comédia / Aventura", director: "Guel Arraes e Flávia Lacerda" },
   { title: "Nosso Lar 2 - Os Mensageiros", year: 2024, genre: "Drama / Fantasia", director: "Wagner de Assis" },
   { title: "Os Farofeiros 2", year: 2024, genre: "Comédia", director: "Roberto Santucci" },
+  { title: "Vicentina Pede Dsculpas", year: 2026, genre: "Drama", director: "Gabriel Martins"},
   { title: "Manas", year: 2025, genre: "Drama", director: "Mariana Brennand", tmdbId: 1256408 },
   { title: "Feito Pipa", year: 2026, genre: "Drama", director: "Allan Deberton" },
   { title: "Homem com H", year: 2025, genre: "Drama / Musical", director: "Esmir Filho" },

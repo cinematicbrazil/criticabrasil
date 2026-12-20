@@ -15,6 +15,7 @@ const movies = [
   { title: "Aquarius", year: 2016, genre: "Drama", director: "Kleber Mendonça Filho" },
   { title: "Boi Neon", year: 2016, genre: "Drama", director: "Gabriel Mascaro" },
   { title: "Elis", year: 2016, genre: "Drama / Musical", director: "Hugo Prata" },
+  {title: "O Último Azul", year: 2025, genere: "drama", director: "Gabriel Mascaro" }, 
   { title: "Nise - O Coração da Loucura", year: 2016, genre: "Drama", director: "Roberto Berliner" },
   { title: "Como Nossos Pais", year: 2017, genre: "Drama", director: "Laís Bodanzky" },
   { title: "O Roubo da Taça", year: 2016, genre: "Comédia", director: "Caito Ortiz" },

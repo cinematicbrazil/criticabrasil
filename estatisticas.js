@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", async () => {
   try {
     const reviews =
@@ -459,6 +460,116 @@ document.addEventListener("DOMContentLoaded", async () => {
       return personDataCache.get(personId);
     }
 
+    // =====================================================
+    // BUSCA AUTOMÁTICA DE FOTOGRAFIAS NO WIKIDATA
+    // =====================================================
+
+    const wikidataPhotoCache = new Map();
+
+    async function getWikidataPhoto(personName) {
+      const normalizedName = normalize(personName);
+
+      if (!normalizedName) return null;
+
+      if (wikidataPhotoCache.has(normalizedName)) {
+        return wikidataPhotoCache.get(normalizedName);
+      }
+
+      const promise = (async () => {
+        try {
+          // Pesquisa a pessoa pelo nome.
+          const searchParams = new URLSearchParams({
+            action: "wbsearchentities",
+            search: personName,
+            language: "pt",
+            uselang: "pt",
+            type: "item",
+            limit: "8",
+            format: "json",
+            origin: "*"
+          });
+
+          const searchResponse = await fetch(
+            `https://www.wikidata.org/w/api.php?${searchParams}`
+          );
+
+          if (!searchResponse.ok) return null;
+
+          const searchData = await searchResponse.json();
+
+          const exactMatch = (searchData.search || []).find(item =>
+            normalize(item.label) === normalizedName
+          );
+
+          if (!exactMatch) return null;
+
+          // Consulta os dados da pessoa encontrada.
+          const entityParams = new URLSearchParams({
+            action: "wbgetentities",
+            ids: exactMatch.id,
+            props: "claims",
+            format: "json",
+            origin: "*"
+          });
+
+          const entityResponse = await fetch(
+            `https://www.wikidata.org/w/api.php?${entityParams}`
+          );
+
+          if (!entityResponse.ok) return null;
+
+          const entityData = await entityResponse.json();
+          const entity = entityData.entities?.[exactMatch.id];
+
+          const imageClaim = entity?.claims?.P18?.[0];
+          const fileName = imageClaim?.mainsnak?.datavalue?.value;
+
+          if (!fileName || typeof fileName !== "string") {
+            return null;
+          }
+
+          // Recupera a imagem original do Wikimedia Commons.
+          const imageUrl =
+            "https://commons.wikimedia.org/wiki/Special:FilePath/" +
+            encodeURIComponent(fileName.replace(/ /g, "_")) +
+            "?width=600";
+
+          return imageUrl;
+
+        } catch (error) {
+          console.warn(
+            "Erro ao buscar fotografia no Wikidata:",
+            personName,
+            error
+          );
+
+          return null;
+        }
+      })();
+
+      wikidataPhotoCache.set(normalizedName, promise);
+
+      return promise;
+    }
+
+    // Tenta recuperar fotografias dos cinco primeiros de cada ranking.
+    async function completeRankingPhotos(ranking) {
+      const topFive = ranking.slice(0, 5);
+
+      await Promise.all(
+        topFive.map(async person => {
+          if (person.photo) return;
+
+          const alternativePhoto = await getWikidataPhoto(person.name);
+
+          if (alternativePhoto) {
+            person.photo = alternativePhoto;
+            person.photoSource = "Wikimedia Commons";
+          }
+        })
+      );
+    }
+
     function isBrazilianBirthplace(place) {
       return /\b(brasil|brazil)\b/i.test(String(place || ""));
     }
@@ -512,7 +623,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const entry = people.get(key);
 
-        // Completa os dados sem criar uma segunda pessoa.
         if (!entry.id && id) {
           entry.id = id;
         }
@@ -667,7 +777,42 @@ document.addEventListener("DOMContentLoaded", async () => {
           img.src = person.photo;
           img.alt = `Fotografia de ${person.name}`;
           img.loading = "lazy";
+          img.referrerPolicy = "no-referrer";
+
+          if (person.photoSource) {
+            img.title = `Fotografia: ${person.photoSource}`;
+          }
+
+          // Se a imagem falhar, tenta a fonte alternativa.
+          img.onerror = async () => {
+            if (img.dataset.fallbackAttempted === "true") {
+              const noPhoto = document.createElement("div");
+              noPhoto.className = "no-photo";
+              noPhoto.textContent = "Foto indisponível";
+              img.replaceWith(noPhoto);
+              return;
+            }
+
+            img.dataset.fallbackAttempted = "true";
+
+            const alternativePhoto = await getWikidataPhoto(person.name);
+
+            if (
+              alternativePhoto &&
+              alternativePhoto !== img.src
+            ) {
+              img.src = alternativePhoto;
+              img.title = "Fotografia: Wikimedia Commons";
+            } else {
+              const noPhoto = document.createElement("div");
+              noPhoto.className = "no-photo";
+              noPhoto.textContent = "Foto indisponível";
+              img.replaceWith(noPhoto);
+            }
+          };
+
           card.appendChild(img);
+
         } else {
           const noPhoto = document.createElement("div");
           noPhoto.className = "no-photo";
@@ -770,6 +915,13 @@ document.addEventListener("DOMContentLoaded", async () => {
       buildRanking("actors", "actor"),
       buildRanking("actresses", "actress"),
       buildRanking("directors", "director")
+    ]);
+
+    // Tenta completar as fotos dos primeiros colocados.
+    await Promise.all([
+      completeRankingPhotos(actorsRanking),
+      completeRankingPhotos(actressesRanking),
+      completeRankingPhotos(directorsRanking)
     ]);
 
     renderProfessionalRanking(

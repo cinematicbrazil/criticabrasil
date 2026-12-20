@@ -319,7 +319,7 @@ function renderProfessionalReviews(movie) {
 
     const averageBox = document.createElement("div");
     averageBox.className = "review-average";
-    averageBox.classList.add(getScoreClass(average));
+    averageBox.classList.add(getScoreClass(Math.round(average)));
 
     const averageTitle = document.createElement("strong");
     averageTitle.textContent =

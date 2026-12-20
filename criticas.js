@@ -4395,4 +4395,390 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://ooops.com.br/cinema-nada-a-perder-2-e-ficcao-biografica/"
 },
+  // ========================================
+// MARIGHELLA (2019)
+// ========================================
+
+{
+  movieTitle: "Marighella",
+  movieYear: 2019,
+  outlet: "Folha de S.Paulo",
+  critic: "Lúcia Monteiro",
+  editorialScore: 68,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2021/10/marighella-traz-retrato-menos-branco-da-luta-contra-a-ditadura-militar.shtml"
+},
+{
+  movieTitle: "Marighella",
+  movieYear: 2019,
+  outlet: "Omelete",
+  critic: "Eduardo Pereira",
+  editorialScore: 88,
+  editorialScoreMax: 100,
+  originalScore: "Ótimo",
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/marighella-critica-wagner-moura"
+},
+{
+  movieTitle: "Marighella",
+  movieYear: 2019,
+  outlet: "AdoroCinema",
+  critic: "Bruno Carmelo",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "3,5/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-223298/criticas-adorocinema/"
+},
+{
+  movieTitle: "Marighella",
+  movieYear: 2019,
+  outlet: "Cineplayers",
+  critic: "Igor Guimarães Vasconcellos",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://ww.cineplayers.com/criticas/marighella"
+},
+{
+  movieTitle: "Marighella",
+  movieYear: 2019,
+  outlet: "Cineweb",
+  critic: "Neusa Barbosa",
+  editorialScore: 82,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://cineweb.com.br/Filmes/Detalhe/7063/Cineastas"
+},
+{
+  movieTitle: "Marighella",
+  movieYear: 2019,
+  outlet: "Notícias da TV",
+  critic: "André Zuliani",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://noticiasdatv.uol.com.br/noticia/filmes-na-tv/marighella-filme-de-wagner-moura-e-grito-de-guerra-contra-ditadura-e-barbarie-68832"
+},
+{
+  movieTitle: "Marighella",
+  movieYear: 2019,
+  outlet: "Screen Daily",
+  critic: "Jonathan Romney",
+  editorialScore: 82,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.screendaily.com/reviews/marighella-berlin-review/5137027.article"
+},
+  // ========================================
+// QUE HORAS ELA VOLTA? (2015)
+// ========================================
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Folha de S.Paulo",
+  critic: "Inácio Araujo",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2015/08/1673569-novelismo-nao-turva-sutileza-de-que-horas-ela-volta.shtml"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Folha de S.Paulo",
+  critic: "Sérgio Alpendre",
+  editorialScore: 35,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2015/09/1685179-panfletario-e-acritico-que-horas-ela-volta-e-caricatura-mediana-do-pais.shtml"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Folha de S.Paulo",
+  critic: "Francesca Angiolillo",
+  editorialScore: 45,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrissima/2015/09/1683170-a-indulgencia-do-filme-que-horas-ela-volta-de-anna-muylaert.shtml"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Omelete",
+  critic: "Marcelo Hessel",
+  editorialScore: 88,
+  editorialScoreMax: 100,
+  originalScore: "Ótimo",
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/que-horas-ela-volta-critica"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "AdoroCinema",
+  critic: "Bruno Carmelo",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "4,5/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-231230/criticas-adorocinema/"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Cineweb",
+  critic: "Neusa Barbosa",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://www.cineweb.com.br/Filmes/Detalhe/4964/Entrevistas"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Cinema em Cena",
+  critic: "Pablo Villaça",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "5/5",
+  weight: 1,
+  reviewUrl: "https://cinemaemcena.com.br/criticas/que-horas-ela-volta"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Cineplayers",
+  critic: "Francisco Carbone",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "10/10",
+  weight: 1,
+  reviewUrl: "https://larepublica.cineplayers.com/criticas/que-horas-ela-volta"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Vitruvius",
+  critic: "Abilio Guerra",
+  editorialScore: 55,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://vitruvius.com.br/revistas/read/resenhasonline/14.165/5712"
+},
+
+// Papo de Cinema — avaliações individuais
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Papo de Cinema",
+  critic: "Willian Silveira",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Papo de Cinema",
+  critic: "Robledo Milani",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "10/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Papo de Cinema",
+  critic: "Thomas Boeira",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "10/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Papo de Cinema",
+  critic: "Diego Benevides",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "7/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Papo de Cinema",
+  critic: "Edu Fernandes",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Papo de Cinema",
+  critic: "Bianca Zasso",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Papo de Cinema",
+  critic: "Matheus Bonez",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Papo de Cinema",
+  critic: "Francisco Carbone",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Papo de Cinema",
+  critic: "Chico Fireman",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "7/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Papo de Cinema",
+  critic: "Gabriel Pazini",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Papo de Cinema",
+  critic: "Mariani Batista",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
+},
+
+// Críticas internacionais
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "The Guardian",
+  critic: "Peter Bradshaw",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.theguardian.com/film/2015/sep/03/the-second-mother-review-brazil-drama"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Screen Daily",
+  critic: "Dan Fainaru",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.screendaily.com/reviews/the-second-mother-review/5091770.article"
+},
+
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "The Hollywood Reporter",
+  critic: "Boyd van Hoeij",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.hollywoodreporter.com/movies/movie-reviews/second-mother-review-815585/"
+},
+  {
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Variety",
+  critic: "Geoff Berkshire",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.reginacase.com.br/variety-film-review-the-second-mother/"
+},
+  {
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "EL PAÍS",
+  critic: "Camila Moraes",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://brasil.elpais.com/brasil/2015/09/05/cultura/1441451338_940917.html"
+},
 ];

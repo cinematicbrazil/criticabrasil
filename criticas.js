@@ -9345,4 +9345,80 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://leiturafilmica.com.br/yellow-cake/"
 },
+  {
+  movieTitle: "Barba Ensopada de Sangue",
+  movieYear: 2026,
+  outlet: "Correio Braziliense",
+  critic: "Ricardo Daehn",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 2,
+  reviewUrl: "https://www.correiobraziliense.com.br/diversao-e-arte/2026/04/7387080-tempo-de-reflexao-confira-a-critica-de-barba-ensopada-de-sangue.html"
+},
+{
+  movieTitle: "Barba Ensopada de Sangue",
+  movieYear: 2026,
+  outlet: "JWave",
+  critic: "Giuliano Peccilli",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 1,
+  reviewUrl: "https://www.jwave.com.br/2026/03/critica-barba-ensopada-de-sangue/"
+},
+{
+  movieTitle: "Barba Ensopada de Sangue",
+  movieYear: 2026,
+  outlet: "Cinema com Crítica",
+  critic: "Marcio Sallem",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "3.5/5",
+  weight: 1,
+  reviewUrl: "https://cinemacomcritica.com.br/2026/04/barba-ensopada-de-sangue/"
+},
+{
+  movieTitle: "Barba Ensopada de Sangue",
+  movieYear: 2026,
+  outlet: "Leitura Fílmica",
+  critic: "Eduardo Kaneco",
+  score: 50,
+  scoreMax: 100,
+  originalScore: "2.5/5",
+  weight: 1,
+  reviewUrl: "https://leiturafilmica.com.br/barba-ensopada-de-sangue/"
+},
+{
+  movieTitle: "Barba Ensopada de Sangue",
+  movieYear: 2026,
+  outlet: "Matinal",
+  critic: "Roger Lerina",
+  score: 40,
+  scoreMax: 100,
+  originalScore: "2/5",
+  weight: 2,
+  reviewUrl: "https://www.matinal.org/cultura/um-jovem-busca-pelo-passado-em-uma-praia-do-litoral-sul/"
+},
+  {
+  movieTitle: "Barba Ensopada de Sangue",
+  movieYear: 2026,
+  outlet: "Estação Nerd",
+  critic: "Raíssa Sanches",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "3.5/5",
+  weight: 1,
+  reviewUrl: "https://estacaonerd.com/critica-barba-ensopada-de-sangue/"
+},
+{
+  movieTitle: "Barba Ensopada de Sangue",
+  movieYear: 2026,
+  outlet: "Folha de S.Paulo",
+  critic: "Inácio Araujo",
+  editorialScore: 30,
+  editorialScoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/amp/ilustrada/2026/04/barba-ensopada-de-sangue-tem-dialogos-que-nao-levam-a-lugar-algum.shtml"
+},
 ];

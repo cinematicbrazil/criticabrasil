@@ -3771,4 +3771,352 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www.sfgate.com/movies/article/Neon-Bull-a-blast-of-disillusionment-in-a-7390773.php"
 },
+  
+// ========================================
+// RETRATO DE UM CERTO ORIENTE (2024)
+// ========================================
+
+// PAPO DE CINEMA — AVALIAÇÕES INDIVIDUAIS
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Papo de Cinema",
+  critic: "Robledo Milani",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/retrato-de-um-certo-oriente/critica/"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Papo de Cinema",
+  critic: "Carlos Helí de Almeida",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "7/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/retrato-de-um-certo-oriente/critica/"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Papo de Cinema",
+  critic: "Alysson Oliveira",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "7/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/retrato-de-um-certo-oriente/critica/"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Papo de Cinema",
+  critic: "Chico Fireman",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/retrato-de-um-certo-oriente/critica/"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Papo de Cinema",
+  critic: "Leonardo Ribeiro",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "7/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/retrato-de-um-certo-oriente/critica/"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Papo de Cinema",
+  critic: "Francisco Carbone",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/retrato-de-um-certo-oriente/critica/"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Papo de Cinema",
+  critic: "Carissa Vieira",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/retrato-de-um-certo-oriente/critica/"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Papo de Cinema",
+  critic: "Ailton Monteiro",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "7/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/retrato-de-um-certo-oriente/critica/"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Papo de Cinema",
+  critic: "Marcelo Müller",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "7/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/retrato-de-um-certo-oriente/critica/"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Papo de Cinema",
+  critic: "Monica Kanitz",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/retrato-de-um-certo-oriente/critica/"
+},
+
+// MEIO AMARGO
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Meio Amargo",
+  critic: "Bruno Carmelo",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 1,
+  reviewUrl: "https://meioamargo.com/critica-retrato-de-um-certo-oriente-2024/"
+},
+
+// VEJA SÃO PAULO
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "VEJA São Paulo",
+  critic: "Mattheus Goto",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 2,
+  reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/retrato-de-um-certo-oriente-filme-critica/"
+},
+
+// CRÍTICAS QUALITATIVAS — NOTAS EDITORIAIS
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Omelete",
+  critic: "Caio Coletti",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/retrato-de-um-certo-oriente"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Cineweb",
+  critic: "Neusa Barbosa",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.cineweb.com.br/Filmes/Detalhe/8778/Especiais"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Plano Crítico",
+  critic: "Frederico Franco",
+  editorialScore: 80,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://www.planocritico.com/critica-retrato-de-um-certo-oriente/"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Cineset",
+  critic: "Vincent Sesering",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://cineset.com.br/critica-relato-de-um-certo-oriente-marcelo-gomes/"
+},
+  {
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "A Tarde",
+  critic: "João Paulo Barreto",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://atarde.com.br/cultura/retrato-de-um-certo-oriente-de-marcelo-gomes-adapta-com-maestria-obra-de-milton-hatoum-1296652"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Escotilha",
+  critic: "Paulo Camargo",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://escotilha.com.br/cinema/filme-retrato-de-um-certo-oriente-marcelo-gomes-olhar-de-cinema-resenha-critica/"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Cineset",
+  critic: "Vincent Sesering",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://cineset.com.br/critica-relato-de-um-certo-oriente-marcelo-gomes/"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Cinem(ação)",
+  critic: "Carissa Vieira",
+  editorialScore: 70,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://cinemacao.com/2024/06/28/critica-retrato-de-um-certo-oriente-olhar-de-cinema-2024/"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Resenhando",
+  critic: "Mary Ellen Farias dos Santos",
+  editorialScore: 80,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://www.resenhando.com/2024/12/critica-retrato-de-um-certo-oriente-e.html"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Jornal Nota",
+  critic: "Luiz Antonio Ribeiro",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://jornalnota.com.br/2024/10/12/retrato-de-um-certo-oriente-2024-adaptacao-da-obra-de-milton-hatoum-afasta-orientalismo-retratando-emigracao-atraves-da-alteridade/"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Screen International",
+  critic: "Wendy Ide",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.screendaily.com/reviews/portrait-of-a-certain-orient-rotterdam-review/5190085.article"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "Cineuropa",
+  critic: "Roberto Oggiano",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://cineuropa.org/en/newsdetail/455749"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "The Film Verdict",
+  critic: "Deborah Young",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://thefilmverdict.com/portrait-of-a-certain-orient/"
+},
+
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "DMovies",
+  critic: "Victor Fraga",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://dmovies.org/2024/01/30/portrait-of-a-certain-orient-retrato-de-um-certo-oriente/"
+},
+  // L'ORIENT-LE JOUR
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "L'Orient-Le Jour",
+  critic: "Fifi Abou Dib",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.lorientlejour.com/article/1372035/-portrait-dun-certain-orient-un-drame-de-limmigration-sur-fond-damazonie.html"
+},
+
+// ICS FILM
+{
+  movieTitle: "Retrato de um Certo Oriente",
+  movieYear: 2024,
+  outlet: "ICS Film",
+  critic: "Marc van de Klashorst",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://icsfilm.org/reviews/iffr-2024-review-portrait-of-a-certain-orient-marcelo-gomes/"
+},
 ];

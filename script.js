@@ -6,6 +6,12 @@ const API_URL = "https://criticabrasil-api.criticabrasilcb.workers.dev";
 
 const movies = [
   { title: "Ainda Estou Aqui", year: 2024, genre: "Drama", director: "Walter Salles" },
+  { title: "Tia Virgínia", year: 2023 , genre: "Drama", director: "Fabio Meira" },
+  { title: "Loucas pra Casar", year: 2015 , genre: "Comédia", director: "Roberto Santucci" },
+  { title: "Dona Lurdes: O Filme", year: 2024, genre: "Comédia / Drama", director: "Cristiano Marques" },
+  { title: "Perrengue Fashion", year: 2025, genre: "Comédia / Aventura", director: "Flávia Lacerda" },
+  { title: "O Shaolin do Sertão", year: 2016 , genre: "Comédia", director: "Halder Gomes" },
+  { title: "Bem-Vinda a Quixeramobim", year: 2022, genre: "Comédia", director: "Halder Gomes" },
   { title: "Bingo: O Rei das Manhãs", year: 2017, genre: "Comédia / Drama", director: "Daniel Rezende"},
   { title: "Verão da Lata", year: 2026, genre: "Comédia / Crime", director: "Santiago Dellape"},
   { title: "Yellow Cake", year: 2026, genre: "Ficção Cientifíca/ Drama / Comédia", director: "Tiago Melo"},

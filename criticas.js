@@ -6794,7 +6794,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   reviewUrl: "https://theplaylist.net/divine-love-sundance-review-20190131/"
 },
   {
-  movieTitle: "Divaldo",
+  movieTitle: "Divaldo - O Mensageiro da Paz",
   movieYear: 2019,
   outlet: "AdoroCinema",
   critic: "Francisco Russo",
@@ -6805,7 +6805,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   reviewUrl: "https://www.adorocinema.com/filmes/filme-274237/criticas-adorocinema/"
 },
 {
-  movieTitle: "Divaldo",
+  movieTitle: "Divaldo - O Mensageiro da Paz",
   movieYear: 2019,
   outlet: "Papo de Cinema",
   critic: "Robledo Milani",
@@ -6816,7 +6816,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   reviewUrl: "https://www.papodecinema.com.br/filmes/divaldo-o-mensageiro-da-paz/critica"
 },
 {
-  movieTitle: "Divaldo",
+  movieTitle: "Divaldo - O Mensageiro da Paz",
   movieYear: 2019,
   outlet: "Cineweb",
   critic: "Alysson Oliveira",
@@ -6827,7 +6827,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   reviewUrl: "https://www.cineweb.com.br/Filmes/Ler/6798"
 },
 {
-  movieTitle: "Divaldo",
+  movieTitle: "Divaldo - O Mensageiro da Paz",
   movieYear: 2019,
   outlet: "Folha de S.Paulo",
   critic: "Thales de Menezes",
@@ -6838,7 +6838,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2019/09/filme-espirita-tem-dialogos-com-clara-intencao-professoral.shtml"
 },
 {
-  movieTitle: "Divaldo",
+  movieTitle: "Divaldo - O Mensageiro da Paz",
   movieYear: 2019,
   outlet: "VEJA São Paulo",
   critic: "Miguel Barbieri Jr.",
@@ -6849,7 +6849,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   reviewUrl: "https://vejasp.abril.com.br/atracao/divaldo-o-mensageiro-da-paz/"
 },
 {
-  movieTitle: "Divaldo",
+  movieTitle: "Divaldo - O Mensageiro da Paz",
   movieYear: 2019,
   outlet: "OQVer",
   critic: "Suzana Uchôa Itiberê",

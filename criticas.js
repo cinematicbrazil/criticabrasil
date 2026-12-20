@@ -9621,4 +9621,85 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.cinematorio.com.br/2026/10/critica-filme-se-eu-fosse-voce-3-um-raio-nao-cai-tres-vezes-no-mesmo-lugar/"
 },
+  {
+  movieTitle: "Vicentina Pede Desculpas",
+  movieYear: 2026,
+  outlet: "Cinema com Crítica",
+  critic: "Marcio Sallem",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 1,
+  reviewUrl: "https://cinemacomcritica.com.br/2026/10/vicentina-pede-desculpas/"
+},
+{
+  movieTitle: "Vicentina Pede Desculpas",
+  movieYear: 2026,
+  outlet: "Omelete",
+  critic: "Caio Coletti",
+  editorialScore: 75,
+  editorialScoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/vicentina-pede-desculpas-critica-netflix"
+},
+{
+  movieTitle: "Vicentina Pede Desculpas",
+  movieYear: 2026,
+  outlet: "Folha de S.Paulo",
+  critic: "Inácio Araujo",
+  editorialScore: 35,
+  editorialScoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2026/11/filme-de-gabriel-martins-transforma-tragedia-em-um-retrato-social.shtml"
+},
+{
+  movieTitle: "Vicentina Pede Desculpas",
+  movieYear: 2026,
+  outlet: "Cineweb",
+  critic: "Neusa Barbosa",
+  editorialScore: 80,
+  editorialScoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.cineweb.com.br/Filmes/Ler/9533/Home"
+},
+{
+  movieTitle: "Vicentina Pede Desculpas",
+  movieYear: 2026,
+  outlet: "Diario de Pernambuco",
+  critic: "André Guerra",
+  editorialScore: 80,
+  editorialScoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.diariodepernambuco.com.br/viver/2026/10/11726187-vicentina-pede-desculpas-usa-acidente-de-onibus-para-examinar-multiplas-camadas-do-luto-materno.html"
+},
+{
+  movieTitle: "Vicentina Pede Desculpas",
+  movieYear: 2026,
+  outlet: "Quadro por Quadro",
+  critic: "Felipe Fornari",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://www.quadroporquadro.com.br/vicentina-pede-desculpas/"
+},
+{
+  movieTitle: "Vicentina Pede Desculpas",
+  movieYear: 2026,
+  outlet: "CineFialho",
+  critic: "Marco Fialho e Carmela Fialho",
+  editorialScore: 85,
+  editorialScoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://cinefialho.blogspot.com/2026/10/vicentina-pede-desculpas-2026-dir.html"
+},
+  {
+  movieTitle: "Vicentina Pede Desculpas",
+  movieYear: 2026,
+  outlet: "Scream & Yell",
+  critic: "Renan Guerra",
+  editorialScore: 90,
+  editorialScoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://screamyell.com.br/site/2026/11/10/cinema-vicentina-pede-desculpas-de-gabriel-martins-e-uma-epopeia-sobre-a-complexidade-do-luto-humano/"
+},
 ];

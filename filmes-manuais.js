@@ -236,4 +236,20 @@ cast: [
     ],
     poster: "https://m.media-amazon.com/images/S/pv-target-images/06ce3579b2987ae6cb576c777e0363a57ad2b77216ab96b5a72eaade99e7eccd.jpg",
   },
+  {
+  id: "verao-da-lata",
+  title: "Verão da Lata",
+  year: 2026,
+  genre: "Comédia / Policial",
+  director: "Santiago Dellape",
+  overview: "Em 1987, dois policiais de personalidades opostas precisam se unir quando milhares de latas contendo maconha aparecem nas praias brasileiras, provocando uma série de acontecimentos inesperados. Inspirado em uma história real.",
+  cast: [
+    "Babu Santana",
+    "Samantha Schmütz",
+    "Rafael Saraiva",
+    "Humberto Martins",
+    "Leandro Firmino"
+  ],
+  poster: "https://br.web.img2.acsta.net/c_310_420/img/00/b9/00b93eedf447211c5634c3d8d75ac573.png"
+},
 ];

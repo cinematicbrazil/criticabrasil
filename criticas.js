@@ -4268,9 +4268,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   // ========================================
 // NADA A PERDER (2018)
 // ========================================
-
-// FOLHA DE S.PAULO
-
 {
   movieTitle: "Nada a Perder",
   movieYear: 2018,
@@ -4282,9 +4279,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2018/04/nada-a-perder-e-chapa-branca-como-um-comercial-de-alvejante.shtml"
 },
-
-// ADOROCINEMA
-
 {
   movieTitle: "Nada a Perder",
   movieYear: 2018,
@@ -4296,9 +4290,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www.adorocinema.com/filmes/filme-251860/criticas-adorocinema/"
 },
-
-// PAPO DE CINEMA
-
 {
   movieTitle: "Nada a Perder",
   movieYear: 2018,
@@ -4310,9 +4301,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www.papodecinema.com.br/filmes/nada-a-perder/critica/"
 },
-
-// OBSERVATÓRIO DO CINEMA
-
 {
   movieTitle: "Nada a Perder",
   movieYear: 2018,
@@ -4324,9 +4312,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://observatoriodocinema.com.br/criticas/critica-nada-a-perder-contra-tudo-por-todos/"
 },
-
-// REVISTA DE CINEMA
-
 {
   movieTitle: "Nada a Perder",
   movieYear: 2018,
@@ -4338,9 +4323,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://revistadecinema.com.br/2018/03/nada-a-perder/"
 },
-
-// VERTENTES DO CINEMA
-
 {
   movieTitle: "Nada a Perder",
   movieYear: 2018,
@@ -4351,5 +4333,66 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   originalScore: "2/5",
   weight: 1,
   reviewUrl: "https://vertentesdocinema.com/nada-a-perder-contra-tudo-por-todos/"
+},
+  
+// ========================================
+// NADA A PERDER 2 (2019)
+// ========================================
+
+{
+  movieTitle: "Nada a Perder 2",
+  movieYear: 2019,
+  outlet: "Folha de S.Paulo",
+  critic: "Anna Virginia Balloussier",
+  editorialScore: 25,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2019/08/nada-a-perder-2-teria-tudo-a-ganhar-com-um-bispo-edir-macedo-menos-glorificado.shtml"
+},
+
+{
+  movieTitle: "Nada a Perder 2",
+  movieYear: 2019,
+  outlet: "Papo de Cinema",
+  critic: "Marcelo Müller",
+  score: 20,
+  scoreMax: 100,
+  originalScore: "2/10",
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/nada-a-perder-2/"
+},
+
+{
+  movieTitle: "Nada a Perder 2",
+  movieYear: 2019,
+  outlet: "AdoroCinema",
+  critic: "Bruno Carmelo",
+  score: 20,
+  scoreMax: 100,
+  originalScore: "1/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-263017/criticas-adorocinema/"
+},
+
+{
+  movieTitle: "Nada a Perder 2",
+  movieYear: 2019,
+  outlet: "Cineset",
+  critic: "Caio Pimenta",
+  editorialScore: 20,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://cineset.com.br/critica-nada-a-perder-2-edir-macedo-2019/"
+},
+
+{
+  movieTitle: "Nada a Perder 2",
+  movieYear: 2019,
+  outlet: "Ooops!",
+  critic: "Ricardo Feltrin",
+  editorialScore: 70,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://ooops.com.br/cinema-nada-a-perder-2-e-ficcao-biografica/"
 },
 ];

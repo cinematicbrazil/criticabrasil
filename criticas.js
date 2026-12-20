@@ -4468,7 +4468,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 
 {
   movieTitle: "Marighella",
-  movieYear: 2019,
+  movieYear: 2021,
   outlet: "Folha de S.Paulo",
   critic: "Lúcia Monteiro",
   editorialScore: 68,
@@ -4479,7 +4479,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "Marighella",
-  movieYear: 2019,
+  movieYear: 2021,
   outlet: "Omelete",
   critic: "Eduardo Pereira",
   editorialScore: 88,
@@ -4490,7 +4490,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "Marighella",
-  movieYear: 2019,
+  movieYear: 2021,
   outlet: "AdoroCinema",
   critic: "Bruno Carmelo",
   score: 70,
@@ -4501,7 +4501,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "Marighella",
-  movieYear: 2019,
+  movieYear: 2021,
   outlet: "Cineplayers",
   critic: "Igor Guimarães Vasconcellos",
   score: 80,
@@ -4512,7 +4512,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "Marighella",
-  movieYear: 2019,
+  movieYear: 2021,
   outlet: "Cineweb",
   critic: "Neusa Barbosa",
   editorialScore: 82,
@@ -4523,7 +4523,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "Marighella",
-  movieYear: 2019,
+  movieYear: 2021,
   outlet: "Notícias da TV",
   critic: "André Zuliani",
   editorialScore: 85,
@@ -4534,7 +4534,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "Marighella",
-  movieYear: 2019,
+  movieYear: 2021,
   outlet: "Screen Daily",
   critic: "Jonathan Romney",
   editorialScore: 82,
@@ -4847,5 +4847,348 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   originalScore: "Crítica qualitativa, sem nota numérica",
   weight: 2,
   reviewUrl: "https://brasil.elpais.com/brasil/2015/09/05/cultura/1441451338_940917.html"
+},
+  // ========================================
+// MINHA MÃE É UMA PEÇA 2 (2016)
+// ========================================
+
+{
+  movieTitle: "Minha Mãe é uma Peça 2",
+  movieYear: 2016,
+  outlet: "Folha de S.Paulo",
+  critic: "Naief Haddad",
+  editorialScore: 75,
+  editorialScoreMax: 100,
+  originalScore: "Bom",
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2016/12/1844430-paulo-gustavo-esta-de-volta-como-dona-herminia-uma-tresloucada-niteroiense-em-minha-mae-e-uma-peca-2.shtml"
+},
+{
+  movieTitle: "Minha Mãe é uma Peça 2",
+  movieYear: 2016,
+  outlet: "AdoroCinema",
+  critic: "Renato Hermsdorff",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "3,5/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-223673/criticas-adorocinema/"
+},
+{
+  movieTitle: "Minha Mãe é uma Peça 2",
+  movieYear: 2016,
+  outlet: "Cineweb",
+  critic: "Alysson Oliveira",
+  editorialScore: 35,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 1,
+  reviewUrl: "https://www.cineweb.com.br/Filmes/Detalhe/5584/minha-mae-e-uma-peca-2-"
+},
+{
+  movieTitle: "Minha Mãe é uma Peça 2",
+  movieYear: 2016,
+  outlet: "Papo de Cinema",
+  critic: "Robledo Milani",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/minha-mae-e-uma-peca-2/"
+},
+{
+  movieTitle: "Minha Mãe é uma Peça 2",
+  movieYear: 2016,
+  outlet: "Papo de Cinema",
+  critic: "Roberto Cunha",
+  score: 50,
+  scoreMax: 100,
+  originalScore: "5/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/minha-mae-e-uma-peca-2/"
+},
+{
+  movieTitle: "Minha Mãe é uma Peça 2",
+  movieYear: 2016,
+  outlet: "Papo de Cinema",
+  critic: "Matheus Bonez",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/minha-mae-e-uma-peca-2/"
+},
+{
+  movieTitle: "Minha Mãe é uma Peça 2",
+  movieYear: 2016,
+  outlet: "Papo de Cinema",
+  critic: "Chico Fireman",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/minha-mae-e-uma-peca-2/"
+},
+{
+  movieTitle: "Minha Mãe é uma Peça 2",
+  movieYear: 2016,
+  outlet: "Veja",
+  critic: "Miguel Barbieri Jr.",
+  editorialScore: 55,
+  editorialScoreMax: 100,
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-223673/criticas/imprensa/"
+},
+  {
+  movieTitle: "Minha Mãe é uma Peça 3",
+  movieYear: 2019,
+  outlet: "Folha de S.Paulo",
+  critic: "Tony Goes",
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  editorialScore: 82,
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2019/12/minha-mae-e-uma-peca-3-faz-o-espectador-rir-e-ate-se-emocionar.shtml"
+},
+{
+  movieTitle: "Minha Mãe é uma Peça 3",
+  movieYear: 2019,
+  outlet: "Cineweb",
+  critic: "Alysson Oliveira",
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  editorialScore: 42,
+  weight: 2,
+  reviewUrl: "https://www.cineweb.com.br/Filmes/Detalhe/6950/Entrevistas"
+},
+{
+  movieTitle: "Minha Mãe é uma Peça 3",
+  movieYear: 2019,
+  outlet: "Omelete",
+  critic: "Nico Garófalo",
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  editorialScore: 38,
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/critica-minha-mae-e-uma-peca-3"
+},
+{
+  movieTitle: "Minha Mãe é uma Peça 3",
+  movieYear: 2019,
+  outlet: "AdoroCinema",
+  critic: "Rafael Aloi",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 2,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-263769/criticas-adorocinema/"
+},
+{
+  movieTitle: "Minha Mãe é uma Peça 3",
+  movieYear: 2019,
+  outlet: "Papo de Cinema",
+  critic: "Bruno Carmelo",
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  editorialScore: 62,
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/minha-mae-e-uma-peca-3/critica"
+},
+{
+  movieTitle: "Minha Mãe é uma Peça 3",
+  movieYear: 2019,
+  outlet: "Revista de Cinema",
+  critic: "Maria do Rosário Caetano",
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  editorialScore: 80,
+  weight: 1,
+  reviewUrl: "https://revistadecinema.com.br/2019/12/minha-mae-e-uma-peca-3/"
+},
+{
+  movieTitle: "Minha Mãe é uma Peça 3",
+  movieYear: 2019,
+  outlet: "OQVer",
+  critic: "Suzana Uchôa Itiberê",
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  editorialScore: 82,
+  weight: 1,
+  reviewUrl: "https://www.oqver.net/critica/minha%2Bm%C3%A3e%2B%C3%A9%2Buma%2Bpe%C3%A7a%2B3"
+},
+{
+  movieTitle: "Minha Mãe é uma Peça 3",
+  movieYear: 2019,
+  outlet: "Cinematologia",
+  critic: "Tatiana Carvalho",
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  editorialScore: 70,
+  weight: 1,
+  reviewUrl: "https://cinematologia.com.br/cine/critica-minha-mae-e-uma-peca-3-2019/"
+},
+{
+  movieTitle: "Minha Mãe é uma Peça 3",
+  movieYear: 2019,
+  outlet: "Woo! Magazine",
+  critic: "D'Andrade",
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  editorialScore: 72,
+  weight: 1,
+  reviewUrl: "https://woomagazine.com.br/critica-minha-mae-e-uma-peca-3/"
+},
+  {
+  movieTitle: "Temporada",
+  movieYear: 2019,
+  outlet: "Folha de S.Paulo",
+  critic: "Inácio Araujo",
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  editorialScore: 90,
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2019/01/atrevimento-de-temporada-e-extrair-beleza-de-algo-aparentemente-banal.shtml"
+},
+{
+  movieTitle: "Temporada",
+  movieYear: 2019,
+  outlet: "Folha de S.Paulo",
+  critic: "Naief Haddad",
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  editorialScore: 82,
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2018/11/longa-temporada-discute-injustica-social-e-racismo-nas-entrelinhas.shtml"
+},
+{
+  movieTitle: "Temporada",
+  movieYear: 2019,
+  outlet: "Cineplayers",
+  critic: "Francisco Carbone",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://mail3.cineplayers.com/criticas/temporada"
+},
+{
+  movieTitle: "Temporada",
+  movieYear: 2019,
+  outlet: "Cineweb",
+  critic: "Neusa Barbosa",
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  editorialScore: 85,
+  weight: 1,
+  reviewUrl: "https://www.cineweb.com.br/Filmes/Detalhe/6505/temporada"
+},
+{
+  movieTitle: "Temporada",
+  movieYear: 2019,
+  outlet: "Cinema com Rapadura",
+  critic: "Ygor Pires",
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  editorialScore: 88,
+  weight: 1,
+  reviewUrl: "https://cinemacomrapadura.com.br/criticas/529121/critica-temporada-2018-o-encanto-do-prosaico/"
+},
+{
+  movieTitle: "Temporada",
+  movieYear: 2019,
+  outlet: "Críticos.com.br",
+  critic: "Maria Caú",
+  originalScore: "Crítica qualitativa, sem nota numérica",
+  editorialScore: 88,
+  weight: 1,
+  reviewUrl: "https://criticos.com.br/?p=11029"
+},
+{
+  movieTitle: "Temporada",
+  movieYear: 2019,
+  outlet: "Papo de Cinema",
+  critic: "Robledo Milani",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/temporada/critica"
+},
+{
+  movieTitle: "Temporada",
+  movieYear: 2019,
+  outlet: "Papo de Cinema",
+  critic: "Francisco Carbone",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/temporada/critica"
+},
+{
+  movieTitle: "Temporada",
+  movieYear: 2019,
+  outlet: "Papo de Cinema",
+  critic: "Chico Fireman",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "7/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/temporada/critica"
+},
+{
+  movieTitle: "Temporada",
+  movieYear: 2019,
+  outlet: "Papo de Cinema",
+  critic: "Diego Benevides",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "7/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/temporada/critica"
+},
+{
+  movieTitle: "Temporada",
+  movieYear: 2019,
+  outlet: "Papo de Cinema",
+  critic: "Wallace Andrioli",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/temporada/critica"
+},
+{
+  movieTitle: "Temporada",
+  movieYear: 2019,
+  outlet: "Papo de Cinema",
+  critic: "Bianca Zasso",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/temporada/critica"
+},
+{
+  movieTitle: "Temporada",
+  movieYear: 2019,
+  outlet: "Papo de Cinema",
+  critic: "Cecilia Barroso",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/temporada/critica"
+},
+{
+  movieTitle: "Temporada",
+  movieYear: 2019,
+  outlet: "Papo de Cinema",
+  critic: "Leonardo Ribeiro",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/temporada/critica"
+},
+{
+  movieTitle: "Temporada",
+  movieYear: 2019,
+  outlet: "Papo de Cinema",
+  critic: "Marcelo Müller",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "9/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/temporada/critica"
 },
 ];

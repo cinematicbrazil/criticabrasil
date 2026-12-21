@@ -1923,3 +1923,103 @@ text-align: center;
     transition: none;
   }
 }
+/* ========================================
+   RECORDES DE FILMES — ESTATÍSTICAS
+======================================== */
+
+.records-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.record-card {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.record-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(16, 74, 48, 0.08);
+}
+
+.record-label {
+  padding: 15px 17px;
+  background: var(--green-dark);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.record-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  min-height: 150px;
+}
+
+.record-poster {
+  width: 75px;
+  height: 112px;
+  flex-shrink: 0;
+  object-fit: contain;
+  background: var(--green-light);
+  border-radius: 5px;
+}
+
+.record-info {
+  min-width: 0;
+}
+
+.record-info h3 {
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.record-info strong {
+  display: block;
+  margin-top: 9px;
+  color: var(--green);
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.record-info span {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.record-info a {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.record-info a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .records-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .records-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         ? professionalReviews
         : [];
 
+    // O catálogo já reúne filmes normais e manuais.
     const moviesList =
       typeof catalog !== "undefined" && Array.isArray(catalog)
         ? catalog
@@ -24,7 +25,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         ? manualMovies
         : [];
 
-    const api = typeof API_URL !== "undefined" ? API_URL : "";
+    // URL independente da ordem de declaração dos outros scripts.
+    const api = "https://criticabrasil-api.criticabrasilcb.workers.dev";
+
     const MIN_MOVIES = 2;
 
     const BRAZILIAN_PEOPLE = {
@@ -95,21 +98,42 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     function formatScore(value) {
-      return String(Math.round(value));
+      return String(Math.round(Number(value) || 0));
+    }
+
+    function getMovieYear(movie) {
+      return String(
+        movie?.year ||
+        movie?.release_date?.slice(0, 4) ||
+        movie?.movieYear ||
+        ""
+      );
+    }
+
+    function getMovieTitle(movie) {
+      return String(
+        movie?.title ||
+        movie?.movieTitle ||
+        ""
+      ).trim();
     }
 
     function movieScore(movie) {
-      if (typeof getSharedMovieScore !== "function") return null;
+      if (typeof getSharedMovieScore !== "function") {
+        return null;
+      }
 
       const result = getSharedMovieScore(movie, reviews);
 
-      return result && Number.isFinite(result.average)
-        ? result.average
+      return result && Number.isFinite(Number(result.average))
+        ? Number(result.average)
         : null;
     }
 
     function movieReviews(movie) {
-      if (typeof getSharedMovieReviews !== "function") return [];
+      if (typeof getSharedMovieReviews !== "function") {
+        return [];
+      }
 
       const result = getSharedMovieReviews(movie, reviews);
 
@@ -126,77 +150,88 @@ document.addEventListener("DOMContentLoaded", async () => {
         ""
       ).trim();
     }
-// =====================================================
-// IDENTIFICAÇÃO E LINK DOS FILMES
-// =====================================================
 
-function findManualMovie(movie) {
-  if (!movie) return null;
+    // =====================================================
+    // IDENTIFICAÇÃO E LINK DOS FILMES
+    // =====================================================
 
-  const possibleIds = [
-    movie.manualId,
-    movie.id
-  ]
-    .filter(value => value !== undefined && value !== null)
-    .map(String);
+    function findManualMovie(movie) {
+      if (!movie) return null;
 
-  const movieTitle = normalize(movie.title);
-  const movieYear = String(
-    movie.year || movie.release_date?.slice(0, 4) || ""
-  );
+      const title = normalize(getMovieTitle(movie));
+      const year = getMovieYear(movie);
 
-  return manualMoviesList.find(manual => {
-    const manualId = String(manual.id ?? "");
-    const manualTitle = normalize(manual.title);
-    const manualYear = String(manual.year || "");
+      // Primeiro tenta localizar pelo título e ano.
+      const byTitle = manualMoviesList.find(manual => {
+        return (
+          normalize(manual.title) === title &&
+          String(manual.year || "") === year
+        );
+      });
 
-    const sameId =
-      possibleIds.includes(manualId) &&
-      !movie.tmdbId;
+      if (byTitle) return byTitle;
 
-    const sameTitle =
-      movieTitle &&
-      manualTitle === movieTitle &&
-      (!movieYear || !manualYear || movieYear === manualYear);
+      // Só utiliza o ID como referência quando o filme
+      // já está identificado explicitamente como manual.
+      if (movie.isManual || movie.manualId !== undefined) {
+        const manualId = String(
+          movie.manualId ?? movie.id ?? ""
+        );
 
-    return sameId || sameTitle;
-  }) || null;
-}
+        return manualMoviesList.find(manual =>
+          String(manual.id) === manualId
+        ) || null;
+      }
 
-function getMoviePageUrl(movie) {
-  if (!movie) return "filme.html";
+      return null;
+    }
 
-  // Filme manual identificado.
-  if (movie.manualId !== undefined && movie.manualId !== null) {
-    return `filme.html?manual=${encodeURIComponent(movie.manualId)}`;
-  }
+    function getMoviePageUrl(movie) {
+      if (!movie) return "catalogo.html";
 
-  const manualMovie = findManualMovie(movie);
+      // Filme manual identificado pelo catálogo.
+      if (movie.isManual && movie.manualId !== undefined) {
+        return `filme.html?manual=${encodeURIComponent(movie.manualId)}`;
+      }
 
-  if (manualMovie) {
-    return `filme.html?manual=${encodeURIComponent(manualMovie.id)}`;
-  }
+      if (movie.manualId !== undefined && movie.manualId !== null) {
+        return `filme.html?manual=${encodeURIComponent(movie.manualId)}`;
+      }
 
-  // Filme com ID TMDB explícito.
-  if (movie.tmdbId !== undefined && movie.tmdbId !== null) {
-    return `filme.html?id=${encodeURIComponent(movie.tmdbId)}`;
-  }
+      const manualMovie = findManualMovie(movie);
 
-  // Filme com ID numérico.
-  if (
-    movie.id !== undefined &&
-    movie.id !== null &&
-    /^\d+$/.test(String(movie.id))
-  ) {
-    return `filme.html?id=${encodeURIComponent(movie.id)}`;
-  }
+      if (manualMovie) {
+        return `filme.html?manual=${encodeURIComponent(manualMovie.id)}`;
+      }
 
-  // Último recurso: abrir a página pelo título e ano.
-  const title = movie.title || "";
-  const year = movie.year || movie.release_date?.slice(0, 4) || "";
+      // Filme com ID TMDB.
+      if (movie.tmdbId !== undefined && movie.tmdbId !== null) {
+        return `filme.html?id=${encodeURIComponent(movie.tmdbId)}`;
+      }
 
-  return `filme.html?titulo=${encodeURIComponent(title)}&ano=${encodeURIComponent(year)}`;
-}
+      // ID numérico só é tratado como TMDB se não for manual.
+      if (
+        movie.id !== undefined &&
+        movie.id !== null &&
+        /^\d+$/.test(String(movie.id))
+      ) {
+        return `filme.html?id=${encodeURIComponent(movie.id)}`;
+      }
+
+      // Último recurso: título e ano.
+      const title = getMovieTitle(movie);
+      const year = getMovieYear(movie);
+
+      if (title && year) {
+        return (
+          `filme.html?titulo=${encodeURIComponent(title)}` +
+          `&ano=${encodeURIComponent(year)}`
+        );
+      }
+
+      return "catalogo.html";
+    }
+
     // =====================================================
     // TABELAS
     // =====================================================
@@ -265,6 +300,16 @@ function getMoviePageUrl(movie) {
         return poster;
       }
 
+      // Caminho relativo local não deve receber o domínio TMDB.
+      if (
+        poster.startsWith("./") ||
+        poster.startsWith("../") ||
+        poster.startsWith("assets/") ||
+        poster.startsWith("images/")
+      ) {
+        return poster;
+      }
+
       return `https://image.tmdb.org/t/p/w500${
         poster.startsWith("/") ? poster : `/${poster}`
       }`;
@@ -310,26 +355,18 @@ function getMoviePageUrl(movie) {
       }
 
       const movie = item.movie;
+      const title = getMovieTitle(movie);
+      const year = getMovieYear(movie);
       const pageUrl = getMoviePageUrl(movie);
-
-      const year =
-        movie.year ||
-        movie.release_date?.slice(0, 4) ||
-        "";
-
-      titleElement.textContent =
-        movie.title || "Título não disponível";
-
-      valueElement.textContent = value;
-
-      yearElement.textContent =
-        year || "Ano não informado";
-
       const poster = getMoviePoster(movie);
+
+      titleElement.textContent = title || "Título não disponível";
+      valueElement.textContent = value;
+      yearElement.textContent = year || "Ano não informado";
 
       if (poster) {
         posterElement.src = poster;
-        posterElement.alt = `Cartaz de ${movie.title || "filme"}`;
+        posterElement.alt = `Cartaz de ${title || "filme"}`;
         posterElement.loading = "lazy";
         posterElement.style.display = "block";
 
@@ -341,28 +378,27 @@ function getMoviePageUrl(movie) {
         posterElement.style.display = "none";
       }
 
-      // Define o endereço diretamente no link.
       linkElement.href = pageUrl;
-      linkElement.setAttribute("href", pageUrl);
       linkElement.textContent = "Ver filme";
       linkElement.hidden = false;
       linkElement.style.display = "inline-block";
+
       linkElement.setAttribute(
         "aria-label",
-        `Ver página de ${movie.title || "filme"}`
+        `Ver página de ${title || "filme"}`
       );
 
       console.log(
         `Link do recorde ${recordId}:`,
-        movie.title,
+        title,
         pageUrl
       );
     }
 
     function renderMovieRecords(moviesWithReviews, evaluatedMovies) {
       const titleSort = (a, b) =>
-        String(a.movie.title || "").localeCompare(
-          String(b.movie.title || ""),
+        getMovieTitle(a.movie).localeCompare(
+          getMovieTitle(b.movie),
           "pt-BR"
         );
 
@@ -502,13 +538,17 @@ function getMoviePageUrl(movie) {
       [...evaluatedMovies]
         .sort((a, b) =>
           b.score - a.score ||
-          b.reviewCount - a.reviewCount
+          b.reviewCount - a.reviewCount ||
+          getMovieTitle(a.movie).localeCompare(
+            getMovieTitle(b.movie),
+            "pt-BR"
+          )
         )
         .slice(0, 10)
         .map((item, index) => [
           index + 1,
-          item.movie.title || "Título não disponível",
-          item.movie.year || "—",
+          getMovieTitle(item.movie) || "Título não disponível",
+          getMovieYear(item.movie) || "—",
           formatScore(item.score),
           item.reviewCount
         ])
@@ -539,48 +579,54 @@ function getMoviePageUrl(movie) {
     // =====================================================
 
     async function loadCredits(movie) {
-      if (!api) return null;
-
       try {
-        // Aproveita o ID TMDB quando ele já existe.
+        const title = getMovieTitle(movie);
+        const year = Number(getMovieYear(movie));
+
+        if (!title) return null;
+
+        // Não usa ID manual como se fosse ID TMDB.
+        const manualMovie = findManualMovie(movie);
+
         let tmdbId = movie.tmdbId || null;
 
         if (
           !tmdbId &&
+          !manualMovie &&
+          !movie.isManual &&
           movie.id !== undefined &&
           /^\d+$/.test(String(movie.id))
         ) {
-          // Confere se o ID não pertence a um cadastro manual.
-          const manualMovie = findManualMovie(movie);
-
-          if (!manualMovie) {
-            tmdbId = movie.id;
-          }
+          tmdbId = movie.id;
         }
 
+        // Se não existe ID TMDB, procura pelo título e ano.
         if (!tmdbId) {
           const searchResponse = await fetch(
-            `${api}/search?query=${encodeURIComponent(movie.title || "")}`
+            `${api}/search?query=${encodeURIComponent(title)}`
           );
 
           if (!searchResponse.ok) return null;
 
           const searchData = await searchResponse.json();
 
-          const year = Number(
-            movie.year || movie.release_date?.slice(0, 4)
-          );
+          const match = (searchData.results || []).find(result => {
+            const sameTitle =
+              normalize(result.title) === normalize(title);
 
-          const match = (searchData.results || []).find(result =>
-            normalize(result.title) === normalize(movie.title) &&
-            (
+            const resultYear = Number(result.year || 0);
+
+            const sameYear =
               !year ||
-              !result.year ||
-              Number(result.year) === year
-            )
-          );
+              !resultYear ||
+              resultYear === year;
 
-          if (match) tmdbId = match.id;
+            return sameTitle && sameYear;
+          });
+
+          if (match) {
+            tmdbId = match.id;
+          }
         }
 
         let data = null;
@@ -617,11 +663,18 @@ function getMoviePageUrl(movie) {
         };
 
       } catch (error) {
-        console.warn("Erro nos créditos:", movie.title, error);
+        console.warn(
+          "Erro ao carregar créditos:",
+          getMovieTitle(movie),
+          error
+        );
+
         return null;
       }
     }
 
+    // Consultas em lotes para não disparar dezenas de requisições
+    // simultaneamente.
     const credits = [];
 
     for (let i = 0; i < moviesList.length; i += 4) {
@@ -641,7 +694,7 @@ function getMoviePageUrl(movie) {
     const personDataCache = new Map();
 
     async function getPersonData(personId) {
-      if (!personId || !api) return null;
+      if (!personId) return null;
 
       if (!personDataCache.has(personId)) {
         const promise = fetch(
@@ -773,6 +826,10 @@ function getMoviePageUrl(movie) {
       );
     }
 
+    // =====================================================
+    // VERIFICAÇÃO DE NACIONALIDADE
+    // =====================================================
+
     function isBrazilianBirthplace(place) {
       return /\b(brasil|brazil)\b/i.test(
         String(place || "")
@@ -809,6 +866,8 @@ function getMoviePageUrl(movie) {
         const isManualBrazilian =
           manualNames.has(normalize(name));
 
+        // Pessoas fora da lista precisam ter ID TMDB
+        // para que a nacionalidade possa ser verificada.
         if (!id && !isManualBrazilian) return;
 
         const gender = Number(
@@ -852,16 +911,15 @@ function getMoviePageUrl(movie) {
           entry.manual = true;
         }
 
-        const movieKey = String(
-          movie.tmdbId ||
-          movie.id ||
-          `${normalize(movie.title)}-${movie.year || ""}`
-        );
+        // Título + ano evita contar o mesmo filme duas vezes
+        // quando existe mais de uma representação do ID.
+        const movieKey =
+          `${normalize(getMovieTitle(movie))}-${getMovieYear(movie)}`;
 
         if (!entry.movies.has(movieKey)) {
           entry.movies.set(movieKey, {
-            title: movie.title,
-            year: movie.year,
+            title: getMovieTitle(movie),
+            year: getMovieYear(movie),
             score
           });
         }
@@ -905,7 +963,12 @@ function getMoviePageUrl(movie) {
 
         const results = await Promise.all(
           batch.map(async person => {
-            if (person.manual) return person;
+            // Pessoas da lista de brasileiros são aceitas
+            // sem depender da consulta de nacionalidade.
+            if (person.manual) {
+              return person;
+            }
+
             if (!person.id) return null;
 
             const details = await getPersonData(person.id);
@@ -985,7 +1048,6 @@ function getMoviePageUrl(movie) {
       }
 
       const topFive = ranking.slice(0, 5);
-
       const searchablePeople = ranking.slice(5);
 
       const cards = document.createElement("div");
@@ -1064,6 +1126,7 @@ function getMoviePageUrl(movie) {
 
       container.appendChild(cards);
 
+      // Pesquisa dos profissionais que não estão no Top 5.
       const searchArea = document.createElement("div");
       searchArea.className = "professional-search-area";
 
@@ -1194,6 +1257,10 @@ function getMoviePageUrl(movie) {
         directors: directorsRanking
       }
     };
+
+    // =====================================================
+    // LOG FINAL
+    // =====================================================
 
     console.log(
       "Estatísticas do CríticaBrasil carregadas.",

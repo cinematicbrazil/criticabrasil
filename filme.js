@@ -3,6 +3,8 @@ const API_URL = "https://criticabrasil-api.criticabrasilcb.workers.dev";
 const params = new URLSearchParams(window.location.search);
 const movieId = params.get("id");
 const manualId = params.get("manual");
+const titleParam = params.get("titulo");
+const yearParam = params.get("ano");
 
 const detailsContainer = document.getElementById("filmDetails");
 const reviewsContainer = document.getElementById("professionalReviews");
@@ -553,8 +555,86 @@ async function loadTmdbFilm() {
 // INICIALIZAÇÃO
 // ========================================
 
-if (manualId) {
-  loadManualFilm();
-} else {
-  loadTmdbFilm();
+async function initializeFilmPage() {
+  if (manualId) {
+    loadManualFilm();
+    return;
+  }
+
+  if (movieId) {
+    await loadTmdbFilm();
+    return;
+  }
+
+  if (titleParam) {
+    // Primeiro procura nos filmes cadastrados manualmente.
+    const manualMovie = manualMovies?.find(movie =>
+      normalizeTitle(movie.title) === normalizeTitle(titleParam) &&
+      (!yearParam || String(movie.year) === String(yearParam))
+    );
+
+    if (manualMovie) {
+      renderFilm(manualMovie);
+      return;
+    }
+
+    // Se não for manual, procura no TMDB.
+    await loadFilmByTitle(titleParam, yearParam);
+    return;
+  }
+
+  detailsContainer.textContent = "Filme não identificado.";
 }
+
+async function loadFilmByTitle(title, year) {
+  try {
+    const response = await fetch(
+      `${API_URL}/search?query=${encodeURIComponent(title)}`
+    );
+
+    if (!response.ok) {
+      throw new Error("Erro ao pesquisar filme.");
+    }
+
+    const data = await response.json();
+
+    const results = Array.isArray(data.results)
+      ? data.results
+      : [];
+
+    const movie = results.find(item =>
+      normalizeTitle(item.title || item.name) === normalizeTitle(title) &&
+      (
+        !year ||
+        !item.year ||
+        String(item.year) === String(year)
+      )
+    );
+
+    if (!movie || !movie.id) {
+      detailsContainer.textContent =
+        "Não foi possível localizar este filme.";
+      return;
+    }
+
+    const filmResponse = await fetch(
+      `${API_URL}/movie/${encodeURIComponent(movie.id)}`
+    );
+
+    if (!filmResponse.ok) {
+      throw new Error("Erro ao carregar filme.");
+    }
+
+    const filmData = await filmResponse.json();
+
+    renderFilm(filmData);
+
+  } catch (error) {
+    console.error("Erro ao localizar filme:", error);
+
+    detailsContainer.textContent =
+      "Não foi possível carregar as informações deste filme.";
+  }
+}
+
+initializeFilmPage();

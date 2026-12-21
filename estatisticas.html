@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -146,7 +147,10 @@
       color: #b42318;
     }
 
-    /* Recordes de filmes */
+    /* ========================================
+       RECORDES DE FILMES
+    ======================================== */
+
     .records-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -180,17 +184,19 @@
     .record-content {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 15px;
       min-width: 0;
     }
 
+    /* Pôsteres menores nos quatro cards */
     .record-poster {
       display: block;
-      width: 92px;
-      aspect-ratio: 2 / 3;
-      flex-shrink: 0;
+      width: 62px;
+      height: 93px;
+      flex: 0 0 62px;
       object-fit: cover;
-      border-radius: 7px;
+      object-position: center;
+      border-radius: 5px;
       background: #edf1ed;
     }
 
@@ -199,8 +205,8 @@
     }
 
     .record-info h3 {
-      margin: 0 0 9px;
-      font-size: 16px;
+      margin: 0 0 8px;
+      font-size: 15px;
       line-height: 1.45;
       overflow-wrap: anywhere;
     }
@@ -208,22 +214,22 @@
     .record-info strong {
       display: block;
       color: #176B43;
-      font-size: 27px;
+      font-size: 25px;
       font-weight: 800;
     }
 
     .record-info span {
       display: block;
       margin-top: 4px;
-      font-size: 13px;
+      font-size: 12px;
       opacity: .7;
     }
 
     .record-info a {
       display: inline-block;
-      margin-top: 12px;
+      margin-top: 10px;
       color: #176B43;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       text-decoration: none;
     }
@@ -285,8 +291,14 @@
         padding: 17px;
       }
 
+      .record-content {
+        gap: 12px;
+      }
+
       .record-poster {
-        width: 78px;
+        width: 54px;
+        height: 81px;
+        flex-basis: 54px;
       }
 
       .record-info h3 {
@@ -294,7 +306,7 @@
       }
 
       .record-info strong {
-        font-size: 24px;
+        font-size: 22px;
       }
     }
   </style>
@@ -469,7 +481,7 @@
 
       </section>
 
-      <!-- PUBLICAÇÕES: AGORA ANTES DOS PROFISSIONAIS -->
+      <!-- PUBLICAÇÕES -->
       <section class="stats-section publications-section">
 
         <span class="section-kicker">VEÍCULOS DE IMPRENSA</span>

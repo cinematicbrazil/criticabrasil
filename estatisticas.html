@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#176B43">
-  <meta name="description" content="Estatísticas do CríticaBrasil: filmes, avaliações profissionais, atores, atrizes e diretores.">
+  <meta name="description" content="Estatísticas do CríticaBrasil: filmes, avaliações profissionais, atores, atrizes, diretores e publicações.">
 
   <title>Estatísticas | CríticaBrasil</title>
 
@@ -146,9 +146,110 @@
       color: #b42318;
     }
 
+    /* Recordes de filmes */
+    .records-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .record-card {
+      min-width: 0;
+      padding: 22px;
+      background: var(--card-bg, #fff);
+      border: 1px solid var(--border-color, #ddd);
+      border-radius: 12px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .record-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(16, 74, 48, .08);
+    }
+
+    .record-label {
+      display: block;
+      margin-bottom: 18px;
+      color: #176B43;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+    }
+
+    .record-content {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .record-poster {
+      display: block;
+      width: 92px;
+      aspect-ratio: 2 / 3;
+      flex-shrink: 0;
+      object-fit: cover;
+      border-radius: 7px;
+      background: #edf1ed;
+    }
+
+    .record-info {
+      min-width: 0;
+    }
+
+    .record-info h3 {
+      margin: 0 0 9px;
+      font-size: 16px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .record-info strong {
+      display: block;
+      color: #176B43;
+      font-size: 27px;
+      font-weight: 800;
+    }
+
+    .record-info span {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      opacity: .7;
+    }
+
+    .record-info a {
+      display: inline-block;
+      margin-top: 12px;
+      color: #176B43;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .record-info a:hover {
+      text-decoration: underline;
+    }
+
+    /* Publicações */
+    .publications-section {
+      padding-top: 5px;
+    }
+
+    .publications-section .section-kicker {
+      color: #176B43;
+    }
+
     @media (max-width: 900px) {
       .stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .records-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -176,6 +277,24 @@
 
       .stats-card strong {
         font-size: 27px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .record-card {
+        padding: 17px;
+      }
+
+      .record-poster {
+        width: 78px;
+      }
+
+      .record-info h3 {
+        font-size: 14px;
+      }
+
+      .record-info strong {
+        font-size: 24px;
       }
     }
   </style>
@@ -221,6 +340,7 @@
         </p>
       </section>
 
+      <!-- VISÃO GERAL -->
       <section class="stats-section">
 
         <div class="section-heading">
@@ -259,6 +379,7 @@
 
       </section>
 
+      <!-- RANKING DE FILMES -->
       <section class="stats-section">
 
         <span class="section-kicker">CLASSIFICAÇÃO</span>
@@ -274,6 +395,103 @@
 
       </section>
 
+      <!-- RECORDES -->
+      <section class="stats-section records-section">
+
+        <span class="section-kicker">DESTAQUES DO CATÁLOGO</span>
+        <h2>Recordes de filmes<span>.</span></h2>
+
+        <p class="stats-description">
+          Os maiores destaques entre os filmes avaliados pela crítica profissional.
+        </p>
+
+        <div class="records-grid">
+
+          <article class="record-card" id="recorde-maior-media">
+            <span class="record-label">MAIOR MÉDIA</span>
+            <div class="record-content">
+              <img class="record-poster" id="poster-maior-media" alt="" loading="lazy">
+              <div class="record-info">
+                <h3 id="titulo-maior-media">Carregando...</h3>
+                <strong id="valor-maior-media">—</strong>
+                <span id="ano-maior-media"></span>
+                <a id="link-maior-media" href="#">Ver filme</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="record-card" id="recorde-menor-media">
+            <span class="record-label">MENOR MÉDIA</span>
+            <div class="record-content">
+              <img class="record-poster" id="poster-menor-media" alt="" loading="lazy">
+              <div class="record-info">
+                <h3 id="titulo-menor-media">Carregando...</h3>
+                <strong id="valor-menor-media">—</strong>
+                <span id="ano-menor-media"></span>
+                <a id="link-menor-media" href="#">Ver filme</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="record-card" id="recorde-mais-criticas">
+            <span class="record-label">MAIS CRÍTICAS</span>
+            <div class="record-content">
+              <img class="record-poster" id="poster-mais-criticas" alt="" loading="lazy">
+              <div class="record-info">
+                <h3 id="titulo-mais-criticas">Carregando...</h3>
+                <strong id="valor-mais-criticas">—</strong>
+                <span id="ano-mais-criticas"></span>
+                <a id="link-mais-criticas" href="#">Ver filme</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="record-card" id="recorde-mais-publicacoes">
+            <span class="record-label">MAIS PUBLICAÇÕES</span>
+            <div class="record-content">
+              <img class="record-poster" id="poster-mais-publicacoes" alt="" loading="lazy">
+              <div class="record-info">
+                <h3 id="titulo-mais-publicacoes">Carregando...</h3>
+                <strong id="valor-mais-publicacoes">—</strong>
+                <span id="ano-mais-publicacoes"></span>
+                <a id="link-mais-publicacoes" href="#">Ver filme</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="stats-note">
+          As médias consideram o cálculo ponderado das avaliações profissionais.
+          O número de publicações considera veículos distintos; o número de críticas
+          considera todas as avaliações individuais cadastradas.
+        </p>
+
+      </section>
+
+      <!-- PUBLICAÇÕES: AGORA ANTES DOS PROFISSIONAIS -->
+      <section class="stats-section publications-section">
+
+        <span class="section-kicker">VEÍCULOS DE IMPRENSA</span>
+        <h2>Publicações mais ativas<span>.</span></h2>
+
+        <p class="stats-description">
+          Ranking dos veículos de imprensa com maior número de críticas
+          cadastradas no CríticaBrasil.
+        </p>
+
+        <div id="ranking-publicacoes" class="stats-loading">
+          Carregando estatísticas...
+        </div>
+
+        <p class="stats-note">
+          A classificação considera a quantidade de críticas cadastradas
+          de cada veículo, independentemente das notas atribuídas.
+        </p>
+
+      </section>
+
+      <!-- ATORES -->
       <section class="stats-section">
 
         <span class="section-kicker">PROFISSIONAIS DO CINEMA</span>
@@ -295,6 +513,7 @@
 
       </section>
 
+      <!-- ATRIZES -->
       <section class="stats-section">
 
         <span class="section-kicker">PROFISSIONAIS DO CINEMA</span>
@@ -316,6 +535,7 @@
 
       </section>
 
+      <!-- DIRETORES -->
       <section class="stats-section">
 
         <span class="section-kicker">PROFISSIONAIS DO CINEMA</span>
@@ -334,21 +554,6 @@
           dois filmes avaliados. A média representa os filmes associados
           ao profissional, não uma avaliação individual da qualidade da direção.
         </p>
-
-      </section>
-
-      <section class="stats-section">
-
-        <span class="section-kicker">VEÍCULOS DE IMPRENSA</span>
-        <h2>Publicações em destaque<span>.</span></h2>
-
-        <p class="stats-description">
-          Veículos com maior número de críticas cadastradas no CríticaBrasil.
-        </p>
-
-        <div id="ranking-publicacoes" class="stats-loading">
-          Carregando estatísticas...
-        </div>
 
       </section>
 
@@ -396,7 +601,7 @@
   <script src="criticas.js?v=5"></script>
   <script src="calculo-notas.js?v=1"></script>
   <script src="script.js?v=20261220"></script>
-  <script src="estatisticas.js?v=5"></script>
+  <script src="estatisticas.js?v=6"></script>
 
 </body>
 </html>

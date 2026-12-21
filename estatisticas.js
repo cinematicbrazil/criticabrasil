@@ -11,7 +11,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         ? professionalReviews
         : [];
 
-    // O catálogo já reúne filmes normais e manuais.
     const moviesList =
       typeof catalog !== "undefined" && Array.isArray(catalog)
         ? catalog
@@ -25,7 +24,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         ? manualMovies
         : [];
 
-    // URL independente da ordem de declaração dos outros scripts.
     const api = "https://criticabrasil-api.criticabrasilcb.workers.dev";
 
     const MIN_MOVIES = 2;
@@ -161,7 +159,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       const title = normalize(getMovieTitle(movie));
       const year = getMovieYear(movie);
 
-      // Primeiro tenta localizar pelo título e ano.
       const byTitle = manualMoviesList.find(manual => {
         return (
           normalize(manual.title) === title &&
@@ -171,8 +168,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       if (byTitle) return byTitle;
 
-      // Só utiliza o ID como referência quando o filme
-      // já está identificado explicitamente como manual.
       if (movie.isManual || movie.manualId !== undefined) {
         const manualId = String(
           movie.manualId ?? movie.id ?? ""
@@ -189,7 +184,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     function getMoviePageUrl(movie) {
       if (!movie) return "catalogo.html";
 
-      // Filme manual identificado pelo catálogo.
       if (movie.isManual && movie.manualId !== undefined) {
         return `filme.html?manual=${encodeURIComponent(movie.manualId)}`;
       }
@@ -204,12 +198,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         return `filme.html?manual=${encodeURIComponent(manualMovie.id)}`;
       }
 
-      // Filme com ID TMDB.
       if (movie.tmdbId !== undefined && movie.tmdbId !== null) {
         return `filme.html?id=${encodeURIComponent(movie.tmdbId)}`;
       }
 
-      // ID numérico só é tratado como TMDB se não for manual.
       if (
         movie.id !== undefined &&
         movie.id !== null &&
@@ -218,7 +210,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         return `filme.html?id=${encodeURIComponent(movie.id)}`;
       }
 
-      // Último recurso: título e ano.
       const title = getMovieTitle(movie);
       const year = getMovieYear(movie);
 
@@ -283,10 +274,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     // =====================================================
-    // RECORDES DE FILMES
+    // RECORDES DE FILMES — PÔSTERES
     // =====================================================
 
+    // Converte os diferentes formatos de endereço de imagem
+    // para uma URL que o navegador consiga carregar.
     function getMoviePoster(movie) {
+      if (!movie) return "";
+
       const poster =
         movie.poster_path ||
         movie.poster ||
@@ -294,28 +289,132 @@ document.addEventListener("DOMContentLoaded", async () => {
         movie.poster_url ||
         "";
 
-      if (!poster) return "";
-
-      if (/^https?:\/\//i.test(poster)) {
-        return poster;
+      if (typeof poster !== "string" || !poster.trim()) {
+        return "";
       }
 
-      // Caminho relativo local não deve receber o domínio TMDB.
+      const path = poster.trim();
+
+      if (/^https?:\/\//i.test(path)) {
+        return path;
+      }
+
+      if (path.startsWith("//")) {
+        return `https:${path}`;
+      }
+
+      // Caminhos locais.
       if (
-        poster.startsWith("./") ||
-        poster.startsWith("../") ||
-        poster.startsWith("assets/") ||
-        poster.startsWith("images/")
+        path.startsWith("./") ||
+        path.startsWith("../") ||
+        path.startsWith("assets/") ||
+        path.startsWith("images/")
       ) {
-        return poster;
+        return path;
       }
 
-      return `https://image.tmdb.org/t/p/w500${
-        poster.startsWith("/") ? poster : `/${poster}`
-      }`;
+      // Caminho relativo de imagem do TMDB.
+      if (path.startsWith("/")) {
+        return `https://image.tmdb.org/t/p/w500${path}`;
+      }
+
+      // Alguns objetos podem armazenar apenas o nome do arquivo.
+      return `https://image.tmdb.org/t/p/w500/${path}`;
     }
 
-    function renderMovieRecord(recordId, item, value) {
+    // Procura o pôster no próprio catálogo, no TMDB e,
+    // por último, na busca por título e ano.
+    async function resolveMoviePoster(movie) {
+      const existingPoster = getMoviePoster(movie);
+
+      if (existingPoster) {
+        return existingPoster;
+      }
+
+      const title = getMovieTitle(movie);
+      const year = getMovieYear(movie);
+
+      if (!title) return "";
+
+      try {
+        // Primeiro tenta consultar o filme pelo ID TMDB.
+        const manualMovie = findManualMovie(movie);
+
+        let tmdbId = movie.tmdbId || null;
+
+        if (
+          !tmdbId &&
+          !manualMovie &&
+          !movie.isManual &&
+          movie.id !== undefined &&
+          /^\d+$/.test(String(movie.id))
+        ) {
+          tmdbId = movie.id;
+        }
+
+        if (tmdbId) {
+          const detailsResponse = await fetch(
+            `${api}/movie/${encodeURIComponent(tmdbId)}`
+          );
+
+          if (detailsResponse.ok) {
+            const details = await detailsResponse.json();
+            const poster = getMoviePoster(details);
+
+            if (poster) return poster;
+          }
+        }
+
+        // Se não encontrou pelo ID, procura pelo título.
+        const searchResponse = await fetch(
+          `${api}/search?query=${encodeURIComponent(title)}`
+        );
+
+        if (!searchResponse.ok) return "";
+
+        const searchData = await searchResponse.json();
+
+        const results = Array.isArray(searchData.results)
+          ? searchData.results
+          : [];
+
+        const exactMatches = results.filter(result =>
+          normalize(result.title) === normalize(title)
+        );
+
+        const match =
+          exactMatches.find(result => {
+            const resultYear = String(
+              result.year ||
+              result.release_date?.slice(0, 4) ||
+              ""
+            );
+
+            return (
+              !year ||
+              !resultYear ||
+              resultYear === year
+            );
+          }) ||
+          exactMatches[0];
+
+        if (!match) return "";
+
+        return getMoviePoster(match);
+
+      } catch (error) {
+        console.warn(
+          "Erro ao buscar pôster:",
+          title,
+          error
+        );
+
+        return "";
+      }
+    }
+
+    // Monta cada card de recorde.
+    async function renderMovieRecord(recordId, item, value) {
       const titleElement =
         document.getElementById(`titulo-${recordId}`);
 
@@ -358,24 +457,85 @@ document.addEventListener("DOMContentLoaded", async () => {
       const title = getMovieTitle(movie);
       const year = getMovieYear(movie);
       const pageUrl = getMoviePageUrl(movie);
-      const poster = getMoviePoster(movie);
 
       titleElement.textContent = title || "Título não disponível";
       valueElement.textContent = value;
       yearElement.textContent = year || "Ano não informado";
 
-      if (poster) {
+      // Esconde a imagem enquanto procura o pôster.
+      posterElement.style.display = "none";
+      posterElement.removeAttribute("src");
+      posterElement.alt = `Cartaz de ${title || "filme"}`;
+      posterElement.loading = "lazy";
+
+      const poster = await resolveMoviePoster(movie);
+
+      if (poster && posterElement.isConnected) {
+        posterElement.onerror = async () => {
+          posterElement.onerror = null;
+
+          console.warn(
+            `Imagem do pôster não carregou: ${title}`,
+            poster
+          );
+
+          // Segunda tentativa: busca novamente pelo título.
+          try {
+            const searchResponse = await fetch(
+              `${api}/search?query=${encodeURIComponent(title)}`
+            );
+
+            if (!searchResponse.ok) {
+              posterElement.style.display = "none";
+              return;
+            }
+
+            const searchData = await searchResponse.json();
+
+            const results = Array.isArray(searchData.results)
+              ? searchData.results
+              : [];
+
+            const match = results.find(result =>
+              normalize(result.title) === normalize(title)
+            );
+
+            const alternativePoster = getMoviePoster(match);
+
+            if (
+              alternativePoster &&
+              alternativePoster !== poster &&
+              posterElement.isConnected
+            ) {
+              posterElement.onerror = () => {
+                posterElement.style.display = "none";
+              };
+
+              posterElement.src = alternativePoster;
+              posterElement.style.display = "block";
+            } else {
+              posterElement.style.display = "none";
+            }
+
+          } catch (error) {
+            console.warn(
+              `Falha na segunda tentativa de pôster: ${title}`,
+              error
+            );
+
+            posterElement.style.display = "none";
+          }
+        };
+
         posterElement.src = poster;
-        posterElement.alt = `Cartaz de ${title || "filme"}`;
-        posterElement.loading = "lazy";
         posterElement.style.display = "block";
 
-        posterElement.onerror = () => {
-          posterElement.style.display = "none";
-        };
       } else {
-        posterElement.removeAttribute("src");
         posterElement.style.display = "none";
+
+        console.warn(
+          `Pôster não encontrado para: ${title}`
+        );
       }
 
       linkElement.href = pageUrl;
@@ -389,13 +549,19 @@ document.addEventListener("DOMContentLoaded", async () => {
       );
 
       console.log(
-        `Link do recorde ${recordId}:`,
+        `Recorde ${recordId}:`,
         title,
+        "Pôster:",
+        poster || "não encontrado",
+        "Link:",
         pageUrl
       );
     }
 
-    function renderMovieRecords(moviesWithReviews, evaluatedMovies) {
+    async function renderMovieRecords(
+      moviesWithReviews,
+      evaluatedMovies
+    ) {
       const titleSort = (a, b) =>
         getMovieTitle(a.movie).localeCompare(
           getMovieTitle(b.movie),
@@ -427,31 +593,33 @@ document.addEventListener("DOMContentLoaded", async () => {
         titleSort(a, b)
       )[0];
 
-      renderMovieRecord(
-        "maior-media",
-        highest,
-        highest ? `${formatScore(highest.score)}/100` : "—"
-      );
+      await Promise.all([
+        renderMovieRecord(
+          "maior-media",
+          highest,
+          highest ? `${formatScore(highest.score)}/100` : "—"
+        ),
 
-      renderMovieRecord(
-        "menor-media",
-        lowest,
-        lowest ? `${formatScore(lowest.score)}/100` : "—"
-      );
+        renderMovieRecord(
+          "menor-media",
+          lowest,
+          lowest ? `${formatScore(lowest.score)}/100` : "—"
+        ),
 
-      renderMovieRecord(
-        "mais-criticas",
-        mostReviews,
-        mostReviews ? `${mostReviews.reviewCount} críticas` : "—"
-      );
+        renderMovieRecord(
+          "mais-criticas",
+          mostReviews,
+          mostReviews ? `${mostReviews.reviewCount} críticas` : "—"
+        ),
 
-      renderMovieRecord(
-        "mais-publicacoes",
-        mostPublications,
-        mostPublications
-          ? `${mostPublications.publicationCount} veículos`
-          : "—"
-      );
+        renderMovieRecord(
+          "mais-publicacoes",
+          mostPublications,
+          mostPublications
+            ? `${mostPublications.publicationCount} veículos`
+            : "—"
+        )
+      ]);
     }
 
     // =====================================================
@@ -481,7 +649,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const evaluatedMovies = moviesWithReviews
       .filter(item => item.score !== null);
 
-    renderMovieRecords(moviesWithReviews, evaluatedMovies);
+    // Aguarda a tentativa de carregar os quatro pôsteres.
+    await renderMovieRecords(moviesWithReviews, evaluatedMovies);
 
     // =====================================================
     // PUBLICAÇÕES
@@ -585,7 +754,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (!title) return null;
 
-        // Não usa ID manual como se fosse ID TMDB.
         const manualMovie = findManualMovie(movie);
 
         let tmdbId = movie.tmdbId || null;
@@ -600,7 +768,6 @@ document.addEventListener("DOMContentLoaded", async () => {
           tmdbId = movie.id;
         }
 
-        // Se não existe ID TMDB, procura pelo título e ano.
         if (!tmdbId) {
           const searchResponse = await fetch(
             `${api}/search?query=${encodeURIComponent(title)}`
@@ -673,8 +840,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     }
 
-    // Consultas em lotes para não disparar dezenas de requisições
-    // simultaneamente.
+    // Consultas em lotes para não disparar dezenas de requisições.
     const credits = [];
 
     for (let i = 0; i < moviesList.length; i += 4) {
@@ -866,8 +1032,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         const isManualBrazilian =
           manualNames.has(normalize(name));
 
-        // Pessoas fora da lista precisam ter ID TMDB
-        // para que a nacionalidade possa ser verificada.
         if (!id && !isManualBrazilian) return;
 
         const gender = Number(
@@ -911,8 +1075,6 @@ document.addEventListener("DOMContentLoaded", async () => {
           entry.manual = true;
         }
 
-        // Título + ano evita contar o mesmo filme duas vezes
-        // quando existe mais de uma representação do ID.
         const movieKey =
           `${normalize(getMovieTitle(movie))}-${getMovieYear(movie)}`;
 
@@ -963,8 +1125,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const results = await Promise.all(
           batch.map(async person => {
-            // Pessoas da lista de brasileiros são aceitas
-            // sem depender da consulta de nacionalidade.
             if (person.manual) {
               return person;
             }

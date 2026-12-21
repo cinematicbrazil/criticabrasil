@@ -126,78 +126,77 @@ document.addEventListener("DOMContentLoaded", async () => {
         ""
       ).trim();
     }
+// =====================================================
+// IDENTIFICAÇÃO E LINK DOS FILMES
+// =====================================================
 
-    // =====================================================
-    // IDENTIFICAÇÃO E LINK DOS FILMES
-    // =====================================================
+function findManualMovie(movie) {
+  if (!movie) return null;
 
-    function findManualMovie(movie) {
-      if (!movie) return null;
+  const possibleIds = [
+    movie.manualId,
+    movie.id
+  ]
+    .filter(value => value !== undefined && value !== null)
+    .map(String);
 
-      const possibleIds = [
-        movie.manualId,
-        movie.id
-      ]
-        .filter(value => value !== undefined && value !== null)
-        .map(String);
+  const movieTitle = normalize(movie.title);
+  const movieYear = String(
+    movie.year || movie.release_date?.slice(0, 4) || ""
+  );
 
-      const movieTitle = normalize(movie.title);
-      const movieYear = String(
-        movie.year || movie.release_date?.slice(0, 4) || ""
-      );
+  return manualMoviesList.find(manual => {
+    const manualId = String(manual.id ?? "");
+    const manualTitle = normalize(manual.title);
+    const manualYear = String(manual.year || "");
 
-      return manualMoviesList.find(manual => {
-        const manualId = String(manual.id ?? "");
-        const manualTitle = normalize(manual.title);
-        const manualYear = String(manual.year || "");
+    const sameId =
+      possibleIds.includes(manualId) &&
+      !movie.tmdbId;
 
-        const sameId = possibleIds.includes(manualId);
-        const sameTitle =
-          movieTitle &&
-          manualTitle === movieTitle &&
-          (!movieYear || !manualYear || movieYear === manualYear);
+    const sameTitle =
+      movieTitle &&
+      manualTitle === movieTitle &&
+      (!movieYear || !manualYear || movieYear === manualYear);
 
-        return sameId || sameTitle;
-      }) || null;
-    }
+    return sameId || sameTitle;
+  }) || null;
+}
 
-    function getMoviePageUrl(movie) {
-      if (!movie) return "catalogo.html";
+function getMoviePageUrl(movie) {
+  if (!movie) return "filme.html";
 
-      // Se houver um identificador manual explícito, ele tem prioridade.
-      if (movie.manualId !== undefined && movie.manualId !== null) {
-        return `filme.html?manual=${encodeURIComponent(movie.manualId)}`;
-      }
+  // Filme manual identificado.
+  if (movie.manualId !== undefined && movie.manualId !== null) {
+    return `filme.html?manual=${encodeURIComponent(movie.manualId)}`;
+  }
 
-      // Verifica se o filme corresponde a um cadastro manual.
-      const manualMovie = findManualMovie(movie);
+  const manualMovie = findManualMovie(movie);
 
-      if (manualMovie && manualMovie.id !== undefined) {
-        return `filme.html?manual=${encodeURIComponent(manualMovie.id)}`;
-      }
+  if (manualMovie) {
+    return `filme.html?manual=${encodeURIComponent(manualMovie.id)}`;
+  }
 
-      // Identificador TMDB explícito.
-      if (movie.tmdbId !== undefined && movie.tmdbId !== null) {
-        return `filme.html?id=${encodeURIComponent(movie.tmdbId)}`;
-      }
+  // Filme com ID TMDB explícito.
+  if (movie.tmdbId !== undefined && movie.tmdbId !== null) {
+    return `filme.html?id=${encodeURIComponent(movie.tmdbId)}`;
+  }
 
-      // ID numérico é tratado como ID do TMDB.
-      if (
-        movie.id !== undefined &&
-        movie.id !== null &&
-        /^\d+$/.test(String(movie.id))
-      ) {
-        return `filme.html?id=${encodeURIComponent(movie.id)}`;
-      }
+  // Filme com ID numérico.
+  if (
+    movie.id !== undefined &&
+    movie.id !== null &&
+    /^\d+$/.test(String(movie.id))
+  ) {
+    return `filme.html?id=${encodeURIComponent(movie.id)}`;
+  }
 
-      // ID textual é tratado como ID de filme manual.
-      if (movie.id !== undefined && movie.id !== null) {
-        return `filme.html?manual=${encodeURIComponent(movie.id)}`;
-      }
+  // Último recurso: abrir a página pelo título e ano.
+  const title = movie.title || "";
+  const year = movie.year || movie.release_date?.slice(0, 4) || "";
 
-      return "catalogo.html";
-    }
-
+  return `filme.html?titulo=${encodeURIComponent(title)}&ano=${encodeURIComponent(year)}`;
+}
     // =====================================================
     // TABELAS
     // =====================================================

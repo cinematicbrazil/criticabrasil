@@ -67,6 +67,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       ]
     };
 
+    // =====================================================
+    // FUNÇÕES GERAIS
+    // =====================================================
+
     function normalize(value) {
       return String(value || "")
         .normalize("NFD")
@@ -94,11 +98,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         : null;
     }
 
-    function reviewCount(movie) {
-      if (typeof getSharedMovieReviews !== "function") return 0;
+    function movieReviews(movie) {
+      if (typeof getSharedMovieReviews !== "function") return [];
 
       const result = getSharedMovieReviews(movie, reviews);
-      return Array.isArray(result) ? result.length : 0;
+
+      return Array.isArray(result) ? result : [];
+    }
+
+    function reviewCount(movie) {
+      return movieReviews(movie).length;
     }
 
     function publicationName(review) {
@@ -111,6 +120,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         ""
       ).trim();
     }
+
+    // =====================================================
+    // TABELAS
+    // =====================================================
 
     function renderTable(id, headers, rows) {
       const container = document.getElementById(id);
@@ -158,7 +171,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       container.replaceChildren(wrapper);
     }
 
-    // Estilo dos cartões e das barras de pesquisa.
+    // =====================================================
+    // ESTILOS DOS RANKINGS PROFISSIONAIS
+    // =====================================================
+
     const style = document.createElement("style");
 
     style.textContent = `
@@ -290,14 +306,214 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     document.head.appendChild(style);
 
-    // Dados gerais.
-    const evaluatedMovies = moviesList
-      .map(movie => ({
-        movie,
-        score: movieScore(movie),
-        reviewCount: reviewCount(movie)
-      }))
+    // =====================================================
+    // RECORDES DE FILMES
+    // =====================================================
+
+    function getMoviePoster(movie) {
+      const poster =
+        movie.poster_path ||
+        movie.poster ||
+        movie.posterUrl ||
+        movie.poster_url ||
+        "";
+
+      if (!poster) return "";
+
+      if (/^https?:\/\//i.test(poster)) {
+        return poster;
+      }
+
+      return `https://image.tmdb.org/t/p/w500${
+        poster.startsWith("/") ? poster : `/${poster}`
+      }`;
+    }
+
+    function getMoviePageUrl(movie) {
+      if (movie.manualId) {
+        return `filme.html?manual=${encodeURIComponent(movie.manualId)}`;
+      }
+
+      const id = movie.tmdbId ||
+        (
+          typeof movie.id === "number" ||
+          /^\d+$/.test(String(movie.id || ""))
+            ? movie.id
+            : null
+        );
+
+      if (id) {
+        return `filme.html?id=${encodeURIComponent(id)}`;
+      }
+
+      if (movie.id) {
+        return `filme.html?manual=${encodeURIComponent(movie.id)}`;
+      }
+
+      return "filme.html";
+    }
+
+    function renderMovieRecord(recordId, item, value) {
+      const titleElement =
+        document.getElementById(`titulo-${recordId}`);
+
+      const valueElement =
+        document.getElementById(`valor-${recordId}`);
+
+      const yearElement =
+        document.getElementById(`ano-${recordId}`);
+
+      const posterElement =
+        document.getElementById(`poster-${recordId}`);
+
+      const linkElement =
+        document.getElementById(`link-${recordId}`);
+
+      if (
+        !titleElement ||
+        !valueElement ||
+        !yearElement ||
+        !posterElement ||
+        !linkElement
+      ) return;
+
+      if (!item) {
+        titleElement.textContent = "Dados indisponíveis";
+        valueElement.textContent = "—";
+        yearElement.textContent = "";
+        posterElement.removeAttribute("src");
+        posterElement.style.display = "none";
+        linkElement.hidden = true;
+        return;
+      }
+
+      const movie = item.movie;
+
+      const year =
+        movie.year ||
+        movie.release_date?.slice(0, 4) ||
+        "";
+
+      titleElement.textContent =
+        movie.title || "Título não disponível";
+
+      valueElement.textContent = value;
+
+      yearElement.textContent =
+        year || "Ano não informado";
+
+      const poster = getMoviePoster(movie);
+
+      if (poster) {
+        posterElement.src = poster;
+        posterElement.alt = `Cartaz de ${movie.title || "filme"}`;
+        posterElement.style.display = "block";
+
+        posterElement.onerror = () => {
+          posterElement.style.display = "none";
+        };
+      } else {
+        posterElement.removeAttribute("src");
+        posterElement.style.display = "none";
+      }
+
+      linkElement.href = getMoviePageUrl(movie);
+      linkElement.hidden = false;
+    }
+
+    function renderMovieRecords(moviesWithReviews, evaluatedMovies) {
+      const titleSort = (a, b) =>
+        String(a.movie.title || "").localeCompare(
+          String(b.movie.title || ""),
+          "pt-BR"
+        );
+
+      // Maior média.
+      const highest = [...evaluatedMovies].sort((a, b) =>
+        b.score - a.score ||
+        b.reviewCount - a.reviewCount ||
+        titleSort(a, b)
+      )[0];
+
+      // Menor média.
+      const lowest = [...evaluatedMovies].sort((a, b) =>
+        a.score - b.score ||
+        b.reviewCount - a.reviewCount ||
+        titleSort(a, b)
+      )[0];
+
+      // Maior quantidade de críticas.
+      const mostReviews = [...moviesWithReviews].sort((a, b) =>
+        b.reviewCount - a.reviewCount ||
+        (b.score ?? -1) - (a.score ?? -1) ||
+        titleSort(a, b)
+      )[0];
+
+      // Maior quantidade de publicações distintas.
+      const mostPublications = [...moviesWithReviews].sort((a, b) =>
+        b.publicationCount - a.publicationCount ||
+        b.reviewCount - a.reviewCount ||
+        (b.score ?? -1) - (a.score ?? -1) ||
+        titleSort(a, b)
+      )[0];
+
+      renderMovieRecord(
+        "maior-media",
+        highest,
+        highest ? `${formatScore(highest.score)}/100` : "—"
+      );
+
+      renderMovieRecord(
+        "menor-media",
+        lowest,
+        lowest ? `${formatScore(lowest.score)}/100` : "—"
+      );
+
+      renderMovieRecord(
+        "mais-criticas",
+        mostReviews,
+        mostReviews ? `${mostReviews.reviewCount} críticas` : "—"
+      );
+
+      renderMovieRecord(
+        "mais-publicacoes",
+        mostPublications,
+        mostPublications
+          ? `${mostPublications.publicationCount} veículos`
+          : "—"
+      );
+    }
+
+    // =====================================================
+    // DADOS GERAIS
+    // =====================================================
+
+    const moviesWithReviews = moviesList
+      .map(movie => {
+        const associatedReviews = movieReviews(movie);
+
+        const publicationNames = new Set(
+          associatedReviews
+            .map(publicationName)
+            .filter(Boolean)
+            .map(normalize)
+        );
+
+        return {
+          movie,
+          score: movieScore(movie),
+          reviewCount: associatedReviews.length,
+          publicationCount: publicationNames.size
+        };
+      })
+      .filter(item => item.reviewCount > 0);
+
+    // Filmes com média calculável.
+    const evaluatedMovies = moviesWithReviews
       .filter(item => item.score !== null);
+
+    // Exibe os quatro recordes.
+    renderMovieRecords(moviesWithReviews, evaluatedMovies);
 
     // Contagem de publicações.
     const publicationCounts = {};
@@ -309,7 +525,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       const key = normalize(name);
 
       if (!publicationCounts[key]) {
-        publicationCounts[key] = { name, count: 0 };
+        publicationCounts[key] = {
+          name,
+          count: 0
+        };
       }
 
       publicationCounts[key].count++;
@@ -325,19 +544,27 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     setText("total-filmes", moviesList.length);
     setText("total-criticas", reviews.length);
-    setText("total-publicacoes", Object.keys(publicationCounts).length);
+
+    setText(
+      "total-publicacoes",
+      Object.keys(publicationCounts).length
+    );
 
     setText(
       "media-geral",
-      averageGeneral === null ? "—" : formatScore(averageGeneral)
+      averageGeneral === null
+        ? "—"
+        : formatScore(averageGeneral)
     );
 
+    // Ranking dos filmes.
     renderTable(
       "ranking-filmes",
       ["Posição", "Filme", "Ano", "Média", "Críticas"],
       [...evaluatedMovies]
         .sort((a, b) =>
-          b.score - a.score || b.reviewCount - a.reviewCount
+          b.score - a.score ||
+          b.reviewCount - a.reviewCount
         )
         .slice(0, 10)
         .map((item, index) => [
@@ -349,6 +576,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         ])
     );
 
+    // Top 10 de publicações.
     renderTable(
       "ranking-publicacoes",
       ["Posição", "Publicação", "Críticas"],
@@ -358,10 +586,17 @@ document.addEventListener("DOMContentLoaded", async () => {
           a.name.localeCompare(b.name, "pt-BR")
         )
         .slice(0, 10)
-        .map((item, index) => [index + 1, item.name, item.count])
+        .map((item, index) => [
+          index + 1,
+          item.name,
+          item.count
+        ])
     );
 
-    // Busca os créditos dos filmes.
+    // =====================================================
+    // BUSCA OS CRÉDITOS DOS FILMES
+    // =====================================================
+
     async function loadCredits(movie) {
       if (!api) return null;
 
@@ -383,7 +618,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
           const match = (searchData.results || []).find(result =>
             normalize(result.title) === normalize(movie.title) &&
-            (!year || !result.year || Number(result.year) === year)
+            (
+              !year ||
+              !result.year ||
+              Number(result.year) === year
+            )
           );
 
           if (match) tmdbId = match.id;
@@ -396,23 +635,29 @@ document.addEventListener("DOMContentLoaded", async () => {
             `${api}/movie/${encodeURIComponent(tmdbId)}`
           );
 
-          if (response.ok) data = await response.json();
+          if (response.ok) {
+            data = await response.json();
+          }
         }
 
         return {
           movie,
           score: movieScore(movie),
+
           cast: Array.isArray(data?.castDetails)
             ? data.castDetails
             : [],
+
           directors: Array.isArray(data?.directorDetails)
             ? data.directorDetails
             : [],
+
           manualCast: Array.isArray(movie.cast)
             ? movie.cast
             : typeof movie.cast === "string"
               ? movie.cast.split(",").map(name => name.trim())
               : [],
+
           manualDirector: movie.director || ""
         };
 
@@ -424,14 +669,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const credits = [];
 
-    // Requisições em lotes para reduzir a carga na API.
+    // Requisições em lotes.
     for (let i = 0; i < moviesList.length; i += 4) {
       const batch = moviesList.slice(i, i + 4);
-      const results = await Promise.all(batch.map(loadCredits));
+      const results = await Promise.all(
+        batch.map(loadCredits)
+      );
+
       credits.push(...results.filter(Boolean));
     }
 
-    // Cache das consultas individuais ao TMDB.
+    // =====================================================
+    // CACHE DAS CONSULTAS DE PROFISSIONAIS
+    // =====================================================
+
     const personDataCache = new Map();
 
     async function getPersonData(personId) {
@@ -451,6 +702,7 @@ document.addEventListener("DOMContentLoaded", async () => {
               personId,
               error
             );
+
             return null;
           });
 
@@ -477,7 +729,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const promise = (async () => {
         try {
-          // Pesquisa a pessoa pelo nome.
           const searchParams = new URLSearchParams({
             action: "wbsearchentities",
             search: personName,
@@ -503,7 +754,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
           if (!exactMatch) return null;
 
-          // Consulta os dados da pessoa encontrada.
           const entityParams = new URLSearchParams({
             action: "wbgetentities",
             ids: exactMatch.id,
@@ -519,22 +769,23 @@ document.addEventListener("DOMContentLoaded", async () => {
           if (!entityResponse.ok) return null;
 
           const entityData = await entityResponse.json();
+
           const entity = entityData.entities?.[exactMatch.id];
 
           const imageClaim = entity?.claims?.P18?.[0];
-          const fileName = imageClaim?.mainsnak?.datavalue?.value;
+
+          const fileName =
+            imageClaim?.mainsnak?.datavalue?.value;
 
           if (!fileName || typeof fileName !== "string") {
             return null;
           }
 
-          // Recupera a imagem original do Wikimedia Commons.
-          const imageUrl =
+          return (
             "https://commons.wikimedia.org/wiki/Special:FilePath/" +
             encodeURIComponent(fileName.replace(/ /g, "_")) +
-            "?width=600";
-
-          return imageUrl;
+            "?width=600"
+          );
 
         } catch (error) {
           console.warn(
@@ -552,7 +803,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       return promise;
     }
 
-    // Tenta recuperar fotografias dos cinco primeiros de cada ranking.
     async function completeRankingPhotos(ranking) {
       const topFive = ranking.slice(0, 5);
 
@@ -560,7 +810,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         topFive.map(async person => {
           if (person.photo) return;
 
-          const alternativePhoto = await getWikidataPhoto(person.name);
+          const alternativePhoto =
+            await getWikidataPhoto(person.name);
 
           if (alternativePhoto) {
             person.photo = alternativePhoto;
@@ -571,10 +822,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     function isBrazilianBirthplace(place) {
-      return /\b(brasil|brazil)\b/i.test(String(place || ""));
+      return /\b(brasil|brazil)\b/i.test(
+        String(place || "")
+      );
     }
 
-    // Identifica profissionais brasileiros e monta os rankings.
+    // =====================================================
+    // CONSTRUÇÃO DOS RANKINGS DE PROFISSIONAIS
+    // =====================================================
+
     async function buildRanking(category, type) {
       const manualNames = new Set(
         BRAZILIAN_PEOPLE[category].map(normalize)
@@ -584,7 +840,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       function addPerson(person, movie, score, isManual = false) {
         const isObject =
-          typeof person === "object" && person !== null;
+          typeof person === "object" &&
+          person !== null;
 
         const name = String(
           isObject ? person.name || "" : person || ""
@@ -592,11 +849,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (!name) return;
 
-        const id = isObject && person.id
-          ? String(person.id)
-          : null;
+        const id =
+          isObject && person.id
+            ? String(person.id)
+            : null;
 
-        // Créditos manuais sem ID precisam estar no cadastro de exceções.
         if (
           !id &&
           (!isManual || !manualNames.has(normalize(name)))
@@ -604,17 +861,22 @@ document.addEventListener("DOMContentLoaded", async () => {
           return;
         }
 
-        const gender = Number(isObject ? person.gender : 0);
-        const isManualBrazilian = manualNames.has(normalize(name));
+        const gender = Number(
+          isObject ? person.gender : 0
+        );
 
-        // Unifica os registros manuais e do TMDB pelo nome normalizado.
+        const isManualBrazilian =
+          manualNames.has(normalize(name));
+
         const key = normalize(name);
 
         if (!people.has(key)) {
           people.set(key, {
             id,
             name,
-            photo: isObject ? person.profile_url || null : null,
+            photo: isObject
+              ? person.profile_url || null
+              : null,
             gender,
             manual: isManualBrazilian,
             movies: new Map()
@@ -627,7 +889,11 @@ document.addEventListener("DOMContentLoaded", async () => {
           entry.id = id;
         }
 
-        if (!entry.photo && isObject && person.profile_url) {
+        if (
+          !entry.photo &&
+          isObject &&
+          person.profile_url
+        ) {
           entry.photo = person.profile_url;
         }
 
@@ -639,7 +905,6 @@ document.addEventListener("DOMContentLoaded", async () => {
           entry.manual = true;
         }
 
-        // Evita contar o mesmo filme duas vezes para a mesma pessoa.
         const movieKey = String(
           movie.tmdbId ||
           movie.id ||
@@ -660,7 +925,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (type === "director") {
           item.directors.forEach(person => {
-            addPerson(person, item.movie, item.score);
+            addPerson(
+              person,
+              item.movie,
+              item.score
+            );
           });
 
           String(item.manualDirector)
@@ -668,21 +937,34 @@ document.addEventListener("DOMContentLoaded", async () => {
             .map(name => name.trim())
             .filter(Boolean)
             .forEach(name => {
-              addPerson(name, item.movie, item.score, true);
+              addPerson(
+                name,
+                item.movie,
+                item.score,
+                true
+              );
             });
 
         } else {
           item.cast.forEach(person => {
-            addPerson(person, item.movie, item.score);
+            addPerson(
+              person,
+              item.movie,
+              item.score
+            );
           });
 
           item.manualCast.forEach(name => {
-            addPerson(name, item.movie, item.score, true);
+            addPerson(
+              name,
+              item.movie,
+              item.score,
+              true
+            );
           });
         }
       });
 
-      // Só consulta os profissionais que já têm dois filmes avaliados.
       const candidates = [...people.values()].filter(
         person => person.movies.size >= MIN_MOVIES
       );
@@ -694,14 +976,16 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const results = await Promise.all(
           batch.map(async person => {
-            // A lista manual funciona como exceção de nacionalidade.
             if (person.manual) return person;
             if (!person.id) return null;
 
             const details = await getPersonData(person.id);
+
             if (!details) return null;
 
-            if (!isBrazilianBirthplace(details.place_of_birth)) {
+            if (
+              !isBrazilianBirthplace(details.place_of_birth)
+            ) {
               return null;
             }
 
@@ -709,12 +993,18 @@ document.addEventListener("DOMContentLoaded", async () => {
               details.gender || person.gender || 0
             );
 
-            if (type === "actor" && gender !== 2) return null;
-            if (type === "actress" && gender !== 1) return null;
+            if (type === "actor" && gender !== 2) {
+              return null;
+            }
+
+            if (type === "actress" && gender !== 1) {
+              return null;
+            }
 
             person.gender = gender;
             person.name = details.name || person.name;
-            person.photo = details.profile_url || person.photo;
+            person.photo =
+              details.profile_url || person.photo;
 
             return person;
           })
@@ -725,7 +1015,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       return verified
         .map(person => {
-          const associatedMovies = [...person.movies.values()];
+          const associatedMovies = [
+            ...person.movies.values()
+          ];
 
           const average = associatedMovies.reduce(
             (sum, movie) => sum + movie.score,
@@ -746,7 +1038,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         );
     }
 
-    // Exibe cinco cartões e uma barra de pesquisa.
+    // =====================================================
+    // EXIBIÇÃO DOS RANKINGS PROFISSIONAIS
+    // =====================================================
+
     function renderProfessionalRanking(id, ranking) {
       const container = document.getElementById(id);
       if (!container) return;
@@ -756,6 +1051,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (!ranking.length) {
         container.textContent =
           "Nenhum profissional identificado com pelo menos dois filmes avaliados.";
+
         return;
       }
 
@@ -774,6 +1070,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (person.photo) {
           const img = document.createElement("img");
+
           img.src = person.photo;
           img.alt = `Fotografia de ${person.name}`;
           img.loading = "lazy";
@@ -783,9 +1080,10 @@ document.addEventListener("DOMContentLoaded", async () => {
             img.title = `Fotografia: ${person.photoSource}`;
           }
 
-          // Se a imagem falhar, tenta a fonte alternativa.
           img.onerror = async () => {
-            if (img.dataset.fallbackAttempted === "true") {
+            if (
+              img.dataset.fallbackAttempted === "true"
+            ) {
               const noPhoto = document.createElement("div");
               noPhoto.className = "no-photo";
               noPhoto.textContent = "Foto indisponível";
@@ -795,7 +1093,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             img.dataset.fallbackAttempted = "true";
 
-            const alternativePhoto = await getWikidataPhoto(person.name);
+            const alternativePhoto =
+              await getWikidataPhoto(person.name);
 
             if (
               alternativePhoto &&
@@ -827,12 +1126,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         name.textContent = `${index + 1}. ${person.name}`;
 
         const films = document.createElement("span");
-        films.textContent = `${person.count} filmes avaliados`;
+        films.textContent =
+          `${person.count} filmes avaliados`;
 
         const average = document.createElement("span");
-        average.textContent = `Média: ${formatScore(person.average)}`;
+        average.textContent =
+          `Média: ${formatScore(person.average)}`;
 
         info.append(name, films, average);
+
         card.appendChild(info);
         cards.appendChild(card);
       });
@@ -846,9 +1148,12 @@ document.addEventListener("DOMContentLoaded", async () => {
       heading.textContent = "Pesquisar profissionais";
 
       const search = document.createElement("input");
+
       search.type = "search";
       search.className = "professional-search";
-      search.placeholder = "Digite o nome do profissional...";
+      search.placeholder =
+        "Digite o nome do profissional...";
+
       search.setAttribute(
         "aria-label",
         "Pesquisar profissionais"
@@ -860,6 +1165,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       function showResults() {
         const query = normalize(search.value.trim());
+
         list.replaceChildren();
 
         if (!query) {
@@ -878,19 +1184,27 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (!matches.length) {
           const li = document.createElement("li");
-          li.textContent = "Nenhum profissional encontrado.";
+
+          li.textContent =
+            "Nenhum profissional encontrado.";
+
           list.appendChild(li);
+
         } else {
           matches.forEach(item => {
             const li = document.createElement("li");
 
             const name = document.createElement("span");
+
             name.textContent =
               `${item.position}. ${item.person.name} — ${item.person.count} filmes`;
 
             const average = document.createElement("span");
+
             average.className = "professional-average";
-            average.textContent = formatScore(item.person.average);
+
+            average.textContent =
+              formatScore(item.person.average);
 
             li.append(name, average);
             list.appendChild(li);
@@ -906,7 +1220,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       container.append(searchArea, list);
     }
 
-    // Calcula os três rankings.
+    // =====================================================
+    // EXECUÇÃO DOS TRÊS RANKINGS
+    // =====================================================
+
     const [
       actorsRanking,
       actressesRanking,
@@ -917,13 +1234,14 @@ document.addEventListener("DOMContentLoaded", async () => {
       buildRanking("directors", "director")
     ]);
 
-    // Tenta completar as fotos dos primeiros colocados.
+    // Completa as fotografias dos cinco primeiros.
     await Promise.all([
       completeRankingPhotos(actorsRanking),
       completeRankingPhotos(actressesRanking),
       completeRankingPhotos(directorsRanking)
     ]);
 
+    // Exibe os rankings.
     renderProfessionalRanking(
       "ranking-atores",
       actorsRanking
@@ -939,12 +1257,36 @@ document.addEventListener("DOMContentLoaded", async () => {
       directorsRanking
     );
 
+    // =====================================================
+    // DISPONIBILIZA OS DADOS PARA OUTRAS FUNCIONALIDADES
+    // =====================================================
+
     window.criticabrasilStatistics = {
       evaluatedMovies,
+      moviesWithReviews,
       movieCredits: credits,
       reviews,
       publicationCounts,
       averageGeneral,
+
+      records: {
+        highest: [...evaluatedMovies].sort(
+          (a, b) => b.score - a.score
+        )[0] || null,
+
+        lowest: [...evaluatedMovies].sort(
+          (a, b) => a.score - b.score
+        )[0] || null,
+
+        mostReviews: [...moviesWithReviews].sort(
+          (a, b) => b.reviewCount - a.reviewCount
+        )[0] || null,
+
+        mostPublications: [...moviesWithReviews].sort(
+          (a, b) => b.publicationCount - a.publicationCount
+        )[0] || null
+      },
+
       professionalRankings: {
         actors: actorsRanking,
         actresses: actressesRanking,
@@ -952,19 +1294,26 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     };
 
-    console.log("Estatísticas do CríticaBrasil carregadas.", {
-      filmes: moviesList.length,
-      filmesAvaliados: evaluatedMovies.length,
-      criticas: reviews.length,
-      publicacoes: Object.keys(publicationCounts).length,
-      creditos: credits.length,
-      atores: actorsRanking.length,
-      atrizes: actressesRanking.length,
-      diretores: directorsRanking.length
-    });
+    console.log(
+      "Estatísticas do CríticaBrasil carregadas.",
+      {
+        filmes: moviesList.length,
+        filmesComCriticas: moviesWithReviews.length,
+        filmesAvaliados: evaluatedMovies.length,
+        criticas: reviews.length,
+        publicacoes: Object.keys(publicationCounts).length,
+        creditos: credits.length,
+        atores: actorsRanking.length,
+        atrizes: actressesRanking.length,
+        diretores: directorsRanking.length
+      }
+    );
 
   } catch (error) {
-    console.error("Erro ao carregar estatísticas:", error);
+    console.error(
+      "Erro ao carregar estatísticas:",
+      error
+    );
 
     document.querySelectorAll(".stats-loading").forEach(element => {
       element.textContent =

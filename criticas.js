@@ -10595,4 +10595,67 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www.omelete.com.br/filmes/criticas/pecadora-filme-critica"
 },
+  {
+  movieTitle: "Os Farofeiros",
+  movieYear: 2018,
+  outlet: "Cinema com Rapadura",
+  critic: "Robinson Samulak Alves",
+  editorialScore: 75,
+  editorialScoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://cinemacomrapadura.com.br/criticas/482350/critica-os-farofeiros-2018-comedia-simples-mas-funcional/"
+},
+{
+  movieTitle: "Os Farofeiros",
+  movieYear: 2018,
+  outlet: "Cineweb",
+  critic: "Alysson Oliveira",
+  editorialScore: 35,
+  editorialScoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.cineweb.com.br/Filmes/Ler/6118"
+},
+{
+  movieTitle: "Os Farofeiros",
+  movieYear: 2018,
+  outlet: "Folha de S.Paulo",
+  critic: "Andrea Ormond",
+  editorialScore: 70,
+  editorialScoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/amp/ilustrada/2018/03/com-toque-de-moneychanchada-filme-faz-piada-com-brasil-em-crise-economica.shtml"
+},
+  {
+  movieTitle: "Os Farofeiros",
+  movieYear: 2018,
+  outlet: "Papo de Cinema",
+  critic: "Robledo Milani",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/os-farofeiros/critica/null"
+},
+{
+  movieTitle: "Os Farofeiros",
+  movieYear: 2018,
+  outlet: "AdoroCinema",
+  critic: "Taiani Mendes",
+  score: 50,
+  scoreMax: 100,
+  originalScore: "2,5/5",
+  weight: 1,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-255032/criticas-adorocinema/"
+},
+{
+  movieTitle: "Os Farofeiros",
+  movieYear: 2018,
+  outlet: "Papo de Cinemateca",
+  critic: "Rogério Machado",
+  score: 75,
+  scoreMax: 100,
+  originalScore: "7,5/10",
+  weight: 1,
+  reviewUrl: "https://acervo.papodecinemateca.com.br/2018/06/pitaco-do-papo-os-farofeiros-2018.html"
+},
 ];

@@ -10464,6 +10464,17 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/talisma-filme-critica/"
 },
+  {
+  movieTitle: "Talismã",
+  movieYear: 2026,
+  outlet: "Estação nerd",
+  critic: "Gabrielle Slaffer",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "3.5/5",
+  weight: 1,
+  reviewUrl: "https://estacaonerd.com/critica-talisma/"
+},
 {
   movieTitle: "Talismã",
   movieYear: 2026,

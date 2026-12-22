@@ -10404,4 +10404,74 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.clubecinema.com.br/critica-bem-vinda-a-quixeramobim-tropeca-em-excessos-e-faltas/"
 },
+  // ========================================
+// TALISMÃ (2026)
+// Direção: Thais Fujinaga
+// ========================================
+
+{
+  movieTitle: "Talismã",
+  movieYear: 2026,
+  outlet: "Omelete",
+  critic: "Caio Coletti",
+  score: 65,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/talisma"
+},
+{
+  movieTitle: "Talismã",
+  movieYear: 2026,
+  outlet: "Cineweb",
+  critic: "Alysson Oliveira",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "60/100",
+  weight: 1,
+  reviewUrl: "https://www.cineweb.com.br/Filmes/Detalhe/9597/talisma"
+},
+{
+  movieTitle: "Talismã",
+  movieYear: 2026,
+  outlet: "VEJA Rio",
+  critic: "Mario Abbade",
+  score: 75,
+  scoreMax: 100,
+  originalScore: "75/100",
+  weight: 1,
+  reviewUrl: "https://vejario.abril.com.br/coluna/mario-abbade/com-alma-neorrealista-talisma-brilha-ao-retratar-sonhos-e-lacos-de-mae/"
+},
+{
+  movieTitle: "Talismã",
+  movieYear: 2026,
+  outlet: "Quadro por Quadro",
+  critic: "Renata Barbosa",
+  score: 65,
+  scoreMax: 100,
+  originalScore: "65/100",
+  weight: 1,
+  reviewUrl: "https://www.quadroporquadro.com.br/talisma/"
+},
+{
+  movieTitle: "Talismã",
+  movieYear: 2026,
+  outlet: "VEJA São Paulo",
+  critic: "Mattheus Goto",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 2,
+  reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/talisma-filme-critica/"
+},
+{
+  movieTitle: "Talismã",
+  movieYear: 2026,
+  outlet: "Folha de S.Paulo",
+  critic: "Inácio Araujo",
+  editorialScore: 45,
+  editorialScoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2026/12/talisma-passa-ao-largo-das-questoes-que-ele-mesmo-propoe.shtml"
+},
 ];

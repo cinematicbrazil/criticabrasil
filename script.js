@@ -71,6 +71,7 @@ const movies = [
   { title: "Minha Irmã e Eu", year: 2023, genre: "Comédia", director: "Susana Garcia" },
   { title: "O Auto da Compadecida 2", year: 2024, genre: "Comédia / Aventura", director: "Guel Arraes e Flávia Lacerda" },
   { title: "Nosso Lar 2 - Os Mensageiros", year: 2024, genre: "Drama / Fantasia", director: "Wagner de Assis" },
+  { title: "Os Farofeiros", year: 2018, genre: "Comédia", director: "Roberto Santucci" },
   { title: "Os Farofeiros 2", year: 2024, genre: "Comédia", director: "Roberto Santucci" },
   { title: "Vicentina Pede Desculpas", year: 2026, genre: "Drama", director: "Gabriel Martins"},
   { title: "Manas", year: 2025, genre: "Drama", director: "Mariana Brennand", tmdbId: 1256408 },

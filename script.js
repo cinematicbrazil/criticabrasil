@@ -7,6 +7,7 @@ const API_URL = "https://criticabrasil-api.criticabrasilcb.workers.dev";
 const movies = [
   { title: "Ainda Estou Aqui", year: 2024, genre: "Drama", director: "Walter Salles" },
   { title: "Tia Virgínia", year: 2023 , genre: "Drama", director: "Fabio Meira" },
+  { title: "Se eu Fosse Vivo... Vivia", year: 2026  , genre: "Drama", director: "André Novais Oliveira" },
   { title: "Talismã", year: 2026, genre: "Comédia / Drama", director: "Thaís Fujinaga"},
   { title: "Loucas pra Casar", year: 2015 , genre: "Comédia", director: "Roberto Santucci" },
   { title: "Dona Lurdes: O Filme", year: 2024, genre: "Comédia / Drama", director: "Cristiano Marques" },

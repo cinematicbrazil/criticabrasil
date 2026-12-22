@@ -10507,4 +10507,92 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://meioamargo.com/critica-se-eu-fosse-vivo-vivia-2026/"
 },
+  {
+  movieTitle: "Pecadora",
+  movieYear: 2026,
+  outlet: "Estação Nerd",
+  critic: "Rui Xavier Filho",
+  score: 90,
+  scoreMax: 100,
+  originalScore: "4,5/5",
+  weight: 1,
+  reviewUrl: "https://estacaonerd.com/critica-pecadora/"
+},
+  {
+  movieTitle: "Pecadora",
+  movieYear: 2026,
+  outlet: "VEJA São Paulo",
+  critic: "Mattheus Goto",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 2,
+  reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/pecadora-filme-critica/"
+},
+{
+  movieTitle: "Pecadora",
+  movieYear: 2026,
+  outlet: "Papo de Cinema",
+  critic: "Victor Hugo Furtado",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/pecadora/critica/"
+},
+{
+  movieTitle: "Pecadora",
+  movieYear: 2026,
+  outlet: "Papo de Cinema",
+  critic: "Daniela Pedroso",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 1,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/pecadora/critica/"
+},
+  {
+  movieTitle: "Pecadora",
+  movieYear: 2026,
+  outlet: "Quadro por Quadro",
+  critic: "Melissa Pasqualli",
+  score: 65,
+  scoreMax: 100,
+  originalScore: "3,5/5",
+  weight: 1,
+  reviewUrl: "https://www.quadroporquadro.com.br/pecadora/"
+},
+{
+  movieTitle: "Pecadora",
+  movieYear: 2026,
+  outlet: "Cinema UP",
+  critic: "Redação Cinema UP",
+  score: 61,
+  scoreMax: 100,
+  originalScore: "61/100",
+  weight: 1,
+  reviewUrl: "https://www.cinemaup.com.br/review/pecadora/"
+},
+{
+  movieTitle: "Pecadora",
+  movieYear: 2026,
+  outlet: "Cineweb",
+  critic: "Alysson Oliveira",
+  score: 45,
+  scoreMax: 100,
+  originalScore: "45/100",
+  weight: 2,
+  reviewUrl: "https://www.cineweb.com.br/Filmes/Ler/9564"
+},
+{
+  movieTitle: "Pecadora",
+  movieYear: 2026,
+  outlet: "Omelete",
+  critic: "Caio Coletti",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "80/100",
+  weight: 2,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/pecadora-filme-critica"
+},
 ];

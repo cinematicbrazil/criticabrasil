@@ -10474,4 +10474,26 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www1.folha.uol.com.br/ilustrada/2026/12/talisma-passa-ao-largo-das-questoes-que-ele-mesmo-propoe.shtml"
 },
+  {
+  movieTitle: "Se Eu Fosse Vivo… Vivia",
+  movieYear: 2026,
+  outlet: "Cinema com Crítica",
+  critic: "Natalia Bocanera",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "5/5",
+  weight: 1,
+  reviewUrl: "https://cinemacomcritica.com.br/2026/02/se-eu-fosse-vivo-vivia-2026/"
+},
+{
+  movieTitle: "Se Eu Fosse Vivo… Vivia",
+  movieYear: 2026,
+  outlet: "Meio Amargo",
+  critic: "Bruno Carmelo",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://meioamargo.com/critica-se-eu-fosse-vivo-vivia-2026/"
+},
 ];

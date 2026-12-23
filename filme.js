@@ -195,7 +195,7 @@ function createScoreDistribution(scoredReviews) {
   bar.setAttribute("role", "img");
   bar.setAttribute(
     "aria-label",
-    `${counts.green} avaliações verdes, ${counts.yellow} amarelas e ${counts.red} vermelhas.`
+    `${counts.green} avaliações positivas, ${counts.yellow} mistas e ${counts.red} negativas.`
   );
 
   const colors = [
@@ -221,9 +221,9 @@ function createScoreDistribution(scoredReviews) {
   legend.className = "film-distribution-legend";
 
   const labels = [
-    { name: "Verdes", color: "green", count: counts.green },
-    { name: "Amarelas", color: "yellow", count: counts.yellow },
-    { name: "Vermelhas", color: "red", count: counts.red }
+    { name: "Positivas", color: "green", count: counts.green },
+    { name: "Mistas", color: "yellow", count: counts.yellow },
+    { name: "Negativas", color: "red", count: counts.red }
   ];
 
   labels.forEach(item => {

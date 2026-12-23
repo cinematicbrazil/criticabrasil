@@ -2148,12 +2148,34 @@ text-align: center;
 
 /* CORES DA MÉDIA */
 
-.film-average-box.score-green {
-  background: var(--green-dark);
+.film-average-box {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(16,74,48,.07);
 }
 
-.film-average-box.score-yellow {
-  background: #E8C94A;
+.film-average-title,
+.film-average-scale,
+.film-average-count,
+.film-average-breakdown,
+.film-average-explanation {
+  color: var(--muted);
+}
+
+.film-average-score {
+  color: var(--green);
+}
+
+.film-average-explanation,
+.film-score-distribution {
+  border-color: var(--border);
+}
+
+.film-average-box.score-green,
+.film-average-box.score-yellow,
+.film-average-box.score-red {
+  background: #FFFFFF;
   color: var(--ink);
 }
 
@@ -2162,17 +2184,17 @@ text-align: center;
 .film-average-box.score-yellow .film-average-count,
 .film-average-box.score-yellow .film-average-breakdown,
 .film-average-box.score-yellow .film-average-explanation,
-.film-average-box.score-yellow .film-average-score,
-.film-average-box.score-yellow .film-average-unavailable {
+.film-average-box.score-yellow .film-average-score {
   color: var(--ink);
 }
 
-.film-average-box.score-yellow .film-average-explanation {
-  border-color: rgba(23,37,28,.2);
+.film-average-box.score-yellow .film-average-explanation,
+.film-average-box.score-yellow .film-score-distribution {
+  border-color: var(--border);
 }
 
-.film-average-box.score-red {
-  background: #B83232;
+.film-average-box .film-distribution-bar {
+  background: #E4EAE5;
 }
 
 /* RÉGUA DE DISTRIBUIÇÃO DAS AVALIAÇÕES */

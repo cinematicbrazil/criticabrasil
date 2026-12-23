@@ -2553,16 +2553,26 @@ text-align: center;
 }
 .film-average-box {
   box-sizing: border-box;
-  width: 120px !important;
-  min-width: 120px !important;
-  height: 120px !important;
-  min-height: 120px !important;
-  flex-shrink: 0 !important;
-  padding: 12px !important;
-  border-radius: 18px !important;
+  width: 100px !important;
+  min-width: 100px !important;
+  height: 100px !important;
+  min-height: 100px !important;
+  padding: 8px !important;
+  border-radius: 16px !important;
+  flex-shrink: 0;
 }
 
 .film-average-score {
-  font-size: 2.8rem !important;
-  line-height: 1.1 !important;
+  font-size: 2.2rem !important;
+  line-height: 1 !important;
+}
+
+/* Preserva o espaço dos cartões de crítica */
+.professional-reviews {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.review-card {
+  min-width: 0;
 }

@@ -2537,10 +2537,17 @@ text-align: center;
     background: #FFFFFF !important;
   }
 }
-.review-card {
-  border-radius: 14px !important;
+/* Arredondar o cartão da nota */
+.film-average-box,
+.film-average-box.score-green,
+.film-average-box.score-yellow,
+.film-average-box.score-red {
+  border-radius: 18px !important;
 }
 
-.professional-reviews {
-  border-radius: 16px !important;
+/* Arredondar também o selo numérico */
+.film-average-score,
+.film-score,
+.score-badge {
+  border-radius: 12px !important;
 }

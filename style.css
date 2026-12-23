@@ -2596,3 +2596,9 @@ text-align: center;
     grid-template-columns: 1fr;
   }
 }
+/* Cartão completo da média */
+.film-average-box {
+  border-radius: 24px !important;
+  overflow: hidden;
+  clip-path: inset(0 round 24px);
+}

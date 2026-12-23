@@ -135,3 +135,92 @@ function getSharedScoreClass(score) {
   if (score <= 60) return "score-yellow";
   return "score-green";
 }
+// ========================================
+// SELO IPÊ — CRITÉRIOS DE ELEGIBILIDADE
+// ========================================
+
+function getIpeSealEligibility(movie, reviews) {
+  const movieReviews = getSharedMovieReviews(movie, reviews);
+
+  // Somente notas numéricas publicadas pelas fontes
+  const numericReviews = movieReviews.filter(review => {
+    return (
+      review.score !== null &&
+      review.score !== undefined &&
+      review.score !== "" &&
+      Number.isFinite(Number(review.score)) &&
+      Number(review.scoreMax || 100) > 0
+    );
+  });
+
+  // Evitar contar a mesma crítica duas vezes
+  const uniqueReviews = [];
+  const seenReviews = new Set();
+
+  numericReviews.forEach(review => {
+    const url = String(review.reviewUrl || "")
+      .trim()
+      .toLowerCase()
+      .replace(/#.*$/, "")
+      .replace(/\/$/, "");
+
+    const identity = url
+      ? `url:${url}`
+      : [
+          normalizeReviewTitle(review.outlet),
+          normalizeReviewTitle(review.critic),
+          review.score,
+          review.scoreMax || 100,
+          review.originalScore || ""
+        ].join("|");
+
+    if (seenReviews.has(identity)) return;
+
+    seenReviews.add(identity);
+    uniqueReviews.push(review);
+  });
+
+  // Calcular média ponderada somente das notas numéricas
+  let totalPoints = 0;
+  let totalWeight = 0;
+
+  uniqueReviews.forEach(review => {
+    const score = getSharedReviewScore(review);
+
+    if (score === null) return;
+
+    const weight = Number(review.weight);
+    const validWeight =
+      Number.isFinite(weight) && weight > 0
+        ? weight
+        : 1;
+
+    totalPoints += score * validWeight;
+    totalWeight += validWeight;
+  });
+
+  const average = totalWeight > 0
+    ? totalPoints / totalWeight
+    : 0;
+
+  // Identificar publicações distintas
+  const publications = new Set(
+    uniqueReviews
+      .map(review => normalizeReviewTitle(review.outlet))
+      .filter(Boolean)
+  );
+
+  const count = uniqueReviews.length;
+  const publicationCount = publications.size;
+
+  return {
+    eligible:
+      count >= 10 &&
+      publicationCount >= 5 &&
+      average > 81,
+
+    average,
+    count,
+    publicationCount
+  };
+}

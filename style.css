@@ -2537,3 +2537,10 @@ text-align: center;
     background: #FFFFFF !important;
   }
 }
+.review-card {
+  border-radius: 14px !important;
+}
+
+.professional-reviews {
+  border-radius: 16px !important;
+}

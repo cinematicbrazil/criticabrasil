@@ -10138,6 +10138,39 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   reviewUrl: "https://cinemacomrapadura.com.br/criticas/375568/loucas-pra-casar-2014-mais-do-mesmo-mas-com-esperanca/"
 },
   {
+  movieTitle: "Loucas pra Casar",
+  movieYear: 2015,
+  outlet: "Omelete",
+  critic: "Gabriella Feola",
+  score: 40,
+  scoreMax: 100,
+  originalScore: "2/5",
+  weight: 1,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/loucas-pra-casar-critica"
+},
+{
+  movieTitle: "Loucas pra Casar",
+  movieYear: 2015,
+  outlet: "Cinema no Escurinho",
+  critic: "Maristela Bretas",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 1,
+  reviewUrl: "https://www.cinemanoescurinho.com.br/2015/01/comedia-loucas-pra-casar-explora-tema.html"
+},
+{
+  movieTitle: "Loucas pra Casar",
+  movieYear: 2015,
+  outlet: "AdoroCinema",
+  critic: "Francisco Russo",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 1,
+  reviewUrl: "https://www.adorocinema.com/filmes/filme-226796/criticas-adorocinema/"
+},
+  {
   movieTitle: "Dona Lurdes: O Filme",
   movieYear: 2024,
   outlet: "Papo de Cinema",
@@ -10735,5 +10768,16 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   originalScore: "7,5/10",
   weight: 1,
   reviewUrl: "https://acervo.papodecinemateca.com.br/2018/06/pitaco-do-papo-os-farofeiros-2018.html"
+},
+  {
+  movieTitle: "Nise - O Coração da Loucura",
+  movieYear: 2015,
+  outlet: "Newcity",
+  critic: "Ray Pride",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "7/10",
+  weight: 1,
+  reviewUrl: "https://www.newcityfilm.com/2017/04/27/color-and-shape/"
 },
 ];

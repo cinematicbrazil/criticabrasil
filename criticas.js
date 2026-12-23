@@ -10780,4 +10780,48 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.newcityfilm.com/2017/04/27/color-and-shape/"
 },
+  {
+  movieTitle: "Nise - O Coração da Loucura",
+  movieYear: 2015,
+  outlet: "Cineplayers",
+  critic: "Régis Trigo",
+  score: 55,
+  scoreMax: 100,
+  originalScore: "5,5/10",
+  weight: 1,
+  reviewUrl: "https://www.cineplayers.com/filmes/nise-o-coracao-da-loucura"
+},
+{
+  movieTitle: "Nise - O Coração da Loucura",
+  movieYear: 2015,
+  outlet: "Cineplayers",
+  critic: "Igor Guimarães Vasconcellos",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 1,
+  reviewUrl: "https://www.cineplayers.com/filmes/nise-o-coracao-da-loucura"
+},
+{
+  movieTitle: "Nise - O Coração da Loucura",
+  movieYear: 2015,
+  outlet: "Cineplayers",
+  critic: "Marcelo Leme",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "6/10",
+  weight: 1,
+  reviewUrl: "https://www.cineplayers.com/filmes/nise-o-coracao-da-loucura"
+},
+{
+  movieTitle: "Nise - O Coração da Loucura",
+  movieYear: 2015,
+  outlet: "Cineplayers",
+  critic: "Rafael Oliveira",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "7/10",
+  weight: 1,
+  reviewUrl: "https://www.cineplayers.com/filmes/nise-o-coracao-da-loucura"
+},
 ];

@@ -8917,6 +8917,28 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   reviewUrl: "https://deadline.com/2025/02/the-blue-trail-review-gabriel-mascaro-tiberio-azul-road-movie-with-a-twist-berlin-film-festival-1236291608/"
 },
   {
+  movieTitle: "O Último Azul",
+  movieYear: 2025,
+  outlet: "Observer",
+  critic: "Siddhant Adlakha",
+  score: 88,
+  scoreMax: 100,
+  originalScore: "88/100",
+  weight: 1,
+  reviewUrl: "https://observer.com/2025/09/review-gabriel-mascaro-the-blue-trail-tiff/"
+},
+{
+  movieTitle: "O Último Azul",
+  movieYear: 2025,
+  outlet: "IndieWire",
+  critic: "Ryan Lattanzio",
+  score: 83,
+  scoreMax: 100,
+  originalScore: "83/100",
+  weight: 1,
+  reviewUrl: "https://www.indiewire.com/criticism/movies/the-blue-trail-movie-review-1235187370/"
+},
+  {
   movieTitle: "Fogaréu",
   movieYear: 2026,
   outlet: "Papo de Cinema",

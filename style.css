@@ -2551,3 +2551,17 @@ text-align: center;
 .score-badge {
   border-radius: 12px !important;
 }
+.film-average-box {
+  min-width: 110px !important;
+  min-height: 110px !important;
+  padding: 20px !important;
+  border-radius: 18px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.film-average-score {
+  font-size: 2.8rem !important;
+  line-height: 1.1 !important;
+}

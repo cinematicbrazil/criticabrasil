@@ -10771,7 +10771,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
   {
   movieTitle: "Nise - O Coração da Loucura",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "Newcity",
   critic: "Ray Pride",
   score: 70,
@@ -10782,7 +10782,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
   {
   movieTitle: "Nise - O Coração da Loucura",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "Cineplayers",
   critic: "Régis Trigo",
   score: 55,
@@ -10793,7 +10793,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "Nise - O Coração da Loucura",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "Cineplayers",
   critic: "Igor Guimarães Vasconcellos",
   score: 60,
@@ -10804,7 +10804,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "Nise - O Coração da Loucura",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "Cineplayers",
   critic: "Marcelo Leme",
   score: 60,
@@ -10815,7 +10815,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
 },
 {
   movieTitle: "Nise - O Coração da Loucura",
-  movieYear: 2015,
+  movieYear: 2016,
   outlet: "Cineplayers",
   critic: "Rafael Oliveira",
   score: 70,

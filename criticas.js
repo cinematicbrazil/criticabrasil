@@ -9922,6 +9922,39 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www.papodecinema.com.br/filmes/tia-virginia/critica"
 },
+  {
+  movieTitle: "Tia Virgínia",
+  movieYear: 2023,
+  outlet: "Cinema UP",
+  critic: "",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://www.cinemaup.com.br/review/82049/"
+},
+  {
+  movieTitle: "Tia Virgínia",
+  movieYear: 2023,
+  outlet: "Veja São Paulo",
+  critic: "Barbara Demerov",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 1,
+  reviewUrl: "https://vejasp.abril.com.br/coluna/filmes-e-series/tia-virginia-vera-holtz/"
+},
+  {
+  movieTitle: "Tia Virgínia",
+  movieYear: 2023,
+  outlet: "Correio Braziliense",
+  critic: "Ricardo Daehn",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 1,
+  reviewUrl: "https://edicao.correiobraziliense.com.br/correiobraziliense/2023/11/10/all.pdf#page=48"
+},
 {
   movieTitle: "Tia Virgínia",
   movieYear: 2023,

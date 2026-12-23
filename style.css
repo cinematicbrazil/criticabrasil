@@ -2447,44 +2447,93 @@ text-align: center;
     transition: none;
   }
 }
-/* QUADRO DA MÉDIA — FUNDO SEMPRE BRANCO */
+/* ========================================
+   CRÍTICAS PROFISSIONAIS — FUNDO BRANCO FIXO
+   CríticaBrasil
+======================================== */
 
-.film-average-box,
-.film-average-box.score-green,
-.film-average-box.score-yellow,
-.film-average-box.score-red {
+/* Fundo geral da seção */
+.professional-reviews-section,
+.professional-reviews-section.score-green,
+.professional-reviews-section.score-yellow,
+.professional-reviews-section.score-red {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  color: #17251C !important;
+  border-top: 1px solid #E4EAE5;
+}
+
+/* Área que reúne os cartões */
+.professional-reviews {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border: none !important;
+}
+
+/* Cartões individuais */
+.review-card {
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
   color: #17251C !important;
   border: 1px solid #E4EAE5 !important;
 }
 
-/* Textos */
-.film-average-box * {
+/* Textos das críticas */
+.review-outlet {
+  color: #176B43 !important;
+}
+
+.review-critic {
+  color: #68756C !important;
+}
+
+.review-original-score {
+  color: #68756C !important;
+}
+
+.review-link {
+  color: #176B43 !important;
+}
+
+.review-link:hover {
+  color: #104A30 !important;
+}
+
+/* Nota individual: preserva as cores */
+.review-score.score-green {
+  background: #35A66A !important;
+  color: #FFFFFF !important;
+}
+
+.review-score.score-yellow {
+  background: #E6BD42 !important;
   color: #17251C !important;
 }
 
-/* Cores da régua de distribuição */
-.film-average-box .film-distribution-segment.green {
-  background: #35A66A !important;
-}
-
-.film-average-box .film-distribution-segment.yellow {
-  background: #F3D45C !important;
-}
-
-.film-average-box .film-distribution-segment.red {
+.review-score.score-red {
   background: #E85D5D !important;
+  color: #FFFFFF !important;
 }
 
-.film-average-box .distribution-dot.green {
-  background: #35A66A !important;
+/* Média e observações */
+.review-average-note {
+  background: #FFFFFF !important;
+  color: #17251C !important;
+  border: 1px solid #E4EAE5 !important;
 }
 
-.film-average-box .distribution-dot.yellow {
-  background: #F3D45C !important;
-}
+/* Responsividade */
+@media (max-width: 600px) {
+  .professional-reviews-section {
+    background: #FFFFFF !important;
+    padding: 55px 0;
+  }
 
-.film-average-box .distribution-dot.red {
-  background: #E85D5D !important;
+  .professional-reviews {
+    background: #FFFFFF !important;
+  }
+
+  .review-card {
+    background: #FFFFFF !important;
+  }
 }

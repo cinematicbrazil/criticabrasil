@@ -1,3 +1,4 @@
+
 const API_URL = "https://criticabrasil-api.criticabrasilcb.workers.dev";
 
 // ========================================
@@ -6,35 +7,35 @@ const API_URL = "https://criticabrasil-api.criticabrasilcb.workers.dev";
 
 const movies = [
   { title: "Ainda Estou Aqui", year: 2024, genre: "Drama", director: "Walter Salles" },
-  { title: "Tia Virgínia", year: 2023 , genre: "Drama", director: "Fabio Meira" },
-  { title: "Se eu Fosse Vivo... Vivia", year: 2026  , genre: "Drama", director: "André Novais Oliveira" },
-  { title: "Talismã", year: 2026, genre: "Comédia / Drama", director: "Thaís Fujinaga"},
-  { title: "Loucas pra Casar", year: 2015 , genre: "Comédia", director: "Roberto Santucci" },
+  { title: "Tia Virgínia", year: 2023, genre: "Drama", director: "Fabio Meira" },
+  { title: "Se eu Fosse Vivo... Vivia", year: 2026, genre: "Drama", director: "André Novais Oliveira" },
+  { title: "Talismã", year: 2026, genre: "Comédia / Drama", director: "Thaís Fujinaga" },
+  { title: "Loucas pra Casar", year: 2015, genre: "Comédia", director: "Roberto Santucci" },
   { title: "Dona Lurdes: O Filme", year: 2024, genre: "Comédia / Drama", director: "Cristiano Marques" },
   { title: "Perrengue Fashion", year: 2025, genre: "Comédia / Aventura", director: "Flávia Lacerda" },
-  { title: "O Shaolin do Sertão", year: 2016 , genre: "Comédia", director: "Halder Gomes" },
+  { title: "O Shaolin do Sertão", year: 2016, genre: "Comédia", director: "Halder Gomes" },
   { title: "Pecadora", year: 2026, genre: "Drama Erótico / Romance", director: "Dainara Toffoli" },
   { title: "Bem-Vinda a Quixeramobim", year: 2022, genre: "Comédia", director: "Halder Gomes" },
-  { title: "Bingo: O Rei das Manhãs", year: 2017, genre: "Comédia / Drama", director: "Daniel Rezende"},
-  { title: "Verão da Lata", year: 2026, genre: "Comédia / Crime", director: "Santiago Dellape"},
-  { title: "Yellow Cake", year: 2026, genre: "Ficção Cientifíca/ Drama / Comédia", director: "Tiago Melo"},
-  { title: "Marido de Aluguel", year: 2026, genre: "Comédia", director: "Paulo Fontenelle"},
-  { title: "Precisamos Falar", year: 2026, genre: "Drama / Mistério", director: "Rebeca Diniz e Pedro Waddington"},
-  { title: "Barba Ensopada de Sangue", year: 2026, genre: "Thriller", director: " Aly Muritiba"}, 
-  { title: "Antártida", year: 2026, genre: "Crime / Drama / Mistério", director: "Bruno Safadi"}, 
-  { title: "A Sogra Perfeita 2", year: 2025, genre: "Comédia", director: "Bianca Paranhos e Cris D'amato"},
-  { title: "Fogaréu", year: 2026, genre: "Drama", director: "Flávia Neves"},
+  { title: "Bingo: O Rei das Manhãs", year: 2017, genre: "Comédia / Drama", director: "Daniel Rezende" },
+  { title: "Verão da Lata", year: 2026, genre: "Comédia / Crime", director: "Santiago Dellape" },
+  { title: "Yellow Cake", year: 2026, genre: "Ficção Científica / Drama / Comédia", director: "Tiago Melo" },
+  { title: "Marido de Aluguel", year: 2026, genre: "Comédia", director: "Paulo Fontenelle" },
+  { title: "Precisamos Falar", year: 2026, genre: "Drama / Mistério", director: "Rebeca Diniz e Pedro Waddington" },
+  { title: "Barba Ensopada de Sangue", year: 2026, genre: "Thriller", director: "Aly Muritiba" },
+  { title: "Antártida", year: 2026, genre: "Crime / Drama / Mistério", director: "Bruno Safadi" },
+  { title: "A Sogra Perfeita 2", year: 2025, genre: "Comédia", director: "Bianca Paranhos e Cris D'Amato" },
+  { title: "Fogaréu", year: 2026, genre: "Drama", director: "Flávia Neves" },
   { title: "O Agente Secreto", year: 2025, genre: "Drama / Suspense", director: "Kleber Mendonça Filho" },
   { title: "Marte Um", year: 2022, genre: "Drama", director: "Gabriel Martins" },
   { title: "Pedágio", year: 2023, genre: "Drama", director: "Carolina Markowicz" },
-  { title: "Se Eu Fosse Você 3", year: 2026, genre: "Comédia", director: "Anita Barbosa"}, 
+  { title: "Se Eu Fosse Você 3", year: 2026, genre: "Comédia", director: "Anita Barbosa" },
   { title: "Retrato de um Certo Oriente", year: 2024, genre: "Drama", director: "Marcelo Gomes" },
   { title: "Motel Destino", year: 2024, genre: "Suspense", director: "Karim Aïnouz" },
   { title: "Que Horas Ela Volta?", year: 2015, genre: "Drama", director: "Anna Muylaert" },
   { title: "Aquarius", year: 2016, genre: "Drama", director: "Kleber Mendonça Filho" },
   { title: "Boi Neon", year: 2016, genre: "Drama", director: "Gabriel Mascaro" },
   { title: "Elis", year: 2016, genre: "Drama / Musical", director: "Hugo Prata" },
-  {title: "O Último Azul", year: 2025, genere: "drama", director: "Gabriel Mascaro" }, 
+  { title: "O Último Azul", year: 2025, genre: "Drama", director: "Gabriel Mascaro" },
   { title: "Nise - O Coração da Loucura", year: 2016, genre: "Drama", director: "Roberto Berliner" },
   { title: "Como Nossos Pais", year: 2017, genre: "Drama", director: "Laís Bodanzky" },
   { title: "O Roubo da Taça", year: 2016, genre: "Comédia", director: "Caito Ortiz" },
@@ -73,7 +74,7 @@ const movies = [
   { title: "Nosso Lar 2 - Os Mensageiros", year: 2024, genre: "Drama / Fantasia", director: "Wagner de Assis" },
   { title: "Os Farofeiros", year: 2018, genre: "Comédia", director: "Roberto Santucci" },
   { title: "Os Farofeiros 2", year: 2024, genre: "Comédia", director: "Roberto Santucci" },
-  { title: "Vicentina Pede Desculpas", year: 2026, genre: "Drama", director: "Gabriel Martins"},
+  { title: "Vicentina Pede Desculpas", year: 2026, genre: "Drama", director: "Gabriel Martins" },
   { title: "Manas", year: 2025, genre: "Drama", director: "Mariana Brennand", tmdbId: 1256408 },
   { title: "Feito Pipa", year: 2026, genre: "Drama", director: "Allan Deberton" },
   { title: "Homem com H", year: 2025, genre: "Drama / Musical", director: "Esmir Filho" },
@@ -152,6 +153,22 @@ function getCatalogScore(movie) {
 
 function getCatalogScoreClass(score) {
   return getSharedScoreClass(score);
+}
+
+// ========================================
+// VERIFICAR SELO IPÊ
+// ========================================
+
+function getCatalogIpeSeal(movie) {
+  const reviews = typeof professionalReviews !== "undefined"
+    ? professionalReviews
+    : [];
+
+  if (typeof getIpeSealEligibility !== "function") {
+    return { eligible: false };
+  }
+
+  return getIpeSealEligibility(movie, reviews);
 }
 
 // ========================================
@@ -342,6 +359,10 @@ function renderMovies(items) {
       );
     }
 
+    // ========================================
+    // CARTAZ
+    // ========================================
+
     const poster = document.createElement("div");
     poster.className = "movie-poster";
 
@@ -357,6 +378,29 @@ function renderMovies(items) {
       poster.textContent = movie.title;
     }
 
+    // ========================================
+    // SELO IPÊ AUTOMÁTICO
+    // ========================================
+
+    const ipeSeal = getCatalogIpeSeal(movie);
+
+    if (ipeSeal.eligible) {
+      poster.classList.add("has-ipe-seal");
+
+      const seal = document.createElement("img");
+      seal.src = "selo-ipe.png";
+      seal.alt = "Selo Ipê — Excelência da Crítica";
+      seal.className = "ipe-seal";
+      seal.title = "Selo Ipê — Excelência da Crítica";
+      seal.loading = "lazy";
+
+      poster.appendChild(seal);
+    }
+
+    // ========================================
+    // INFORMAÇÕES DO FILME
+    // ========================================
+
     const info = document.createElement("div");
     info.className = "movie-info";
 
@@ -369,10 +413,15 @@ function renderMovies(items) {
     const director = document.createElement("p");
     director.textContent = `Direção: ${movie.director || "Não informada"}`;
 
+    // ========================================
+    // NOTA CRÍTICABRASIL
+    // ========================================
+
     const scoreData = getCatalogScore(movie);
 
     if (scoreData) {
       const status = document.createElement("span");
+
       status.className =
         `movie-status review-score ${getCatalogScoreClass(scoreData.average)}`;
 

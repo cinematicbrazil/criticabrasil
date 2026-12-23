@@ -2537,42 +2537,62 @@ text-align: center;
     background: #FFFFFF !important;
   }
 }
-/* Arredondar o cartão da nota */
+/* ========================================
+   AJUSTE FINAL — QUADRO DA MÉDIA
+======================================== */
+
 .film-average-box,
 .film-average-box.score-green,
 .film-average-box.score-yellow,
 .film-average-box.score-red {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 28px 22px !important;
   border-radius: 18px !important;
-}
-
-/* Arredondar também o selo numérico */
-.film-average-score,
-.film-score,
-.score-badge {
-  border-radius: 12px !important;
-}
-.film-average-box {
-  box-sizing: border-box;
-  width: 100px !important;
-  min-width: 100px !important;
-  height: 100px !important;
-  min-height: 100px !important;
-  padding: 8px !important;
-  border-radius: 16px !important;
-  flex-shrink: 0;
+  flex-shrink: 1 !important;
 }
 
 .film-average-score {
-  font-size: 2.2rem !important;
-  line-height: 1 !important;
+  font-size: 58px !important;
+  line-height: 1.1 !important;
+  margin-top: 12px;
+  letter-spacing: -2px;
 }
 
-/* Preserva o espaço dos cartões de crítica */
+/* Mantém o layout original */
+.film-details {
+  grid-template-columns: minmax(210px, 270px) minmax(0, 1fr) minmax(230px, 270px);
+  gap: 32px;
+}
+
+/* Mantém a área de críticas ocupando toda a largura */
 .professional-reviews {
   width: 100%;
-  box-sizing: border-box;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.review-card {
-  min-width: 0;
+@media (max-width: 1000px) {
+  .film-details {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .film-details {
+    grid-template-columns: 1fr;
+  }
+
+  .film-average-box {
+    padding: 24px 20px !important;
+  }
+
+  .film-average-score {
+    font-size: 55px !important;
+  }
+
+  .professional-reviews {
+    grid-template-columns: 1fr;
+  }
 }

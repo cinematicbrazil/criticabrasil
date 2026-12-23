@@ -2447,3 +2447,43 @@ text-align: center;
     transition: none;
   }
 }
+/* ========================================
+   CRÍTICAS PROFISSIONAIS — FUNDO BRANCO FIXO
+======================================== */
+
+.professional-reviews-section {
+  background: #FFFFFF !important;
+  color: #17251C !important;
+}
+
+.professional-reviews-section.score-green,
+.professional-reviews-section.score-yellow,
+.professional-reviews-section.score-red {
+  background: #FFFFFF !important;
+  color: #17251C !important;
+}
+
+.professional-reviews {
+  background: #FFFFFF !important;
+  border: none !important;
+}
+
+.review-card {
+  background: #FFFFFF !important;
+  color: #17251C !important;
+  border: 1px solid #E4EAE5 !important;
+}
+
+/* Mantém os textos das críticas legíveis */
+
+.review-outlet {
+  color: #176B43 !important;
+}
+
+.review-critic {
+  color: #68756C !important;
+}
+
+.review-link {
+  color: #176B43 !important;
+}

@@ -1172,6 +1172,17 @@ reviewUrl: "https://www.omelete.com.br/filmes/criticas/manas-marianna-brennand-c
     reviewUrl: "https://www.papodecinema.com.br/filmes/minha-irma-e-eu/critica"
   },
   {
+  movieTitle: "Minha Irmã e Eu",
+  movieYear: 2023,
+  outlet: "Omelete",
+  critic: "Giselle de Almeida",
+  score: 60,
+  scoreMax: 100,
+  originalScore: "3/5",
+  weight: 1,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/minha-irma-e-eu-critica"
+},
+  {
     movieTitle: "Minha Irmã e Eu",
     movieYear: 2023,
     outlet: "AdoroCinema",

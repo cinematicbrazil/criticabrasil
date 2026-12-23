@@ -322,12 +322,11 @@ function createFilmAverage(movie) {
     return averageBox;
   }
 
-  averageBox.classList.add(
-    getScoreClass(Math.round(average))
-  );
+  // A COR DA NOTA NÃO É MAIS APLICADA AO QUADRO INTEIRO.
 
   const score = document.createElement("strong");
   score.className = "film-average-score";
+  score.classList.add(getScoreClass(Math.round(average)));
   score.textContent = formatScore(average);
 
   const scale = document.createElement("span");

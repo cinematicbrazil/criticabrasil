@@ -10297,6 +10297,40 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www.papodecinema.com.br/filmes/o-shaolin-do-sertao/critica/"
 },
+  
+{
+  movieTitle: "O Shaolin do Sertão",
+  movieYear: 2016,
+  outlet: "CineCríticas",
+  critic: "Aldo",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 1,
+  reviewUrl: "https://cinecriticas.com.br/filme/o-shaolin-do-sertao/"
+},
+{
+  movieTitle: "O Shaolin do Sertão",
+  movieYear: 2016,
+  outlet: "Cinevitor",
+  critic: "Cinevitor",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "3,5/5",
+  weight: 1,
+  reviewUrl: "https://www.cinevitor.com.br/o-shaolin-sertao/"
+},
+{
+  movieTitle: "O Shaolin do Sertão",
+  movieYear: 2016,
+  outlet: "Host Geek",
+  critic: "Ícaro Augusto",
+  score: 70,
+  scoreMax: 100,
+  originalScore: "3,5/5",
+  weight: 1,
+  reviewUrl: "https://oficialhostgeek.com.br/critica-o-shaolin-do-sertao/"
+},
 {
   movieTitle: "O Shaolin do Sertão",
   movieYear: 2016,

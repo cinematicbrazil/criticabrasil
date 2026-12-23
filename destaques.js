@@ -1,3 +1,4 @@
+
 function normalizeHighlightTitle(title) {
   return String(title || "")
     .normalize("NFD")
@@ -31,6 +32,23 @@ function getHighlightScoreClass(score) {
   if (score <= 48) return "score-red";
   if (score <= 60) return "score-yellow";
   return "score-green";
+}
+
+// ========================================
+// SELO IPÊ
+// ========================================
+
+function getHighlightIpeSeal(movie) {
+  const reviews = typeof professionalReviews !== "undefined"
+    ? professionalReviews
+    : [];
+
+  if (typeof getIpeSealEligibility !== "function") {
+    console.error("Sistema de elegibilidade do Selo Ipê não carregado.");
+    return { eligible: false };
+  }
+
+  return getIpeSealEligibility(movie, reviews);
 }
 
 // ========================================
@@ -258,7 +276,27 @@ async function renderHighlights() {
       poster.appendChild(placeholder);
     }
 
+    // ========================================
+    // ADICIONAR SELO IPÊ
+    // ========================================
+
+    const ipeSeal = getHighlightIpeSeal(movie);
+
+    if (ipeSeal.eligible) {
+      const seal = document.createElement("img");
+
+      seal.src = "selo-ipe.png";
+      seal.alt = "Selo Ipê — Excelência da Crítica";
+      seal.className = "ipe-seal";
+      seal.title = "Selo Ipê — Excelência da Crítica";
+      seal.loading = "lazy";
+
+      poster.appendChild(seal);
+    }
+
+    // ========================================
     // INFORMAÇÕES
+    // ========================================
 
     const info = document.createElement("div");
     info.className = "movie-info";

@@ -89,75 +89,45 @@ function getSharedReviewScore(review) {
 }
 
 // ========================================
-// CALCULAR MÉDIA PONDERADA
+// IDENTIFICAR REGISTROS PRÉ-AGREGADOS
 // ========================================
 
-function getSharedMovieScore(movie, reviews) {
-  const movieReviews = getSharedMovieReviews(movie, reviews);
+function isPreAggregatedReview(review) {
+  const critic = normalizeReviewTitle(review.critic);
 
-  let totalPoints = 0;
-  let totalWeight = 0;
-  let count = 0;
+  return (
+    critic.includes("mediadoscriticosdoveiculo") ||
+    critic.includes("mediadoscriticos") ||
+    critic.includes("mediadoscriticas")
+  );
+}
 
-  movieReviews.forEach(review => {
+// ========================================
+// REMOVER DUPLICATAS
+// ========================================
+
+function getUniqueScoredReviews(reviews, numericOnly = false) {
+  const uniqueReviews = [];
+  const seenReviews = new Set();
+
+  reviews.forEach(review => {
     const score = getSharedReviewScore(review);
 
     if (score === null) return;
 
-    const weight = Number(review.weight);
-    const validWeight =
-      Number.isFinite(weight) && weight > 0
-        ? weight
-        : 1;
+    // O Selo Ipê considera somente notas numéricas publicadas.
+    if (
+      numericOnly &&
+      (
+        review.score === null ||
+        review.score === undefined ||
+        review.score === "" ||
+        !Number.isFinite(Number(review.score))
+      )
+    ) {
+      return;
+    }
 
-    totalPoints += score * validWeight;
-    totalWeight += validWeight;
-    count++;
-  });
-
-  if (totalWeight === 0) return null;
-
-  return {
-    average: totalPoints / totalWeight,
-    count
-  };
-}
-
-// ========================================
-// CLASSE VISUAL DA NOTA
-// ========================================
-
-function getSharedScoreClass(score) {
-
-  const roundedScore = Math.round(score);
-
-  if (score <= 48) return "score-red";
-  if (score <= 60) return "score-yellow";
-  return "score-green";
-}
-// ========================================
-// SELO IPÊ — CRITÉRIOS DE ELEGIBILIDADE
-// ========================================
-
-function getIpeSealEligibility(movie, reviews) {
-  const movieReviews = getSharedMovieReviews(movie, reviews);
-
-  // Somente notas numéricas publicadas pelas fontes
-  const numericReviews = movieReviews.filter(review => {
-    return (
-      review.score !== null &&
-      review.score !== undefined &&
-      review.score !== "" &&
-      Number.isFinite(Number(review.score)) &&
-      Number(review.scoreMax || 100) > 0
-    );
-  });
-
-  // Evitar contar a mesma crítica duas vezes
-  const uniqueReviews = [];
-  const seenReviews = new Set();
-
-  numericReviews.forEach(review => {
     const url = String(review.reviewUrl || "")
       .trim()
       .toLowerCase()
@@ -169,9 +139,10 @@ function getIpeSealEligibility(movie, reviews) {
       : [
           normalizeReviewTitle(review.outlet),
           normalizeReviewTitle(review.critic),
-          review.score,
+          review.score ?? "",
           review.scoreMax || 100,
-          review.originalScore || ""
+          review.editorialScore ?? "",
+          review.editorialScoreMax || 100
         ].join("|");
 
     if (seenReviews.has(identity)) return;
@@ -180,38 +151,159 @@ function getIpeSealEligibility(movie, reviews) {
     uniqueReviews.push(review);
   });
 
-  // Calcular média ponderada somente das notas numéricas
-  let totalPoints = 0;
-  let totalWeight = 0;
+  return uniqueReviews;
+}
 
-  uniqueReviews.forEach(review => {
+// ========================================
+// AGRUPAR CRÍTICAS POR PUBLICAÇÃO
+// ========================================
+
+function getPublicationAggregates(reviews) {
+  const groups = new Map();
+
+  reviews.forEach((review, index) => {
     const score = getSharedReviewScore(review);
 
     if (score === null) return;
 
-    const weight = Number(review.weight);
-    const validWeight =
-      Number.isFinite(weight) && weight > 0
-        ? weight
+    const outlet = normalizeReviewTitle(review.outlet);
+
+    // Registros sem publicação identificada não são agrupados
+    // artificialmente em um único veículo.
+    const publicationKey = outlet
+      ? outlet
+      : `sempublicacao${index}`;
+
+    if (!groups.has(publicationKey)) {
+      groups.set(publicationKey, []);
+    }
+
+    groups.get(publicationKey).push({
+      review,
+      score
+    });
+  });
+
+  const aggregates = [];
+
+  groups.forEach(group => {
+    // Se houver avaliações individuais e uma média já cadastrada
+    // para o mesmo veículo, priorizar as avaliações individuais.
+    const individualReviews = group.filter(
+      item => !isPreAggregatedReview(item.review)
+    );
+
+    const selectedGroup = individualReviews.length > 0
+      ? individualReviews
+      : group;
+
+    const total = selectedGroup.reduce(
+      (sum, item) => sum + item.score,
+      0
+    );
+
+    const average = total / selectedGroup.length;
+
+    const weightValue = Number(
+      selectedGroup[0].review.weight
+    );
+
+    const weight =
+      Number.isFinite(weightValue) && weightValue > 0
+        ? weightValue
         : 1;
 
-    totalPoints += score * validWeight;
-    totalWeight += validWeight;
+    aggregates.push({
+      outlet: selectedGroup[0].review.outlet || "Publicação não identificada",
+      average,
+      weight,
+      count: selectedGroup.length,
+      reviews: selectedGroup.map(item => item.review)
+    });
+  });
+
+  return aggregates;
+}
+
+// ========================================
+// CALCULAR MÉDIA PONDERADA POR PUBLICAÇÃO
+// ========================================
+
+function getSharedMovieScore(movie, reviews) {
+  const movieReviews = getSharedMovieReviews(movie, reviews);
+
+  const uniqueReviews = getUniqueScoredReviews(movieReviews);
+
+  const publications = getPublicationAggregates(uniqueReviews);
+
+  let totalPoints = 0;
+  let totalWeight = 0;
+
+  publications.forEach(publication => {
+    totalPoints += publication.average * publication.weight;
+    totalWeight += publication.weight;
+  });
+
+  if (totalWeight === 0) return null;
+
+  return {
+    average: totalPoints / totalWeight,
+
+    // Quantidade de avaliações individuais únicas.
+    count: uniqueReviews.length,
+
+    // Quantidade de publicações que contribuíram para a média.
+    publicationCount: publications.length,
+
+    // Dados das médias internas de cada publicação.
+    publications
+  };
+}
+
+// ========================================
+// CLASSE VISUAL DA NOTA
+// ========================================
+
+function getSharedScoreClass(score) {
+  const roundedScore = Math.round(score);
+
+  if (roundedScore <= 48) return "score-red";
+  if (roundedScore <= 60) return "score-yellow";
+
+  return "score-green";
+}
+
+// ========================================
+// SELO IPÊ — CRITÉRIOS DE ELEGIBILIDADE
+// ========================================
+
+function getIpeSealEligibility(movie, reviews) {
+  const movieReviews = getSharedMovieReviews(movie, reviews);
+
+  // Somente notas numéricas publicadas pelas fontes.
+  const uniqueReviews = getUniqueScoredReviews(
+    movieReviews,
+    true
+  );
+
+  // A média do selo também respeita a regra de uma contribuição
+  // por publicação.
+  const publications = getPublicationAggregates(uniqueReviews);
+
+  let totalPoints = 0;
+  let totalWeight = 0;
+
+  publications.forEach(publication => {
+    totalPoints += publication.average * publication.weight;
+    totalWeight += publication.weight;
   });
 
   const average = totalWeight > 0
     ? totalPoints / totalWeight
     : 0;
 
-  // Identificar publicações distintas
-  const publications = new Set(
-    uniqueReviews
-      .map(review => normalizeReviewTitle(review.outlet))
-      .filter(Boolean)
-  );
-
+  const publicationCount = publications.length;
   const count = uniqueReviews.length;
-  const publicationCount = publications.size;
 
   return {
     eligible:

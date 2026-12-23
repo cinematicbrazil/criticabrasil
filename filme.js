@@ -1,3 +1,4 @@
+
 const API_URL = "https://criticabrasil-api.criticabrasilcb.workers.dev";
 
 const params = new URLSearchParams(window.location.search);
@@ -49,7 +50,11 @@ function normalizeTitle(title) {
 
 function normalizeValue(score, max) {
   const value = Number(score);
-  const maximum = Number(max === null || max === undefined || max === "" ? 100 : max);
+  const maximum = Number(
+    max === null || max === undefined || max === ""
+      ? 100
+      : max
+  );
 
   if (
     score === null ||
@@ -78,8 +83,6 @@ function normalizeEditorialScore(review) {
   );
 }
 
-// EXIBIR SOMENTE NÚMEROS INTEIROS
-
 function formatScore(score) {
   return String(Math.round(score));
 }
@@ -92,113 +95,6 @@ function getScoreClass(score) {
   if (score <= 48) return "score-red";
   if (score <= 60) return "score-yellow";
   return "score-green";
-}
-
-// ========================================
-// MONTAR PÁGINA DO FILME
-// ========================================
-
-function renderFilm(movie) {
-  const title = movie.title || "Título não disponível";
-  const year = getYear(movie);
-  const overview = movie.overview || "Sinopse não disponível.";
-  const director = movie.director || "Não informado";
-
-  const genres = getNames(
-    Array.isArray(movie.genres)
-      ? movie.genres
-      : movie.genre?.split("/").map(g => g.trim())
-  );
-
-  const cast = getNames(
-    (movie.cast || []).slice(0, 8)
-  );
-
-  detailsContainer.replaceChildren();
-
-  const posterContainer = document.createElement("div");
-  posterContainer.className = "film-poster";
-
-  const posterUrl = movie.poster_url || movie.poster;
-
-  if (posterUrl) {
-    const image = document.createElement("img");
-    image.src = posterUrl;
-    image.alt = `Cartaz de ${title}`;
-    image.loading = "lazy";
-    posterContainer.appendChild(image);
-  } else {
-    const placeholder = document.createElement("div");
-    placeholder.className = "poster-placeholder";
-    placeholder.textContent = "Cartaz indisponível";
-    posterContainer.appendChild(placeholder);
-  }
-
-  const information = document.createElement("div");
-  information.className = "film-information";
-
-  const kicker = document.createElement("span");
-  kicker.className = "section-kicker";
-  kicker.textContent = "CINEMA BRASILEIRO";
-
-  const heading = document.createElement("h1");
-  heading.append(
-    document.createTextNode(title + " "),
-    document.createElement("span")
-  );
-
-  heading.lastElementChild.textContent = `(${year})`;
-
-  const metadata = document.createElement("div");
-  metadata.className = "film-metadata";
-
-  const directorParagraph = document.createElement("p");
-  const directorLabel = document.createElement("strong");
-  directorLabel.textContent = "Direção: ";
-
-  directorParagraph.append(
-    directorLabel,
-    document.createTextNode(director)
-  );
-
-  const genreParagraph = document.createElement("p");
-  const genreLabel = document.createElement("strong");
-  genreLabel.textContent = "Gênero: ";
-
-  genreParagraph.append(
-    genreLabel,
-    document.createTextNode(genres)
-  );
-
-  metadata.append(directorParagraph, genreParagraph);
-
-  const synopsisHeading = document.createElement("h2");
-  synopsisHeading.textContent = "Sinopse";
-
-  const synopsis = document.createElement("p");
-  synopsis.textContent = overview;
-
-  const castHeading = document.createElement("h2");
-  castHeading.textContent = "Elenco principal";
-
-  const castParagraph = document.createElement("p");
-  castParagraph.textContent = cast;
-
-  information.append(
-    kicker,
-    heading,
-    metadata,
-    synopsisHeading,
-    synopsis,
-    castHeading,
-    castParagraph
-  );
-
-  detailsContainer.append(posterContainer, information);
-
-  document.title = `${title} | CríticaBrasil`;
-
-  renderProfessionalReviews(movie);
 }
 
 // ========================================
@@ -265,6 +161,332 @@ function calculateWeightedAverage(scoredReviews) {
 }
 
 // ========================================
+// RÉGUA DE DISTRIBUIÇÃO DAS AVALIAÇÕES
+// ========================================
+
+function createScoreDistribution(scoredReviews) {
+  const total = scoredReviews.length;
+
+  const counts = {
+    green: scoredReviews.filter(
+      item => item.normalizedScore >= 61
+    ).length,
+
+    yellow: scoredReviews.filter(
+      item =>
+        item.normalizedScore >= 49 &&
+        item.normalizedScore < 61
+    ).length,
+
+    red: scoredReviews.filter(
+      item => item.normalizedScore < 49
+    ).length
+  };
+
+  const distribution = document.createElement("div");
+  distribution.className = "film-score-distribution";
+
+  const title = document.createElement("strong");
+  title.className = "film-distribution-title";
+  title.textContent = "DISTRIBUIÇÃO DAS AVALIAÇÕES";
+
+  const bar = document.createElement("div");
+  bar.className = "film-distribution-bar";
+  bar.setAttribute("role", "img");
+  bar.setAttribute(
+    "aria-label",
+    `${counts.green} avaliações verdes, ${counts.yellow} amarelas e ${counts.red} vermelhas.`
+  );
+
+  const colors = [
+    { name: "green", count: counts.green },
+    { name: "yellow", count: counts.yellow },
+    { name: "red", count: counts.red }
+  ];
+
+  colors.forEach(item => {
+    if (item.count === 0) return;
+
+    const segment = document.createElement("div");
+    segment.className =
+      `film-distribution-segment ${item.name}`;
+
+    segment.style.width =
+      `${(item.count / total) * 100}%`;
+
+    bar.appendChild(segment);
+  });
+
+  const legend = document.createElement("div");
+  legend.className = "film-distribution-legend";
+
+  const labels = [
+    { name: "Verdes", color: "green", count: counts.green },
+    { name: "Amarelas", color: "yellow", count: counts.yellow },
+    { name: "Vermelhas", color: "red", count: counts.red }
+  ];
+
+  labels.forEach(item => {
+    const line = document.createElement("div");
+    line.className = "film-distribution-item";
+
+    const dot = document.createElement("span");
+    dot.className = `distribution-dot ${item.color}`;
+
+    const value = document.createElement("span");
+
+    const percentage = Math.round(
+      (item.count / total) * 100
+    );
+
+    value.textContent =
+      `${item.name}: ${item.count} (${percentage}%)`;
+
+    line.append(dot, value);
+    legend.appendChild(line);
+  });
+
+  distribution.append(title, bar, legend);
+
+  return distribution;
+}
+
+// ========================================
+// QUADRO DA MÉDIA AO LADO DAS INFORMAÇÕES
+// ========================================
+
+function createFilmAverage(movie) {
+  const reviews = getMovieReviews(movie);
+
+  const scoredReviews = reviews
+    .map(review => {
+      const evaluation = getReviewEvaluation(review);
+
+      if (!evaluation) return null;
+
+      return {
+        review,
+        normalizedScore: evaluation.normalizedScore,
+        type: evaluation.type
+      };
+    })
+    .filter(Boolean);
+
+  const averageBox = document.createElement("aside");
+  averageBox.className = "film-average-box";
+
+  const averageTitle = document.createElement("span");
+  averageTitle.className = "film-average-title";
+  averageTitle.textContent =
+    "MÉDIA PONDERADA DA CRÍTICA PROFISSIONAL";
+
+  averageBox.appendChild(averageTitle);
+
+  if (scoredReviews.length === 0) {
+    const unavailable = document.createElement("strong");
+    unavailable.className = "film-average-unavailable";
+    unavailable.textContent = "—";
+
+    const message = document.createElement("p");
+    message.textContent =
+      "Ainda não há avaliações cadastradas para este filme.";
+
+    averageBox.append(unavailable, message);
+
+    return averageBox;
+  }
+
+  const originalCount = scoredReviews.filter(
+    item => item.type === "original"
+  ).length;
+
+  const editorialCount = scoredReviews.filter(
+    item => item.type === "editorial"
+  ).length;
+
+  const sharedResult =
+    typeof getSharedMovieScore === "function"
+      ? getSharedMovieScore(movie, professionalReviews)
+      : null;
+
+  const average = sharedResult
+    ? sharedResult.average
+    : calculateWeightedAverage(scoredReviews);
+
+  if (average === null || !Number.isFinite(average)) {
+    const unavailable = document.createElement("strong");
+    unavailable.className = "film-average-unavailable";
+    unavailable.textContent = "—";
+
+    averageBox.appendChild(unavailable);
+    return averageBox;
+  }
+
+  averageBox.classList.add(
+    getScoreClass(Math.round(average))
+  );
+
+  const score = document.createElement("strong");
+  score.className = "film-average-score";
+  score.textContent = formatScore(average);
+
+  const scale = document.createElement("span");
+  scale.className = "film-average-scale";
+  scale.textContent = "/100";
+
+  const count = document.createElement("p");
+  count.className = "film-average-count";
+  count.textContent =
+    `${scoredReviews.length} avaliação(ões) consideradas`;
+
+  const breakdown = document.createElement("p");
+  breakdown.className = "film-average-breakdown";
+  breakdown.textContent =
+    `${originalCount} nota(s) publicada(s) · ` +
+    `${editorialCount} nota(s) editorial(is)`;
+
+  const distribution = createScoreDistribution(scoredReviews);
+
+  const explanation = document.createElement("p");
+  explanation.className = "film-average-explanation";
+  explanation.textContent =
+    "Cada crítica participa uma única vez da média. " +
+    "Quando não há nota publicada pelo veículo, utiliza-se " +
+    "a avaliação editorial CríticaBrasil.";
+
+  averageBox.append(
+    score,
+    scale,
+    count,
+    breakdown,
+    distribution,
+    explanation
+  );
+
+  return averageBox;
+}
+
+// ========================================
+// MONTAR PÁGINA DO FILME
+// ========================================
+
+function renderFilm(movie) {
+  const title = movie.title || "Título não disponível";
+  const year = getYear(movie);
+  const overview = movie.overview || "Sinopse não disponível.";
+  const director = movie.director || "Não informado";
+
+  const genres = getNames(
+    Array.isArray(movie.genres)
+      ? movie.genres
+      : movie.genre?.split("/").map(g => g.trim())
+  );
+
+  const cast = getNames(
+    (movie.cast || []).slice(0, 8)
+  );
+
+  detailsContainer.replaceChildren();
+
+  // PÔSTER
+
+  const posterContainer = document.createElement("div");
+  posterContainer.className = "film-poster";
+
+  const posterUrl = movie.poster_url || movie.poster;
+
+  if (posterUrl) {
+    const image = document.createElement("img");
+    image.src = posterUrl;
+    image.alt = `Cartaz de ${title}`;
+    image.loading = "lazy";
+    posterContainer.appendChild(image);
+  } else {
+    const placeholder = document.createElement("div");
+    placeholder.className = "poster-placeholder";
+    placeholder.textContent = "Cartaz indisponível";
+    posterContainer.appendChild(placeholder);
+  }
+
+  // INFORMAÇÕES
+
+  const information = document.createElement("div");
+  information.className = "film-information";
+
+  const kicker = document.createElement("span");
+  kicker.className = "section-kicker";
+  kicker.textContent = "CINEMA BRASILEIRO";
+
+  const heading = document.createElement("h1");
+
+  heading.append(
+    document.createTextNode(title + " "),
+    document.createElement("span")
+  );
+
+  heading.lastElementChild.textContent = `(${year})`;
+
+  const metadata = document.createElement("div");
+  metadata.className = "film-metadata";
+
+  const directorParagraph = document.createElement("p");
+  const directorLabel = document.createElement("strong");
+  directorLabel.textContent = "Direção: ";
+
+  directorParagraph.append(
+    directorLabel,
+    document.createTextNode(director)
+  );
+
+  const genreParagraph = document.createElement("p");
+  const genreLabel = document.createElement("strong");
+  genreLabel.textContent = "Gênero: ";
+
+  genreParagraph.append(
+    genreLabel,
+    document.createTextNode(genres)
+  );
+
+  metadata.append(directorParagraph, genreParagraph);
+
+  const synopsisHeading = document.createElement("h2");
+  synopsisHeading.textContent = "Sinopse";
+
+  const synopsis = document.createElement("p");
+  synopsis.textContent = overview;
+
+  const castHeading = document.createElement("h2");
+  castHeading.textContent = "Elenco principal";
+
+  const castParagraph = document.createElement("p");
+  castParagraph.textContent = cast;
+
+  information.append(
+    kicker,
+    heading,
+    metadata,
+    synopsisHeading,
+    synopsis,
+    castHeading,
+    castParagraph
+  );
+
+  // MÉDIA AO LADO DAS INFORMAÇÕES
+
+  const averageSummary = createFilmAverage(movie);
+
+  detailsContainer.append(
+    posterContainer,
+    information,
+    averageSummary
+  );
+
+  document.title = `${title} | CríticaBrasil`;
+
+  renderProfessionalReviews(movie);
+}
+
+// ========================================
 // EXIBIR CRÍTICAS PROFISSIONAIS
 // ========================================
 
@@ -283,87 +505,7 @@ function renderProfessionalReviews(movie) {
     return;
   }
 
-  const scoredReviews = reviews
-    .map(review => {
-      const evaluation = getReviewEvaluation(review);
-
-      if (!evaluation) return null;
-
-      return {
-        review,
-        normalizedScore: evaluation.normalizedScore,
-        type: evaluation.type
-      };
-    })
-    .filter(Boolean);
-
-  const originalCount = scoredReviews.filter(
-    item => item.type === "original"
-  ).length;
-
-  const editorialCount = scoredReviews.filter(
-    item => item.type === "editorial"
-  ).length;
-
-  // ========================================
-  // MÉDIA PONDERADA
-  // ========================================
-
-  if (scoredReviews.length > 0) {
-    const sharedResult =
-      typeof getSharedMovieScore === "function"
-        ? getSharedMovieScore(movie, professionalReviews)
-        : null;
-
-    const average = sharedResult
-      ? sharedResult.average
-      : calculateWeightedAverage(scoredReviews);
-
-    const averageBox = document.createElement("div");
-    averageBox.className = "review-average";
-    averageBox.classList.add(getScoreClass(Math.round(average)));
-
-    const averageTitle = document.createElement("strong");
-    averageTitle.textContent =
-      "MÉDIA PONDERADA DA CRÍTICA PROFISSIONAL";
-
-    const averageScore = document.createElement("div");
-    averageScore.className = "review-average-score";
-    averageScore.textContent = formatScore(average);
-
-    const averageScale = document.createElement("span");
-    averageScale.className = "review-average-scale";
-    averageScale.textContent = "/100";
-
-    const averageCount = document.createElement("p");
-    averageCount.className = "review-average-count";
-
-    averageCount.textContent =
-      `${scoredReviews.length} avaliação(ões) consideradas: ` +
-      `${originalCount} nota(s) publicada(s) e ` +
-      `${editorialCount} nota(s) editorial(is) CríticaBrasil.`;
-
-    const averageExplanation = document.createElement("p");
-    averageExplanation.className = "review-average-note";
-    averageExplanation.textContent =
-      "Cada crítica participa uma única vez da média. " +
-      "Quando não há nota publicada pelo veículo, utiliza-se " +
-      "a avaliação editorial CríticaBrasil.";
-
-    averageBox.append(
-      averageTitle,
-      averageScore,
-      averageScale,
-      averageCount,
-      averageExplanation
-    );
-
-    reviewsContainer.appendChild(averageBox);
-  }
-
-  // ========================================
   // ORDENAR CRÍTICAS DA MAIOR PARA A MENOR
-  // ========================================
 
   const sortedReviews = [...reviews].sort((a, b) => {
     const scoreA = getReviewEvaluation(a)?.normalizedScore ?? -1;
@@ -372,9 +514,7 @@ function renderProfessionalReviews(movie) {
     return scoreB - scoreA;
   });
 
-  // ========================================
   // CARTÕES INDIVIDUAIS
-  // ========================================
 
   sortedReviews.forEach(review => {
     const card = document.createElement("article");
@@ -392,7 +532,7 @@ function renderProfessionalReviews(movie) {
 
     card.append(outlet, critic);
 
-    // Nota publicada pelo veículo.
+    // NOTA PUBLICADA PELO VEÍCULO
 
     const originalNormalized = normalizeScore(review);
 
@@ -412,7 +552,7 @@ function renderProfessionalReviews(movie) {
       originalDescription.textContent =
         `Nota original do veículo: ${
           review.originalScore ||
-          `${review.score}/${review.scoreMax}`
+          `${review.score}/${review.scoreMax ?? 100}`
         }`;
 
       card.append(originalLabel, originalDescription);
@@ -430,7 +570,7 @@ function renderProfessionalReviews(movie) {
       card.appendChild(invalidLabel);
     }
 
-    // Nota editorial CríticaBrasil.
+    // NOTA EDITORIAL CRÍTICABRASIL
 
     const editorialNormalized = normalizeEditorialScore(review);
 
@@ -454,7 +594,7 @@ function renderProfessionalReviews(movie) {
       card.appendChild(editorialDescription);
     }
 
-    // Nenhuma nota disponível.
+    // NENHUMA NOTA DISPONÍVEL
 
     if (
       originalNormalized === null &&
@@ -462,12 +602,13 @@ function renderProfessionalReviews(movie) {
     ) {
       const noScore = document.createElement("p");
       noScore.className = "review-original-score";
-      noScore.textContent = "Nota não publicada e sem avaliação editorial.";
+      noScore.textContent =
+        "Nota não publicada e sem avaliação editorial.";
 
       card.appendChild(noScore);
     }
 
-    // Link para a crítica original.
+    // LINK PARA A CRÍTICA ORIGINAL
 
     const reviewUrl = review.reviewUrl || review.url;
 
@@ -567,7 +708,6 @@ async function initializeFilmPage() {
   }
 
   if (titleParam) {
-    // Primeiro procura nos filmes cadastrados manualmente.
     const manualMovie = manualMovies?.find(movie =>
       normalizeTitle(movie.title) === normalizeTitle(titleParam) &&
       (!yearParam || String(movie.year) === String(yearParam))
@@ -578,7 +718,6 @@ async function initializeFilmPage() {
       return;
     }
 
-    // Se não for manual, procura no TMDB.
     await loadFilmByTitle(titleParam, yearParam);
     return;
   }

@@ -1964,6 +1964,39 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://maxiverso.com.br/blog/2019/08/29/critica-bacurau/"
 },
+  {
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Cenas de Cinema",
+  critic: "Cecilia Barroso",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "8/10",
+  weight: 1,
+  reviewUrl: "https://cenasdecinema.com/bacurau/"
+},
+  {
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Time Out",
+  critic: "Phil de Semlyen",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 1,
+  reviewUrl: "https://www.timeout.com/movies/bacurau"
+},
+  {
+  movieTitle: "Bacurau",
+  movieYear: 2019,
+  outlet: "Radio Times",
+  critic: "David Parkinson",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 1,
+  reviewUrl: "https://www.radiotimes.com/movie-guide/b-3u2swc/bacurau/"
+},
 // ========================================
 // BACURAU (2019) — CRÍTICAS BRASILEIRAS
 // AVALIAÇÕES EDITORIAIS INTERNAS

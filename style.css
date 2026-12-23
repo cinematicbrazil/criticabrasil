@@ -2447,54 +2447,44 @@ text-align: center;
     transition: none;
   }
 }
-/* ========================================
-   CRÍTICAS PROFISSIONAIS — FUNDO BRANCO FIXO
-======================================== */
+/* QUADRO DA MÉDIA — FUNDO SEMPRE BRANCO */
 
-/* Fundo externo da seção */
-.professional-reviews-section {
-  background: #FFFFFF !important;
-  background-color: #FFFFFF !important;
-}
-
-/* Impede que classes de pontuação alterem o fundo */
-.professional-reviews-section.score-green,
-.professional-reviews-section.score-yellow,
-.professional-reviews-section.score-red,
-.professional-reviews.score-green,
-.professional-reviews.score-yellow,
-.professional-reviews.score-red {
-  background: #FFFFFF !important;
-  background-color: #FFFFFF !important;
-}
-
-/* Área que contém os cartões */
-#professionalReviews,
-.professional-reviews {
-  background: #FFFFFF !important;
-  background-color: #FFFFFF !important;
-}
-
-/* Cartões individuais */
-.review-card {
+.film-average-box,
+.film-average-box.score-green,
+.film-average-box.score-yellow,
+.film-average-box.score-red {
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
   color: #17251C !important;
   border: 1px solid #E4EAE5 !important;
 }
 
-/* Mantém as cores apenas nas notas */
-.review-score.score-green {
-  background: #176B43 !important;
-  color: #FFFFFF !important;
-}
-
-.review-score.score-yellow {
-  background: #E8C94A !important;
+/* Textos */
+.film-average-box * {
   color: #17251C !important;
 }
 
-.review-score.score-red {
-  background: #C94343 !important;
-  color: #FFFFFF !important;
+/* Cores da régua de distribuição */
+.film-average-box .film-distribution-segment.green {
+  background: #35A66A !important;
+}
+
+.film-average-box .film-distribution-segment.yellow {
+  background: #F3D45C !important;
+}
+
+.film-average-box .film-distribution-segment.red {
+  background: #E85D5D !important;
+}
+
+.film-average-box .distribution-dot.green {
+  background: #35A66A !important;
+}
+
+.film-average-box .distribution-dot.yellow {
+  background: #F3D45C !important;
+}
+
+.film-average-box .distribution-dot.red {
+  background: #E85D5D !important;
 }

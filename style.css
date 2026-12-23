@@ -2451,39 +2451,50 @@ text-align: center;
    CRÍTICAS PROFISSIONAIS — FUNDO BRANCO FIXO
 ======================================== */
 
+/* Fundo externo da seção */
 .professional-reviews-section {
   background: #FFFFFF !important;
-  color: #17251C !important;
+  background-color: #FFFFFF !important;
 }
 
+/* Impede que classes de pontuação alterem o fundo */
 .professional-reviews-section.score-green,
 .professional-reviews-section.score-yellow,
-.professional-reviews-section.score-red {
+.professional-reviews-section.score-red,
+.professional-reviews.score-green,
+.professional-reviews.score-yellow,
+.professional-reviews.score-red {
   background: #FFFFFF !important;
-  color: #17251C !important;
+  background-color: #FFFFFF !important;
 }
 
+/* Área que contém os cartões */
+#professionalReviews,
 .professional-reviews {
   background: #FFFFFF !important;
-  border: none !important;
+  background-color: #FFFFFF !important;
 }
 
+/* Cartões individuais */
 .review-card {
   background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
   color: #17251C !important;
   border: 1px solid #E4EAE5 !important;
 }
 
-/* Mantém os textos das críticas legíveis */
-
-.review-outlet {
-  color: #176B43 !important;
+/* Mantém as cores apenas nas notas */
+.review-score.score-green {
+  background: #176B43 !important;
+  color: #FFFFFF !important;
 }
 
-.review-critic {
-  color: #68756C !important;
+.review-score.score-yellow {
+  background: #E8C94A !important;
+  color: #17251C !important;
 }
 
-.review-link {
-  color: #176B43 !important;
+.review-score.score-red {
+  background: #C94343 !important;
+  color: #FFFFFF !important;
 }

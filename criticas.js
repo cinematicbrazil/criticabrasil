@@ -4625,18 +4625,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   originalScore: "Crítica qualitativa, sem nota numérica",
   weight: 2,
   reviewUrl: "https://www1.folha.uol.com.br/ilustrissima/2015/09/1683170-a-indulgencia-do-filme-que-horas-ela-volta-de-anna-muylaert.shtml"
-},
-{
-  movieTitle: "Que Horas Ela Volta?",
-  movieYear: 2015,
-  outlet: "Cineplayers",
-  critic: "Francisco Carbone",
-  score: 100,
-  scoreMax: 100,
-  originalScore: "10/10",
-  weight: 1,
-  reviewUrl: "https://letterboxd.cineplayers.com/criticas/que-horas-ela-volta"
-},
+}, 
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4648,7 +4637,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www.omelete.com.br/filmes/criticas/que-horas-ela-volta-critica"
 },
-
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4660,7 +4648,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www.adorocinema.com/filmes/filme-231230/criticas-adorocinema/"
 },
-
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4672,7 +4659,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.cineweb.com.br/Filmes/Detalhe/4964/Entrevistas"
 },
-
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4684,7 +4670,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://cinemaemcena.com.br/criticas/que-horas-ela-volta"
 },
-
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4696,7 +4681,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://larepublica.cineplayers.com/criticas/que-horas-ela-volta"
 },
-
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4722,7 +4706,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
 },
-
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4734,7 +4717,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
 },
-
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4746,7 +4728,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
 },
-
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4758,7 +4739,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
 },
-
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4770,7 +4750,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
 },
-
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4782,7 +4761,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
 },
-
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4794,7 +4772,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
 },
-
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4806,7 +4783,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
 },
-
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4818,7 +4794,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
 },
-
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4830,7 +4805,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.papodecinema.com.br/filmes/que-horas-ela-volta/critica"
 },
-
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4865,8 +4839,9 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   scoreMax: 100,
   originalScore: "3.5/4",
   weight: 1,
-  reviewUrl: "https://www.washingtonpost.com/goingoutguide/movies/the-second-mother-pits-family-ties-against-work-obligations/2015/09/23/a1d7ce84-6064-11e5-9757-e49273f05f65_story.html
-{
+  reviewUrl: "https://www.washingtonpost.com/goingoutguide/movies/the-second-mother-pits-family-ties-against-work-obligations/2015/09/23/a1d7ce84-6064-11e5-9757-e49273f05f65_story.html"
+  },
+    {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
   outlet: "Time Out",

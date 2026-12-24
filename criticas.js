@@ -4918,6 +4918,39 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.irishtimes.com/culture/film/the-second-mother-review-good-help-is-hard-to-share-1.2355432"
 },
+  {
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Dog and Wolf",
+  critic: "Mark Wilshin",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 1,
+  reviewUrl: "https://www.dogandwolf.com/2015/09/the-second-mother-review/"
+},
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Arizona Republic",
+  critic: "Bill Goodykoontz",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "80/100",
+  weight: 1,
+  reviewUrl: "https://www.azcentral.com/story/entertainment/movies/2015/09/10/second-mother-movie-review-complex-delight/71920622/"
+},
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Portland Oregonian",
+  critic: "Marc Mohan",
+  score: 75,
+  scoreMax: 100,
+  originalScore: "75/100",
+  weight: 1,
+  reviewUrl: "http://www.oregonlive.com/movies/2015/09/the_second_mother_review_a_bra.html#incart_river"
+},
   // ========================================
 // MINHA MÃE É UMA PEÇA 2 (2016)
 // ========================================

@@ -4626,7 +4626,17 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www1.folha.uol.com.br/ilustrissima/2015/09/1683170-a-indulgencia-do-filme-que-horas-ela-volta-de-anna-muylaert.shtml"
 },
-
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Cineplayers",
+  critic: "Francisco Carbone",
+  score: 100,
+  scoreMax: 100,
+  originalScore: "10/10",
+  weight: 1,
+  reviewUrl: "https://letterboxd.cineplayers.com/criticas/que-horas-ela-volta"
+},
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4846,7 +4856,27 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www.theguardian.com/film/2015/sep/03/the-second-mother-review-brazil-drama"
 },
-
+  {
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "The Washington Post",
+  critic: "Stephanie Merry",
+  score: 88,
+  scoreMax: 100,
+  originalScore: "3.5/4",
+  weight: 1,
+  reviewUrl: "https://www.washingtonpost.com/goingoutguide/movies/the-second-mother-pits-family-ties-against-work-obligations/2015/09/23/a1d7ce84-6064-11e5-9757-e49273f05f65_story.html
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Time Out",
+  critic: "Dave Calhoun",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 1,
+  reviewUrl: "https://www.timeout.com/movies/the-second-mother"
+},
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4858,7 +4888,17 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 2,
   reviewUrl: "https://www.screendaily.com/reviews/the-second-mother-review/5091770.article"
 },
-
+{
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "Paste Magazine",
+  critic: "Monica Castillo",
+  score: 91,
+  scoreMax: 100,
+  originalScore: "9.1/10",
+  weight: 1,
+  reviewUrl: "https://www.pastemagazine.com/movies/the-second-mother"
+},
 {
   movieTitle: "Que Horas Ela Volta?",
   movieYear: 2015,
@@ -4891,6 +4931,17 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   originalScore: "Crítica qualitativa, sem nota numérica",
   weight: 2,
   reviewUrl: "https://brasil.elpais.com/brasil/2015/09/05/cultura/1441451338_940917.html"
+},
+  {
+  movieTitle: "Que Horas Ela Volta?",
+  movieYear: 2015,
+  outlet: "The Irish Times",
+  critic: "Tara Brady",
+  score: 80,
+  scoreMax: 100,
+  originalScore: "4/5",
+  weight: 1,
+  reviewUrl: "https://www.irishtimes.com/culture/film/the-second-mother-review-good-help-is-hard-to-share-1.2355432"
 },
   // ========================================
 // MINHA MÃE É UMA PEÇA 2 (2016)

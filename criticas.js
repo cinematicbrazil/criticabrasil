@@ -10938,4 +10938,318 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://www.cineplayers.com/filmes/nise-o-coracao-da-loucura"
 },
+  {
+  movieTitle: "Velhos Bandidos",
+  movieYear: 2026,
+  outlet: "Papo de Cinema",
+  critic: "Robledo Milani",
+  score: 40,
+  scoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/velhos-bandidos/"
+},
+{
+  movieTitle: "Velhos Bandidos",
+  movieYear: 2026,
+  outlet: "Veja São Paulo",
+  critic: "Mattheus Goto",
+  score: 80,
+  scoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/fernanda-montenegro-brilha-em-velhos-bandidos-e-descarta-deixar-cinema/"
+},
+{
+  movieTitle: "Velhos Bandidos",
+  movieYear: 2026,
+  outlet: "Meio Amargo",
+  critic: "Bruno Carmelo",
+  score: 40,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://meioamargo.com/critica-velhos-bandidos-2026/"
+},
+{
+  movieTitle: "Velhos Bandidos",
+  movieYear: 2026,
+  outlet: "Rapsódia Boêmia",
+  critic: "Lucas Ravazzano",
+  score: 50,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://www.rapsodiaboemia.com/2026/06/critica-velhos-bandidos.html"
+},
+{
+  movieTitle: "Velhos Bandidos",
+  movieYear: 2026,
+  outlet: "JWave",
+  critic: "Giuliano Peccilli",
+  score: 70,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://www.jwave.com.br/2026/04/critica-velhos-bandidos/"
+},
+{
+  movieTitle: "Velhos Bandidos",
+  movieYear: 2026,
+  outlet: "Meta Galáxia",
+  critic: "Diego Betioli",
+  score: 72,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://metagalaxia.com.br/filmes/velhos-bandidos-resenha/"
+},
+{
+  movieTitle: "Velhos Bandidos",
+  movieYear: 2026,
+  outlet: "Cabana do Leitor",
+  critic: "Maria Laura",
+  score: 80,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://cabanadoleitor.com.br/critica-velhos-bandidos/"
+},
+{
+  movieTitle: "Velhos Bandidos",
+  movieYear: 2026,
+  outlet: "88 Milhas",
+  critic: "Sérgio Sampa",
+  score: 80,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://www.88milhas.com.br/filme-critica-velhos-bandidos"
+},
+  {
+  movieTitle: "As Dez Vantagens de Morrer Depois de Você",
+  movieYear: 2026,
+  outlet: "Papo de Cinema",
+  critic: "Victor Hugo Furtado",
+  score: 50,
+  scoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/dez-vantagens-morrer-depois-de-vc/critica"
+},
+{
+  movieTitle: "As Dez Vantagens de Morrer Depois de Você",
+  movieYear: 2026,
+  outlet: "Papo de Cinema",
+  critic: "Ticiano Osorio",
+  score: 80,
+  scoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/dez-vantagens-morrer-depois-de-vc/critica"
+},
+{
+  movieTitle: "As Dez Vantagens de Morrer Depois de Você",
+  movieYear: 2026,
+  outlet: "Papo de Cinema",
+  critic: "Francisco Carbone",
+  score: 60,
+  scoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/dez-vantagens-morrer-depois-de-vc/critica"
+},
+{
+  movieTitle: "As Dez Vantagens de Morrer Depois de Você",
+  movieYear: 2026,
+  outlet: "Veja São Paulo",
+  critic: "Mattheus Goto",
+  score: 60,
+  scoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://vejasp.abril.com.br/coluna/melhores-filmes-series/as-dez-vantagens-de-morrer-depois-de-voce-filme-critica/"
+},
+{
+  movieTitle: "As Dez Vantagens de Morrer Depois de Você",
+  movieYear: 2026,
+  outlet: "Cinesia Geek",
+  critic: "Danilo de Oliveira",
+  score: 90,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://cinesiageek.com.br/as-dez-vantagens-de-morrer-depois-de-voce-transforma-o-luto-em-um-delicado-romance-sobre-recomecos/"
+},
+{
+  movieTitle: "As Dez Vantagens de Morrer Depois de Você",
+  movieYear: 2026,
+  outlet: "Pipocas Club",
+  critic: "Thiago Muniz",
+  score: 80,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://pipocasclub.com.br/2026/10/28/critica-as-dez-vantagens-de-morrer-depois-de-voce-um-filme-para-morrer-de-chorar/"
+},
+{
+  movieTitle: "As Dez Vantagens de Morrer Depois de Você",
+  movieYear: 2026,
+  outlet: "Roteiro Nerd",
+  critic: "Mariana Rabelo",
+  score: 60,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://roteironerd.com/conteudo/filmes/veredito-de-as-dez-vantagens-de-morrer-depois-de-voce"
+},
+{
+  movieTitle: "As Dez Vantagens de Morrer Depois de Você",
+  movieYear: 2026,
+  outlet: "Telaverso",
+  critic: "Valmi Júnior",
+  score: 70,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://telaverso.com/dez-vantagens-de-morrer-depois-de-voce-critica/"
+},
+  // ========================================
+// ATO NOTURNO (2026)
+// ========================================
+
+{
+  movieTitle: "Ato Noturno",
+  movieYear: 2026,
+  outlet: "Papo de Cinema",
+  critic: "Redação Papo de Cinema",
+  score: 80,
+  scoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/ato-noturno/"
+},
+{
+  movieTitle: "Ato Noturno",
+  movieYear: 2026,
+  outlet: "Papo de Cinema",
+  critic: "Miguel Barbieri",
+  score: 80,
+  scoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/ato-noturno/"
+},
+{
+  movieTitle: "Ato Noturno",
+  movieYear: 2026,
+  outlet: "Papo de Cinema",
+  critic: "Chico Fireman",
+  score: 60,
+  scoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/ato-noturno/"
+},
+{
+  movieTitle: "Ato Noturno",
+  movieYear: 2026,
+  outlet: "Papo de Cinema",
+  critic: "Daniela Pedroso",
+  score: 70,
+  scoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/ato-noturno/"
+},
+{
+  movieTitle: "Ato Noturno",
+  movieYear: 2026,
+  outlet: "Papo de Cinema",
+  critic: "Daniel Oliveira",
+  score: 60,
+  scoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/ato-noturno/"
+},
+{
+  movieTitle: "Ato Noturno",
+  movieYear: 2026,
+  outlet: "Papo de Cinema",
+  critic: "Ticiano Osorio",
+  score: 80,
+  scoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/ato-noturno/"
+},
+{
+  movieTitle: "Ato Noturno",
+  movieYear: 2026,
+  outlet: "Papo de Cinema",
+  critic: "Monica Kanitz",
+  score: 70,
+  scoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/ato-noturno/"
+},
+{
+  movieTitle: "Ato Noturno",
+  movieYear: 2026,
+  outlet: "Papo de Cinema",
+  critic: "Alysson Oliveira",
+  score: 20,
+  scoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.papodecinema.com.br/filmes/ato-noturno/"
+},
+{
+  movieTitle: "Ato Noturno",
+  movieYear: 2026,
+  outlet: "Cinema em Cena",
+  critic: "Pablo Villaça",
+  score: 100,
+  scoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://cinemaemcena.com.br/criticas/ato-noturno"
+},
+{
+  movieTitle: "Ato Noturno",
+  movieYear: 2026,
+  outlet: "Escutai",
+  critic: "Edu",
+  score: 80,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://escutai.com/ato-noturno-transforma-o-desejo-em-palco-onde-existir-exige-desaparecer/"
+},
+{
+  movieTitle: "Ato Noturno",
+  movieYear: 2026,
+  outlet: "Cineplayers",
+  critic: "Rafael Oliveira",
+  score: 70,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://www.springfieldspringfield.cineplayers.com/filmes/ato-noturno"
+},
+{
+  movieTitle: "Ato Noturno",
+  movieYear: 2026,
+  outlet: "Cinerama Film",
+  critic: "Não identificado",
+  score: 80,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://cineramafilm.com/2026/03/30/night-stage-review/"
+},
+{
+  movieTitle: "Ato Noturno",
+  movieYear: 2026,
+  outlet: "Dog and Wolf",
+  critic: "Chris Drew",
+  score: 80,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://www.dogandwolf.com/2026/03/bfi-flare-night-stage-2025-ato-noturno/"
+},
+{
+  movieTitle: "Ato Noturno",
+  movieYear: 2026,
+  outlet: "The Guardian",
+  critic: "Peter Bradshaw",
+  score: 60,
+  scoreMax: 100,
+  weight: 2,
+  reviewUrl: "https://www.theguardian.com/film/2026/mar/30/night-stage-review-public-sex-enthusiasm-the-key-to-extravagant-and-subversive-erotic-thriller"
+},
+{
+  movieTitle: "Ato Noturno",
+  movieYear: 2026,
+  outlet: "Loud and Clear Reviews",
+  critic: "Georgi Petkov",
+  score: 65,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://loudandclearreviews.com/night-stage-ato-noturno-review/"
+},
 ];

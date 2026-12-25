@@ -2655,31 +2655,3 @@ text-align: center;
     right: 6px;
   }
 }
-/* ========================================
-   METODOLOGIA — TEXTO CENTRALIZADO
-======================================== */
-
-.about-content {
-  text-align: center;
-}
-
-.about-content h2,
-.about-content h3,
-.about-content p,
-.about-content ul,
-.about-content li {
-  text-align: center;
-}
-
-.about-content ul {
-  list-style-position: inside;
-  padding-left: 0;
-}
-
-.method-formula {
-  text-align: center;
-}
-
-.about-signature {
-  justify-content: center;
-}

@@ -11216,7 +11216,7 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   movieTitle: "Ato Noturno",
   movieYear: 2026,
   outlet: "Cinerama Film",
-  critic: "Não identificado",
+  critic: "Neil Baker",
   score: 80,
   scoreMax: 100,
   weight: 1,

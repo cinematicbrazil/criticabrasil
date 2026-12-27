@@ -11253,45 +11253,61 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   reviewUrl: "https://loudandclearreviews.com/night-stage-ato-noturno-review/"
 },
   {
-  movie: "A Margem do Rio",
-  reviews: [
-    {
-      publication: "Outlook India",
-      critic: "Debanjan Dhar",
-      score: 70,
-      scoreMax: 100,
-      weight: 1,
-      reviewUrl: "https://www.outlookindia.com/art-entertainment/movie-review/the-riverbank-review-nocturnal-erotic-slow-burn-snakes-through-recifes-mangrove-forests"
+  movieTitle: "A Margem do Rio",
+  movieYear: 2026,
+  outlet: "Outlook India",
+  critic: "Debanjan Dhar",
+  score: 70,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://www.outlookindia.com/art-entertainment/movie-review/the-riverbank-review-nocturnal-erotic-slow-burn-snakes-through-recifes-mangrove-forests"
+  },
+  {
+  movieTitle: "A Margem do Rio",
+  movieYear: 2026,
+  outlet: "Coletivo Crítico",
+  critic: "Mari Dertoni",
+  editorialScore: 65,
+  weight: 1,
+  reviewUrl: "https://coletivocritico.com/a-margem-do-rio-2026/"
+},
+ {
+  movieTitle: "A Margem do Rio",
+  movieYear: 2026,
+  outlet: "Cineuropa",
+  critic: "Muriel Del Don",
+  editorialScore: 75,
+  weight: 1,
+  reviewUrl: "https://cineuropa.org/en/newsdetail/494402?"
     },
     {
-      publication: "Cineuropa",
-      critic: "Muriel Del Don",
-      editorialScore: 75,
-      weight: 1,
-      reviewUrl: "https://cineuropa.org/en/newsdetail/494402?"
+movieTitle: "A Margem do Rio",
+  movieYear: 2026,
+  outlet: "Kinorama",
+  critic: "Marcelo Müller",
+  score: 70,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://medium.com/%40kinorama/cr%C3%ADtica-a-margem-do-rio-2026-d138de49cd1c"
     },
     {
-      publication: "Kinorama",
-      critic: "Marcelo Müller",
-      score: 70,
-      scoreMax: 100,
-      weight: 1,
-      reviewUrl: "https://medium.com/%40kinorama/cr%C3%ADtica-a-margem-do-rio-2026-d138de49cd1c"
+movieTitle: "A Margem do Rio",
+  movieYear: 2026,
+  outlet: "Omelete",
+  critic: "Isaque Henrique",
+  score: 60,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://www.omelete.com.br/filmes/criticas/critica-a-margem-do-rio-mostra-sp"
     },
     {
-      publication: "Omelete",
-      critic: "Isaque Henrique",
-      score: 60,
-      scoreMax: 100,
-      weight: 1,
-      reviewUrl: "https://www.omelete.com.br/filmes/criticas/critica-a-margem-do-rio-mostra-sp"
-    },
-    {
-      publication: "Cinema Escrito",
-      critic: "Luiz Joaquim",
-      score: 65,
-      scoreMax: 100,
-      weight: 1,
-      reviewUrl: "https://www.cinemaescrito.com/2026/10/79o-locarno-2026-a-margem-do-rio-critica"
-}
+  movieTitle: "A Margem do Rio",
+  movieYear: 2026,
+  outlet: "Cinema Escrito",
+  critic: "Luiz Joaquim",
+  score: 65,
+  scoreMax: 100,
+  weight: 1,
+  reviewUrl: "https://www.cinemaescrito.com/2026/10/79o-locarno-2026-a-margem-do-rio-critica"
+},
 ];

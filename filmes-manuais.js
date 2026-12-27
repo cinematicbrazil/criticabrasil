@@ -252,4 +252,25 @@ cast: [
   ],
   poster: "https://br.web.img2.acsta.net/c_310_420/img/00/b9/00b93eedf447211c5634c3d8d75ac573.png"
 },
+{
+  id: "a-margem-do-rio",
+  title: "A Margem do Rio",
+  year: 2026,
+  genre: "Drama",
+  director: "Enock Carvalho e Matheus Farias",
+  overview: "Ambientado no Recife, o filme acompanha Izaquiel, um jovem auxiliar de serviços gerais que busca encontros secretos nos manguezais durante a noite. Ao conhecer Jeremias, um pescador intrigante e magnético, os dois embarcam em uma jornada pelas profundezas do manguezal, onde realidade e mito se entrelaçam em meio a uma ameaça de violência.",
+  cast: [
+    "Caique Copque",
+    "Ítalo Martins",
+    "Robério Diógenes",
+    "Artia Lauandah",
+    "Renna Costa",
+    "Ísis Broken",
+    "Enio Cavalcante",
+    "Bruno Goya",
+    "Ana Luiza Rios",
+    "Mariza Moreira"
+  ],
+  poster: "https://www.imdb.com/pt/title/tt33037670/mediaviewer/rm2827677698/"
+},
 ];

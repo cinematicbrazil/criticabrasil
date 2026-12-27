@@ -11252,4 +11252,46 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
   weight: 1,
   reviewUrl: "https://loudandclearreviews.com/night-stage-ato-noturno-review/"
 },
+  {
+  movie: "A Margem do Rio",
+  reviews: [
+    {
+      publication: "Outlook India",
+      critic: "Debanjan Dhar",
+      score: 70,
+      scoreMax: 100,
+      weight: 1,
+      reviewUrl: "https://www.outlookindia.com/art-entertainment/movie-review/the-riverbank-review-nocturnal-erotic-slow-burn-snakes-through-recifes-mangrove-forests"
+    },
+    {
+      publication: "Cineuropa",
+      critic: "Muriel Del Don",
+      editorialScore: 75,
+      weight: 1,
+      reviewUrl: "https://cineuropa.org/en/newsdetail/494402?"
+    },
+    {
+      publication: "Kinorama",
+      critic: "Marcelo Müller",
+      score: 70,
+      scoreMax: 100,
+      weight: 1,
+      reviewUrl: "https://medium.com/%40kinorama/cr%C3%ADtica-a-margem-do-rio-2026-d138de49cd1c"
+    },
+    {
+      publication: "Omelete",
+      critic: "Isaque Henrique",
+      score: 60,
+      scoreMax: 100,
+      weight: 1,
+      reviewUrl: "https://www.omelete.com.br/filmes/criticas/critica-a-margem-do-rio-mostra-sp"
+    },
+    {
+      publication: "Cinema Escrito",
+      critic: "Luiz Joaquim",
+      score: 65,
+      scoreMax: 100,
+      weight: 1,
+      reviewUrl: "https://www.cinemaescrito.com/2026/10/79o-locarno-2026-a-margem-do-rio-critica"
+}
 ];

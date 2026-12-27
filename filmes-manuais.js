@@ -271,6 +271,6 @@ cast: [
     "Ana Luiza Rios",
     "Mariza Moreira"
   ],
-  poster: "https://www.imdb.com/pt/title/tt33037670/mediaviewer/rm2827677698/"
+  poster: "https://ingresso-a.akamaihd.net/prd/img/movie/a-margem-do-rio/4de939d9-9d26-4fed-bcbc-9b0de4cbe363.webp"
 },
 ];

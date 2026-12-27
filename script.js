@@ -11,7 +11,7 @@ const movies = [
   { title: "Se eu Fosse Vivo... Vivia", year: 2026, genre: "Drama", director: "André Novais Oliveira" },
   { title: "Talismã", year: 2026, genre: "Comédia / Drama", director: "Thaís Fujinaga" },
   { title: "Velhos Bandidos", year: 2026, genre: "Comédia / Ação", director: " Cláudio Torres" },
-  { title: "A Margem do Rio", year: 2026, genre "Drama/ Suspense/ Romance", director: "Enock Carvalho e Matheus Farias"},
+  { title: "A Margem do Rio", year: 2026, genre: "Drama/ Suspense/ Romance", director: "Enock Carvalho e Matheus Farias"},
   { title: "As Dez Vantagens de Morrer Depois de Você", year: 2026, genre: "Drama", director: "Diego freitas" },
   { title: "Ato Noturno", year: 2026, genre: "Drama / Thriller", director: "Filipe Matzembacher e  Marcio Reolon" },
   { title: "Loucas pra Casar", year: 2015, genre: "Comédia", director: "Roberto Santucci" },

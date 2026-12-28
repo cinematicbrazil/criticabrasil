@@ -2518,17 +2518,6 @@ reviewUrl: "https://www.bfi.org.uk/sight-and-sound/reviews/aquarius-first-look-r
     weight: 1,
     reviewUrl: "https://apnews.com/article/52254d76594ee056c333df711962bb72"
   },
-  {
-    movieTitle: "O Agente Secreto",
-    movieYear: 2025,
-    outlet: "The Guardian",
-    critic: "Peter Bradshaw",
-    editorialScore: 95,
-    editorialScoreMax: 100,
-    originalScore: "Crítica qualitativa, sem nota numérica",
-    weight: 1,
-    reviewUrl: "https://www.theguardian.com/film/2025/may/20/the-secret-agent-review-brilliant-brazilian-drama-of-an-academic-on-the-run-in-the-murderous-1970s"
-  },
     {
     movieTitle: "O Agente Secreto",
     movieYear: 2025,

@@ -8,7 +8,34 @@ const lancamentos2027 = [
     poster: "",
     tmdbUrl: "",
     source: "https://telaviva.com.br/19/06/2026/conspiracao-aposta-em-cinebiografias-e-adaptacoes-literarias-para-os-proximos-anos/"
-  }
+  }, 
+  {
+  title: "O Homem de Ouro",
+  director: "Mauro Lima",
+  releaseDate: "2027-01-07",
+  status: "Estreia marcada",
+  poster: "",
+  tmdbUrl: "",
+  source: "https://www.filmeb.com.br/calendario-de-estreias/nacionais"
+},
+  {
+  title: "Nosso Lar 3 - Vida Eterna",
+  director: "Wagner de Assis",
+  releaseDate: "2027-01-21",
+  status: "Estreia marcada",
+  poster: "",
+  tmdbUrl: "",
+  source: "https://www.filmeb.com.br/calendario-de-estreias/nacionais"
+},
+  {
+  title: "O Homem do Fraque Verde",
+  director: "Petrônio Lorena",
+  releaseDate: "2027-01-07",
+  status: "Estreia marcada",
+  poster: "",
+  tmdbUrl: "",
+  source: "https://www.filmeb.com.br/calendario-de-estreias/nacionais"
+},
 ];
 
 const launchGrid = document.getElementById("launchGrid");

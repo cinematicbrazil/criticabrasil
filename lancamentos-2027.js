@@ -37,6 +37,24 @@ const lancamentos2027 = [
     source: "https://www.filmeb.com.br/calendario-de-estreias/nacionais"
   },
   {
+  title: "Se Não Eu, Quem Vai Fazer Você Feliz?",
+  director: "Hugo Prata e Felipe Novaes",
+  releaseDate: "2027-03-04",
+  status: "Estreia marcada",
+  poster: "",
+  tmdbUrl: "",
+  source: "https://www.filmeb.com.br/calendario-de-estreias/se-nao-eu-quem-vai-fazer-voce-feliz"
+},
+{
+  title: "Funk",
+  director: "Aly Muritiba",
+  releaseDate: "2027-04-08",
+  status: "Estreia marcada",
+  poster: "",
+  tmdbUrl: "",
+  source: "https://www.filmeb.com.br/calendario-de-estreias/funk"
+},
+  {
   title: "Bruna Surfistinha 2",
   director: "Marcus Baldini e Carol Minêm",
   releaseDate: "2027-02-25",
@@ -44,6 +62,42 @@ const lancamentos2027 = [
   poster: "https://www.themoviedb.org/t/p/w1280/d6Mq47QP3mzI4PFZ0BIpjqBYpy9.jpg",
   tmdbUrl: "https://www.themoviedb.org/movie/1323717-bruna-surfistinha-2?language=pt-BR",
   source: "https://www.exibidor.com.br/filme/16138/bruna-surfistinha-2.html"
+},
+  {
+  title: "Até Que a Sorte Nos Separe 4 – A Falência Sem Fronteiras",
+  director: "Roberto Santucci",
+  releaseDate: "",
+  status: "Anunciado",
+  poster: "",
+  tmdbUrl: "",
+  source: "https://www.ingresso.com/noticias/filme-ate-que-a-sorte-nos-separe-4-a-falencia-sem-fronteiras-termina-filmagens-confira-primeiras-imagens"
+},
+  {
+  title: "Minha Melhor Amiga 2",
+  director: "Susana Garcia",
+  releaseDate: "",
+  status: "Anunciado",
+  poster: "",
+  tmdbUrl: "",
+  source: "https://www.ingresso.com/noticias/filme-minha-melhor-amiga-2-e-confirmado-e-ja-tem-previsao-de-inicio-das-filmagens"
+},
+{
+  title: "Minha Irmã e Eu 2",
+  director: "Susana Garcia",
+  releaseDate: "",
+  status: "Anunciado",
+  poster: "",
+  tmdbUrl: "",
+  source: "https://www.filmeb.com.br/calendario-de-estreias/minha-irma-e-eu-2"
+},
+  {
+  title: "O Correspondente Estrangeiro",
+  director: "Kleber Mendonça Filho",
+  releaseDate: "",
+  status: "Anunciado",
+  poster: "",
+  tmdbUrl: "",
+  source: "https://www.diariodepernambuco.com.br/viver/2026/11/11728632-kleber-mendonca-filho-revela-titulo-do-proximo-filme-e-anuncia-projeto-sobre-recife-dos-anos-1990.html"
 },
 ];
 

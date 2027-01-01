@@ -1,16 +1,14 @@
 
 const lancamentos2027 = [
-  /*
   {
-    title: "Nome do filme",
-    director: "Nome do diretor",
-    releaseDate: "15 de abril de 2027",
+    title: "Marta",
+    director: "Andrucha Waddington",
+    releaseDate: "2027-04-08",
     status: "Estreia marcada",
-    poster: "URL_DIRETA_DO_POSTER",
-    tmdbUrl: "https://www.themoviedb.org/movie/ID",
-    source: "https://fonte-da-informacao.com"
+    poster: "",
+    tmdbUrl: "",
+    source: "https://telaviva.com.br/19/06/2026/conspiracao-aposta-em-cinebiografias-e-adaptacoes-literarias-para-os-proximos-anos/"
   }
-  */
 ];
 
 const launchGrid = document.getElementById("launchGrid");

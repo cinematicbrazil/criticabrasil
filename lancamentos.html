@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Lançamentos 2027 | CríticaBrasil</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .launch-page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 45px 22px 70px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .launch-hero {
+      background: #104a30;
+      color: white;
+      padding: 42px 35px;
+      border-radius: 14px;
+      margin-bottom: 32px;
+    }
+
+    .launch-hero .eyebrow {
+      color: #e8c94a;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .launch-hero h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      margin: 12px 0;
+    }
+
+    .launch-hero p {
+      max-width: 650px;
+      line-height: 1.7;
+      color: #e5eee8;
+      margin: 0;
+    }
+
+    .launch-controls {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .launch-controls input,
+    .launch-controls select {
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid #d8ded9;
+      border-radius: 7px;
+      background: white;
+      color: #17251c;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .launch-controls input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .launch-controls select {
+      min-width: 210px;
+    }
+
+    .launch-count {
+      color: #68746c;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .launch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 22px;
+    }
+
+    .launch-card {
+      overflow: hidden;
+      border: 1px solid #e4e9e5;
+      border-radius: 10px;
+      background: white;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .launch-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 7px 22px rgba(16, 74, 48, .10);
+    }
+
+    .launch-poster {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      display: block;
+      background: #edf1ed;
+    }
+
+    .launch-info {
+      padding: 15px;
+    }
+
+    .launch-status {
+      display: inline-block;
+      padding: 6px 9px;
+      border-radius: 4px;
+      background: #edf3ee;
+      color: #176b43;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+      margin-bottom: 10px;
+    }
+
+    .launch-status.festival {
+      background: #fff6d9;
+      color: #80630a;
+    }
+
+    .launch-status.released {
+      background: #e6eee8;
+      color: #104a30;
+    }
+
+    .launch-status.scheduled {
+      background: #f1f1f1;
+      color: #555;
+    }
+
+    .launch-info h2 {
+      font-size: 16px;
+      line-height: 1.4;
+      color: #17251c;
+      margin: 0 0 8px;
+    }
+
+    .launch-info p {
+      font-size: 12px;
+      color: #68746c;
+      line-height: 1.6;
+      margin: 4px 0;
+    }
+
+    .launch-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: #176b43;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .launch-link:hover {
+      text-decoration: underline;
+    }
+
+    .launch-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 55px 20px;
+      background: #f7f9f7;
+      border-radius: 10px;
+      color: #68746c;
+      line-height: 1.7;
+    }
+
+    .launch-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #e4e9e5;
+      font-size: 11px;
+      color: #68746c;
+    }
+
+    @media (max-width: 600px) {
+      .launch-page {
+        padding: 25px 14px 50px;
+      }
+
+      .launch-hero {
+        padding: 30px 22px;
+      }
+
+      .launch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .launch-info {
+        padding: 11px;
+      }
+
+      .launch-info h2 {
+        font-size: 13px;
+      }
+
+      .launch-controls input,
+      .launch-controls select {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Mantenha aqui o cabeçalho/navbar utilizado nas outras páginas do site. -->
+
+  <main class="launch-page">
+
+    <section class="launch-hero">
+      <span class="eyebrow">Cinema brasileiro</span>
+      <h1>Lançamentos 2027</h1>
+      <p>
+        Acompanhe os filmes brasileiros previstos para 2027.
+        Consulte estreias anunciadas, datas de lançamento e
+        participações em festivais.
+      </p>
+    </section>
+
+    <section class="launch-controls">
+      <input
+        type="search"
+        id="launchSearch"
+        placeholder="Buscar filme..."
+        aria-label="Buscar filme"
+      >
+
+      <select id="launchFilter" aria-label="Filtrar por situação">
+        <option value="todos">Todas as situações</option>
+        <option value="Anunciado">Anunciados</option>
+        <option value="Estreia marcada">Estreia marcada</option>
+        <option value="Festival">Em festivais</option>
+        <option value="Lançado">Já lançados</option>
+      </select>
+    </section>
+
+    <p class="launch-count" id="launchCount"></p>
+
+    <section class="launch-grid" id="launchGrid">
+      <div class="launch-empty">Carregando lançamentos...</div>
+    </section>
+
+    <div class="launch-legend">
+      <span><strong>Anunciado:</strong> produção confirmada, sem data.</span>
+      <span><strong>Estreia marcada:</strong> data de lançamento divulgada.</span>
+      <span><strong>Festival:</strong> selecionado para um festival.</span>
+      <span><strong>Lançado:</strong> já chegou ao público.</span>
+    </div>
+
+  </main>
+
+  <script src="lancamentos-2027.js"></script>
+
+</body>
+</html>

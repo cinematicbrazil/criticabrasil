@@ -35,7 +35,16 @@ const lancamentos2027 = [
     poster: "",
     tmdbUrl: "",
     source: "https://www.filmeb.com.br/calendario-de-estreias/nacionais"
-  }
+  },
+  {
+  title: "Bruna Surfistinha 2",
+  director: "Marcus Baldini e Carol Minêm",
+  releaseDate: "2027-02-25",
+  status: "Estreia marcada",
+  poster: "https://www.themoviedb.org/t/p/w1280/d6Mq47QP3mzI4PFZ0BIpjqBYpy9.jpg",
+  tmdbUrl: "https://www.themoviedb.org/movie/1323717-bruna-surfistinha-2?language=pt-BR",
+  source: "https://www.exibidor.com.br/filme/16138/bruna-surfistinha-2.html"
+},
 ];
 
 const launchGrid = document.getElementById("launchGrid");

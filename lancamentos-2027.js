@@ -16,7 +16,7 @@ const lancamentos2027 = [
     status: "Estreia marcada",
     poster: "",
     tmdbUrl: "",
-    source: "https://www.filmeb.com.br/calendario-de-estreias/nacionais"
+    source: "https://www.jwave.com.br/2027/01/o-homem-de-ouro-com-renato-goes-estreia-em-janeiro-nos-cinemas/"
   },
   {
     title: "Nosso Lar 3 - Vida Eterna",
@@ -25,7 +25,7 @@ const lancamentos2027 = [
     status: "Estreia marcada",
     poster: "",
     tmdbUrl: "",
-    source: "https://www.filmeb.com.br/calendario-de-estreias/nacionais"
+    source: "https://www.omelete.com.br/filmes/nosso-lar-3-vida-eterna-trailer-filme"
   },
   {
     title: "O Homem do Fraque Verde",
@@ -34,7 +34,7 @@ const lancamentos2027 = [
     status: "Estreia marcada",
     poster: "",
     tmdbUrl: "",
-    source: "https://www.filmeb.com.br/calendario-de-estreias/nacionais"
+    source: "https://www.papodecinema.com.br/noticias/fraque-verde-trilr-postr/"
   },
   {
   title: "Se Não Eu, Quem Vai Fazer Você Feliz?",
@@ -43,7 +43,7 @@ const lancamentos2027 = [
   status: "Estreia marcada",
   poster: "",
   tmdbUrl: "",
-  source: "https://www.filmeb.com.br/calendario-de-estreias/se-nao-eu-quem-vai-fazer-voce-feliz"
+  source: "https://gshow.globo.com/cultura-pop/filmes/noticia/se-nao-eu-quem-vai-fazer-voce-feliz-primeiro-trailer-de-filme-de-chorao-destaca-quimica-de-loreto-e-nanda-marques.ghtml"
 },
 {
   title: "Funk",
@@ -52,7 +52,7 @@ const lancamentos2027 = [
   status: "Estreia marcada",
   poster: "",
   tmdbUrl: "",
-  source: "https://www.filmeb.com.br/calendario-de-estreias/funk"
+  source: "https://g1.globo.com/pop-arte/musica/blog/mauro-ferreira/post/2026/10/02/funk-filme-de-ficcao-estrelado-pela-atriz-duda-santos-como-mc-sabrina-estreia-no-brasil-no-festival-do-rio.ghtml"
 },
   {
   title: "Bruna Surfistinha 2",
@@ -84,11 +84,11 @@ const lancamentos2027 = [
 {
   title: "Minha Irmã e Eu 2",
   director: "Susana Garcia",
-  releaseDate: "",
-  status: "Anunciado",
+  releaseDate: "2027-07-22",
+  status: "Estreia marcada",
   poster: "",
   tmdbUrl: "",
-  source: "https://www.filmeb.com.br/calendario-de-estreias/minha-irma-e-eu-2"
+  source: "https://cinepop.com.br/minha-irma-e-eu-2-624837/"
 },
   {
   title: "O Correspondente Estrangeiro",
